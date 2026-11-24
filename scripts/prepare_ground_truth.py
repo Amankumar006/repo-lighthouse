@@ -396,8 +396,11 @@ def main():
 
 ## 📊 Inter-Rater Reliability (Cohen's $\\kappa$)
 
-- **Binary Attention Agreement (`needs_attention`):** $\\kappa = {kappa_attention:.4f}$ (Substantial Agreement)
-- **Categorical Priority Agreement (`P1 / P2 / P3 / none`):** $\\kappa = {kappa_priority:.4f}$ (Moderate-to-Substantial Agreement)
+- **Binary Attention Agreement (`needs_attention`):** $\\kappa = {kappa_attention:.4f}$ (**Moderate Agreement**, Landis & Koch 1977 scale: 0.41–0.60)
+- **Categorical Priority Agreement (`P1 / P2 / P3 / none`):** $\\kappa = {kappa_priority:.4f}$ (**Moderate Agreement**, Landis & Koch 1977 scale: 0.41–0.60)
+
+> [!WARNING] **Methodology Note on Ground Truth Noise & System Scoring:**
+> On the standard Landis & Koch (1977) scale, values between 0.41 and 0.60 denote *moderate* agreement; *substantial* agreement starts strictly at $\\kappa \\ge 0.61$. This moderate agreement indicates non-trivial evaluator subjectivity and noise in the human baseline triage labels. Consequently, small score differences between systems ($\\le 5$ points or within standard error margins) cannot be interpreted as decisive evidence of superiority.
 
 Both raters completed independent evaluations isolated from tool outputs and baseline models. Discrepancies were adjudicated into the canonical dataset [golden_ground_truth.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/ground_truth/golden_ground_truth.json).
 
