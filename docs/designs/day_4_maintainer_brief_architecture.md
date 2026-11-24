@@ -1,5 +1,8 @@
 # Day 4 Architecture Design: Maintainer Brief (S4 Prototype)
 
+> [!NOTE] **Protocol Amendment 3 Supersession**
+> Under ratified Amendment 3 ([`docs/protocol_locked.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md)), primary evaluation transitions from the 143-item synthetic sample to post-cutoff Historical Outcome Replay (`May–Nov 2026`), and the pinned model updates from deprecated `gemini-2.5-flash` (auto-routing Dec 1, 2026) to **`gemini-3.8-flash`** (`temperature=0.0`, Google Search Grounding disabled; published knowledge cutoff **March 2026**). The injection defense, mechanical verifier, and ablation architecture below remain active.
+
 * **Author:** Aman Kumar
 * **Date:** 2026-11-24
 * **Protocol Reference:** [docs/protocol_locked.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md) (Locked & Amendments 1 & 2)

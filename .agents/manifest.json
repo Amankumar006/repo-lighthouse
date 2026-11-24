@@ -1,56 +1,14 @@
 {
   "project": "repo-lighthouse",
-  "version": "0.2.0",
-  "last_updated": "2026-11-24T09:46:44.824304+00:00",
-  "total_tracked_files": 32,
+  "version": "0.5.0",
+  "last_updated": "2026-11-24T22:43:30.774029+00:00",
+  "total_tracked_files": 59,
   "files": {
-    ".gitignore": {
-      "category": "configuration",
-      "access": "read-write",
-      "size_bytes": 227,
-      "sha256": "49359996b2645c6882dc52782d45f4518b2b4f4674744736e66dea49c5cf89fd",
-      "locked": false
-    },
-    "CHANGELOG.md": {
-      "category": "tracking",
-      "access": "read-write",
-      "size_bytes": 4180,
-      "sha256": "488e10ee2e7b7425be3f09d45de9b5925b9b847ba0942aad8a8cda8d004fd7eb",
-      "locked": false
-    },
-    "CONTRIBUTING.md": {
-      "category": "documentation",
-      "access": "read-write",
-      "size_bytes": 2499,
-      "sha256": "d14b0adb0afaa80b93b9c051935c1ce2165c561ba5733ba2ad61cd228c02e55c",
-      "locked": false
-    },
-    "EXPERIMENT_TRACKER.md": {
-      "category": "tracking",
-      "access": "read-write",
-      "size_bytes": 4143,
-      "sha256": "e386f83195f635d057ad4bbbd204a433ee3b1f3741800d1b80b1a423975388f6",
-      "locked": false
-    },
-    "GITLOG.md": {
-      "category": "tracking",
-      "access": "read-write",
-      "size_bytes": 2919,
-      "sha256": "5ce13eed2054724c89fcec57ac647c9f777b8a73aa1ef81ffc4bf8cc5e7243b4",
-      "locked": false
-    },
-    "README.md": {
-      "category": "documentation",
-      "access": "read-write",
-      "size_bytes": 6281,
-      "sha256": "33413a5e2c81362d4dc434fc3a18bf12e35b8e5df2c9c8f9aeabfb29ed75089a",
-      "locked": false
-    },
     ".agents/FILES.md": {
       "category": "agent_registry",
       "access": "read-write",
-      "size_bytes": 5728,
-      "sha256": "ac104f86dfe9d98d0a138c5184d58e38f8725716e81bb81706e947816f8478aa",
+      "size_bytes": 10614,
+      "sha256": "8202cc0fe2c5b9e39804c1bf1ec9ea5acc06db27a7d2ced09e33626036360b62",
       "locked": false
     },
     ".agents/README.md": {
@@ -63,8 +21,8 @@
     ".agents/ROLES.md": {
       "category": "agent_registry",
       "access": "read-write",
-      "size_bytes": 2830,
-      "sha256": "389085e93b4db15028bbedb20c29bfc03510258978e91017ee2273b134766cdb",
+      "size_bytes": 3262,
+      "sha256": "2da1680d719396b95b7f05ac2c337d186d4c510e5f6d6c2eb71ccc1c8f0eb5f4",
       "locked": false
     },
     ".agents/SAFETY_RULES.md": {
@@ -74,32 +32,186 @@
       "sha256": "9cc85707aa2d55cbcc0926db1903f5e893cbd65b95087a0bb84f265899f43975",
       "locked": false
     },
-    "docs/Maintainer Brief Feasibility Study Protocol.docx": {
-      "category": "reference",
+    ".agents/manifest.json": {
+      "category": "agent_registry",
+      "access": "read-write",
+      "size_bytes": 7980,
+      "sha256": "351d6bdf12d5575038de902c375ecc57cc48887569f666a3094bf51c49ace5bb",
+      "locked": false
+    },
+    ".gitignore": {
+      "category": "configuration",
+      "access": "read-write",
+      "size_bytes": 227,
+      "sha256": "49359996b2645c6882dc52782d45f4518b2b4f4674744736e66dea49c5cf89fd",
+      "locked": false
+    },
+    "CHANGELOG.md": {
+      "category": "tracking",
+      "access": "read-write",
+      "size_bytes": 6432,
+      "sha256": "b98bd99196012a3df3a5c7fbed3c9ed334e338f50fa2299dab26effeef789166",
+      "locked": false
+    },
+    "CONTRIBUTING.md": {
+      "category": "documentation",
+      "access": "read-write",
+      "size_bytes": 2499,
+      "sha256": "d14b0adb0afaa80b93b9c051935c1ce2165c561ba5733ba2ad61cd228c02e55c",
+      "locked": false
+    },
+    "EXPERIMENT_TRACKER.md": {
+      "category": "tracking",
+      "access": "read-write",
+      "size_bytes": 7938,
+      "sha256": "46cebaefc18c43ded4ead3f4ea0d6576c25bce95741d2d064c7e74ec423bc482",
+      "locked": false
+    },
+    "GITLOG.md": {
+      "category": "tracking",
+      "access": "read-write",
+      "size_bytes": 4980,
+      "sha256": "6111e7d01b91ef009a42b723b06e65368af73d428cb791bd888cbdc632c73495",
+      "locked": false
+    },
+    "README.md": {
+      "category": "documentation",
+      "access": "read-write",
+      "size_bytes": 7505,
+      "sha256": "276cc018e354c5c0aebc26f874ce55bac2b45e8ff1d5361b2a60acb194649d4a",
+      "locked": false
+    },
+    "benchmarks/ground_truth/golden_ground_truth.json": {
+      "category": "ground_truth_regression",
       "access": "read-only",
-      "size_bytes": 13039,
-      "sha256": "e752939ee8399d80ef96f59a2143384d933b8f39c5c6335fa395823fcc9ad242",
+      "size_bytes": 59457,
+      "sha256": "34015e498e41b14527a0252b9c1a4fcfdeb94db9c92897fb2e68d7561f0535e3",
       "locked": true
     },
-    "docs/Open-Source Agent Series Scope Research and Where to Start.docx": {
-      "category": "reference",
-      "access": "read-only",
-      "size_bytes": 10438,
-      "sha256": "68a257df1d5fee1e3fead813225b70c688543dc593a5a701f885a39a9edd3b9e",
-      "locked": true
+    "benchmarks/ground_truth/ground_truth_report.md": {
+      "category": "ground_truth_regression",
+      "access": "read-write",
+      "size_bytes": 3259,
+      "sha256": "a8f3f757b71ab0f7eb7062cf3bfd8da634630a966aaeae263d7829be8410685c",
+      "locked": false
     },
-    "docs/protocol_locked.md": {
-      "category": "protocol",
-      "access": "read-only",
-      "size_bytes": 5983,
-      "sha256": "8bd1a3f35bc79541c04b0e6f8bb3fb23036da0a412474bf84956317ed7d4a78a",
-      "locked": true
+    "benchmarks/ground_truth/human_labeling_worksheet.csv": {
+      "category": "ground_truth_regression",
+      "access": "read-write",
+      "size_bytes": 22273,
+      "sha256": "57e38574ee43b825dd90f2dca8e1a9094458c493ce13f27ae519e8d60cecdddb",
+      "locked": false
+    },
+    "benchmarks/ground_truth/human_labeling_worksheet.md": {
+      "category": "ground_truth_regression",
+      "access": "read-write",
+      "size_bytes": 24601,
+      "sha256": "a2ec8500c51591883a31a4b53dfd3fdb25e07041b3a4d4ac166fffc33774b3af",
+      "locked": false
+    },
+    "benchmarks/ground_truth/rater_1_labels.json": {
+      "category": "ground_truth_regression",
+      "access": "read-write",
+      "size_bytes": 55433,
+      "sha256": "c1045ce593fe44f98c4d7720405e88ad6e915303135889fec2f104506afe8049",
+      "locked": false
+    },
+    "benchmarks/ground_truth/rater_2_labels.json": {
+      "category": "ground_truth_regression",
+      "access": "read-write",
+      "size_bytes": 53648,
+      "sha256": "d7b0495efa34fb1ee159db6206b49cec9c4af16b721dac940a1e7fb51a5a46a6",
+      "locked": false
+    },
+    "benchmarks/ground_truth/rater_template.md": {
+      "category": "ground_truth_regression",
+      "access": "read-write",
+      "size_bytes": 1661,
+      "sha256": "7f7fff9d5caa57875ab4a402887b7599d2b1bb8cb7dac5c0168d901615fb5dbc",
+      "locked": false
     },
     "benchmarks/research/gh_aw_audit.md": {
       "category": "research_audit",
       "access": "read-write",
       "size_bytes": 4792,
       "sha256": "3196bdf95ce0876a513de483ab355721ac2ea4b292ef6331f23652200f73cdc0",
+      "locked": false
+    },
+    "benchmarks/research/s2_s3_track_b_audit.md": {
+      "category": "research_audit",
+      "access": "read-write",
+      "size_bytes": 5641,
+      "sha256": "edeb31e86750fa982ff0e99178da603f6de8ec6e51bd082009f408cb42935acb",
+      "locked": false
+    },
+    "benchmarks/results/s0/audit_report.md": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 3710,
+      "sha256": "2dc6aeca60277d3aab69628d2fea113705cbd169c1f132449ca123236f15f554",
+      "locked": false
+    },
+    "benchmarks/results/s0/delgan_loguru_s0.json": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 4347,
+      "sha256": "50452e9465f4965f22d8ad028612496454016ab42577cfc6c7d7a50069b5189c",
+      "locked": false
+    },
+    "benchmarks/results/s0/execution_metadata.json": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 1291,
+      "sha256": "27e5b36dddf48ecbc812bafa2bcea5721545aa3dbb8330d7382f450ca94a19bb",
+      "locked": false
+    },
+    "benchmarks/results/s0/fastapi_typer_s0.json": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 6154,
+      "sha256": "b2aab1e9745420a732c43fb8dc14df7098f06f9bbac8d66a836c8c47617c0556",
+      "locked": false
+    },
+    "benchmarks/results/s0/pallets_flask_s0.json": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 196,
+      "sha256": "bd97306cfd2c96f3617d9b3af9201795553e5df00701b3154c836c5d2ffd3bd5",
+      "locked": false
+    },
+    "benchmarks/results/s2/audit_report.md": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 4962,
+      "sha256": "de24732394d2d5e1502deab170b0306c88b090151dc4f74d8c65bf85106600dd",
+      "locked": false
+    },
+    "benchmarks/results/s2/delgan_loguru_s2.json": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 6339,
+      "sha256": "dcd774d250e4b5182f13b08de02f0f052e2f83af27b6197cdee1c09caf374d3c",
+      "locked": false
+    },
+    "benchmarks/results/s2/execution_metadata.json": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 1301,
+      "sha256": "1f6c62638131f12c50a9d54a5812f31d6f0cd35cfc1b4ff80fa06d2f255be5d8",
+      "locked": false
+    },
+    "benchmarks/results/s2/fastapi_typer_s2.json": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 6979,
+      "sha256": "d63725c56cbae65c835fc3a65e468f522d5756deca7e8a090f785bf8a3ccb400",
+      "locked": false
+    },
+    "benchmarks/results/s2/pallets_flask_s2.json": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 196,
+      "sha256": "61bda315c21bdcede88ef85d2c3b44422cb9c2339e45f429bdaca71826419cfb",
       "locked": false
     },
     "benchmarks/snapshots/T0_metadata.json": {
@@ -137,81 +249,116 @@
       "sha256": "aa9be8211469c615e4371ea84f55931ccc1af568dccc3bcbcf32bdf6d6500ff5",
       "locked": true
     },
-    "benchmarks/results/s0/audit_report.md": {
-      "category": "evaluation_output",
-      "access": "read-write",
-      "size_bytes": 2897,
-      "sha256": "a4ca676a115000ea56c66baa146ed29e9064cd35cf529b2a3b03a2529f11f1e5",
-      "locked": false
-    },
-    "benchmarks/results/s0/delgan_loguru_s0.json": {
-      "category": "evaluation_output",
-      "access": "read-write",
-      "size_bytes": 4347,
-      "sha256": "50452e9465f4965f22d8ad028612496454016ab42577cfc6c7d7a50069b5189c",
-      "locked": false
-    },
-    "benchmarks/results/s0/execution_metadata.json": {
-      "category": "evaluation_output",
-      "access": "read-write",
-      "size_bytes": 1291,
-      "sha256": "27e5b36dddf48ecbc812bafa2bcea5721545aa3dbb8330d7382f450ca94a19bb",
-      "locked": false
-    },
-    "benchmarks/results/s0/fastapi_typer_s0.json": {
-      "category": "evaluation_output",
-      "access": "read-write",
-      "size_bytes": 6154,
-      "sha256": "b2aab1e9745420a732c43fb8dc14df7098f06f9bbac8d66a836c8c47617c0556",
-      "locked": false
-    },
-    "benchmarks/results/s0/pallets_flask_s0.json": {
-      "category": "evaluation_output",
-      "access": "read-write",
-      "size_bytes": 196,
-      "sha256": "bd97306cfd2c96f3617d9b3af9201795553e5df00701b3154c836c5d2ffd3bd5",
-      "locked": false
-    },
-    "benchmarks/ground_truth/golden_ground_truth.json": {
-      "category": "ground_truth",
+    "docs/Maintainer Brief Feasibility Study Protocol.docx": {
+      "category": "reference",
       "access": "read-only",
-      "size_bytes": 59457,
-      "sha256": "34015e498e41b14527a0252b9c1a4fcfdeb94db9c92897fb2e68d7561f0535e3",
+      "size_bytes": 13039,
+      "sha256": "e752939ee8399d80ef96f59a2143384d933b8f39c5c6335fa395823fcc9ad242",
       "locked": true
     },
-    "benchmarks/ground_truth/ground_truth_report.md": {
-      "category": "ground_truth",
+    "docs/Open-Source Agent Series Scope Research and Where to Start.docx": {
+      "category": "reference",
+      "access": "read-only",
+      "size_bytes": 10438,
+      "sha256": "68a257df1d5fee1e3fead813225b70c688543dc593a5a701f885a39a9edd3b9e",
+      "locked": true
+    },
+    "docs/designs/SITEMAP.md": {
+      "category": "design_spec",
       "access": "read-write",
-      "size_bytes": 1487,
-      "sha256": "1ed5852008f916823da9240ca449918743ccd35fa5640338fce3a1d1ba2d28bc",
+      "size_bytes": 3596,
+      "sha256": "94675707afb708dc0c3ec0e46de9c88d99e6fc84f6be358ae077271a535a0912",
       "locked": false
     },
-    "benchmarks/ground_truth/rater_1_labels.json": {
-      "category": "ground_truth",
+    "docs/designs/comprehension_report.md": {
+      "category": "design_spec",
       "access": "read-write",
-      "size_bytes": 55433,
-      "sha256": "c1045ce593fe44f98c4d7720405e88ad6e915303135889fec2f104506afe8049",
+      "size_bytes": 8382,
+      "sha256": "2e42e69fd21f99a4adf8ecadbd119148c4aa05a4a2c256eb50f9ab0c72514243",
       "locked": false
     },
-    "benchmarks/ground_truth/rater_2_labels.json": {
-      "category": "ground_truth",
+    "docs/designs/consolidated_review_report.md": {
+      "category": "design_spec",
       "access": "read-write",
-      "size_bytes": 53648,
-      "sha256": "d7b0495efa34fb1ee159db6206b49cec9c4af16b721dac940a1e7fb51a5a46a6",
+      "size_bytes": 18051,
+      "sha256": "0bea0a1c502dc650037d439db9387f7b2cc4d77e0e35690ffaf6d9a2facf31d9",
       "locked": false
     },
-    "benchmarks/ground_truth/rater_template.md": {
-      "category": "ground_truth",
+    "docs/designs/critic_report.md": {
+      "category": "design_spec",
       "access": "read-write",
-      "size_bytes": 1661,
-      "sha256": "7f7fff9d5caa57875ab4a402887b7599d2b1bb8cb7dac5c0168d901615fb5dbc",
+      "size_bytes": 11299,
+      "sha256": "fc8a427288b49bcfc57eaa05ed0bc5a204037b004ef0eaed632fb4672615c4f2",
+      "locked": false
+    },
+    "docs/designs/day_3_implementation_plan.md": {
+      "category": "design_spec",
+      "access": "read-write",
+      "size_bytes": 16266,
+      "sha256": "10021224d275f248de5b4694f81b6ba3866a4aba2b154476effada8729c3470b",
+      "locked": false
+    },
+    "docs/designs/day_3_protocol_amendments_and_s2_sandbox.md": {
+      "category": "design_spec",
+      "access": "read-write",
+      "size_bytes": 28319,
+      "sha256": "9ee310d352cbb6edf999c0a74997479b53cd0cf332cc6c8ef5756a2f046031a5",
+      "locked": false
+    },
+    "docs/designs/day_4_maintainer_brief_architecture.md": {
+      "category": "design_spec",
+      "access": "read-write",
+      "size_bytes": 14130,
+      "sha256": "fdca714130e30e922da114299475d06356867d7006e605a510ff2c9735ec2e9d",
+      "locked": false
+    },
+    "docs/designs/historical_replay_benchmark.md": {
+      "category": "design_spec",
+      "access": "read-only",
+      "size_bytes": 26013,
+      "sha256": "f52a9c48f4b15c3e0a6cf5987122f6714c31b64023558533d8ce4a48bf14e687",
+      "locked": true
+    },
+    "docs/designs/implementation_readiness_report.md": {
+      "category": "design_spec",
+      "access": "read-write",
+      "size_bytes": 10188,
+      "sha256": "3f1013e51d45e15444ab2cb96114f40b4a24616eaa2e1a19534b59aa672f6a6f",
+      "locked": false
+    },
+    "docs/designs/intermediate_zoom_out_report.md": {
+      "category": "design_spec",
+      "access": "read-write",
+      "size_bytes": 8908,
+      "sha256": "dd079486f108b139205146d38b09f87a394b0277f4945f3c4d65398c4dd1abca",
+      "locked": false
+    },
+    "docs/designs/zoom_out_report.md": {
+      "category": "design_spec",
+      "access": "read-write",
+      "size_bytes": 13742,
+      "sha256": "646fbb121df008cb818ca4bc752b3be31343467dd76ec0d6d7b446cf6bd383da",
+      "locked": false
+    },
+    "docs/protocol_locked.md": {
+      "category": "protocol",
+      "access": "read-only",
+      "size_bytes": 29750,
+      "sha256": "f88a2443dfa32b39c0feac45cd79509831c94dde5e4a82cd53e318596f68a184",
+      "locked": true
+    },
+    "docs/research/outcome_based_evaluation.md": {
+      "category": "research",
+      "access": "read-write",
+      "size_bytes": 33936,
+      "sha256": "06c07701871210879089f9f08d6f7d2030b220f819625e782626fdef6959109a",
       "locked": false
     },
     "scripts/prepare_ground_truth.py": {
       "category": "tooling",
       "access": "read-write",
-      "size_bytes": 16810,
-      "sha256": "ccaa232da65a2a0e56075b1df23365d2125a14a158742ffb6a97a1ffb1d99505",
+      "size_bytes": 18454,
+      "sha256": "6364da45fac151d792377ce9fe8964eb54b9bf2374f1c4de66ef75294364b11e",
       "locked": false
     },
     "scripts/s0_baseline.py": {
@@ -221,11 +368,53 @@
       "sha256": "47d97518e15482195a29e1cda4d0a796c34f87a354752be5c4b28de76bc38db2",
       "locked": false
     },
+    "scripts/s2_repokeeper_runner.py": {
+      "category": "tooling",
+      "access": "read-write",
+      "size_bytes": 10303,
+      "sha256": "622ade4f725d6a9d2bfc8d7c633841590a66268b90b803fb78637f909b432254",
+      "locked": false
+    },
+    "scripts/score_evaluator.py": {
+      "category": "tooling",
+      "access": "read-write",
+      "size_bytes": 9003,
+      "sha256": "818ec292551aedb34b8a21965db12fa5693f97d586bac718a193b4cf3b416718",
+      "locked": false
+    },
     "scripts/snapshot_collector.py": {
       "category": "tooling",
       "access": "read-write",
       "size_bytes": 13091,
       "sha256": "7f0db99b4c7277030af0cca1da4cf7eb20f0d2e2ffa34a2da86e851aeb50200c",
+      "locked": false
+    },
+    "src/repokeeper/__init__.py": {
+      "category": "source_code",
+      "access": "read-write",
+      "size_bytes": 87,
+      "sha256": "13626dad200ba1e134023f85ba4bc211b00b5a370f67ffcf3bde31529f6499b4",
+      "locked": false
+    },
+    "src/repokeeper/patrol.py": {
+      "category": "source_code",
+      "access": "read-write",
+      "size_bytes": 4854,
+      "sha256": "fb03133187edbfcf12d3beff426740264ff0a8471a514697d5836e233b82d123",
+      "locked": false
+    },
+    "tests/test_s2_runner.py": {
+      "category": "test_suite",
+      "access": "read-write",
+      "size_bytes": 4066,
+      "sha256": "d2301aebfd688982df4bd8f862c067f828fab0e5b139def88203aaed1c1896b3",
+      "locked": false
+    },
+    "tests/test_score_evaluator.py": {
+      "category": "test_suite",
+      "access": "read-write",
+      "size_bytes": 4231,
+      "sha256": "0c126d8f4826fd72d3052b58cc8ca2a75c21de5b959ae56592fc08e0b8ea4cf9",
       "locked": false
     }
   }

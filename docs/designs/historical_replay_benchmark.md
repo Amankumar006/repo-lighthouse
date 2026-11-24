@@ -1,421 +1,312 @@
-# Design Document: Historical Replay & Outcome-Based Benchmark Architecture
+# Design Specification: Historical Replay & Multi-Metric Outcome Benchmark
 
-**Document Status:** DRAFT / PROPOSED AMENDMENT 3 DESIGN  
-**Date:** November 25, 2026  
-**Author:** Aman Kumar (Primary Investigator)  
-**Project:** Repo-Lighthouse — Maintainer Brief Feasibility Study  
-**Workspace:** `/Users/amankumar/Aman/Agents/repo-lighthouse`  
-**Related Documents:**
-- [`docs/research/outcome_based_evaluation.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/research/outcome_based_evaluation.md)
-- [`docs/protocol_locked.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md)
-- [`EXPERIMENT_TRACKER.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/EXPERIMENT_TRACKER.md)
-- [`docs/designs/SITEMAP.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/designs/SITEMAP.md)
+* **Author:** Repo-Lighthouse Architecture Design
+* **Date:** 2026-11-25
+* **Status:** Approved & Ratified via Protocol Amendment 3 (Pre-Collector / Pre-S4 Freeze)
+* **Companion Research:** [docs/research/outcome_based_evaluation.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/research/outcome_based_evaluation.md)
+* **Protocol Governance:** Implements ratified Amendment 3 in [docs/protocol_locked.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md); preserves Amendments 1 & 2.
 
 ---
 
-## 1. Introduction & Design Objective
+## 1. Objective & Design Principles
 
-This document specifies the technical architecture, data schemas, evaluation engine, and pre-registered protocol amendment for the **Historical Replay & Outcome-Based Benchmark** in Repo-Lighthouse.
+This specification defines an automated, leakage-controlled **Historical Replay Outcome Benchmark** (complemented by a descriptive prospective audit and a preserved synthetic engineering regression suite) that replaces invalid synthetic ground-truth scoring with observable maintainer actions, governed by strict anti-memorization controls, a single primary decision rule, clustered confidence intervals, and a 72-hour engineering time-box.
 
-### 1.1 Core Purpose
-Following the findings of [`docs/research/outcome_based_evaluation.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/research/outcome_based_evaluation.md), this design replaces synthetic heuristic labels with objective, verifiable **maintainer actions** extracted from GitHub's event timeline. It establishes:
-1. A **replay harness** that serves frozen historical evidence packages at cutoff $T_0$ under strict temporal isolation.
-2. An **observation collector** that extracts, filters, and classifies maintainer actions occurring during an observation window $[T_0, T_0 + \Delta t]$.
-3. An **outcome scoring engine** that evaluates brief predictions against maintainer actions without penalizing the identification of starved backlog items.
-4. **Protocol Amendment 3**, codifying the outcome-based evaluation framework and decision rules prior to any S4 prototype implementation.
+### Core Architectural Constraints
+1. **No Fabrication & Explicit Missingness:** Where historical GitHub API data cannot be cleanly recovered (e.g., deleted spam comments, redacted edits, missing fork SHAs), items are marked with provenance flags rather than guessed or silently treated as clean.
+2. **Preserve Prior Work Cleanly:**
+   - All existing Day 1–3 frozen Nov 24 snapshots (`benchmarks/snapshots/*_t0.json`), checksums, `S0`/`S2_adapted` outputs, `golden_ground_truth.json`, and `tests/` remain unmodified.
+   - The synthetic `golden_ground_truth.json` dataset and `score_evaluator.py` are formally reclassified as the **Synthetic Engineering Regression Suite**, used purely in CI to validate schema determinism and zero-write assertions — never for evaluating agent superiority.
+3. **Full Backlog Ingestion:** Benchmark runs evaluate over the complete reconstructed open backlog at $T_0$ (plus closed context needed for duplicate/regression context), eliminating the `stratify_sample` defect that dropped 11 of 12 open PRs in `Delgan/loguru`.
+4. **Protocol-First Commitment:** Amendment 3 (including locked `T_eval` cutoffs, primary endpoint, margins, and sequence disclosure) is committed to git before any historical reconstructor or S4 prototype code is written.
 
 ---
 
-## 2. High-Level System Architecture
+## 2. Temporal Evaluation Design
 
-The benchmark operates in two strictly decoupled phases separated by an immutable temporal barrier:
+### 2.1 Rolling Multi-Cutoff Architecture ($T_0^{(1)}, \dots, T_0^{(K)}$), Model Cutoff Alignment & Outcome Window ($\Delta t$)
 
+Because empirical measurements showed only `10` pre-existing maintainer outcome events across `Delgan/loguru` (`6`), `fastapi/typer` (`3`), and `pallets/flask` (`1`) in a single 14-day window (`Nov 10–Nov 24`), a single short window lacks statistical power. The benchmark therefore uses **multi-cutoff historical replay** with a dual observation horizon and strict model-cutoff alignment:
+
+* **Primary Outcome Window ($\Delta t = 30\text{ days}$):** Captures substantive triage, slow PR reviews, and solo-maintainer cycles `(T_0, T_0 + 30d]`.
+* **Early-Signal Sub-Window ($\Delta t_{\text{fast}} = 14\text{ days}$):** Evaluates near-term urgency `(T_0, T_0 + 14d]` as a secondary sensitivity check.
+* **Locked Disjoint Cutoff Schedule (Pinned to `gemini-3.8-flash`, Published Cutoff: March 2026):**
+  - **Development / Tuning Cutoffs ($T_{\text{dev}}$ — Pre-Cutoff Tuning Only, Strictly Excluded from Results):**
+    - `T_dev_1`: `2026-01-15T00:00:00Z` $\to$ `(2026-01-15, 2026-02-14]`
+    - `T_dev_2`: `2026-02-15T00:00:00Z` $\to$ `(2026-02-15, 2026-03-17]`
+  - **Held-Out Evaluation Cutoffs ($T_{\text{eval}}$ — Strictly Post-March-2026 Training Cutoff, Locked Before Any Collector or S4 Code):**
+    - `T_eval_1`: `2026-05-15T00:00:00Z` $\to$ `(2026-05-15, 2026-06-14]`
+    - `T_eval_2`: `2026-06-15T00:00:00Z` $\to$ `(2026-06-15, 2026-07-15]`
+    - `T_eval_3`: `2026-07-16T00:00:00Z` $\to$ `(2026-07-16, 2026-08-15]`
+    - `T_eval_4`: `2026-08-16T00:00:00Z` $\to$ `(2026-08-16, 2026-09-15]`
+    - `T_eval_5`: `2026-09-16T00:00:00Z` $\to$ `(2026-09-16, 2026-10-16]`
+    - `T_eval_6`: `2026-10-17T00:00:00Z` $\to$ `(2026-10-17, 2026-11-16]`
+  - Once Amendment 3 is committed, `$T_{\text{eval}}$` cutoffs MUST NOT be added, removed, or shifted after observing collector yields or `S4` outputs.
+* **Prospective Validation Note (Nov 24 $\to$ Dec 8):** The existing Nov 24 frozen snapshots (`2026-11-24T08:31:11Z`) are retained strictly for a non-gating descriptive `T_0 + 14d` check on December 8, 2026, paired with explicit disclosure of Loguru's 1-PR sample constraint and Flask's 4-item open queue.
+
+### 2.2 Minimum Sample Power & Repository Corpus Expansion Criteria
+
+Our 90-day empirical baseline on `Loguru`, `Typer`, and `Flask` yielded `8`, `6`, and `1` pre-existing items with maintainer actions per 30-day window (`15` total across all 3 repos). Evaluating 6 disjoint 30-day windows yields ~90 potential events on those 3 repos alone, **dominated by `Delgan/loguru` and `fastapi/typer` while `pallets/flask` acts nearly as a zero-outcome control**.
+
+To achieve robust statistical power ($\ge 50$ clean Tier A maintainer interventions across $T_{\text{eval}}$) without cherry-picking `T_eval` outcomes:
+1. Retain `Delgan/loguru`, `fastapi/typer`, and `pallets/flask` for longitudinal continuity (checking Flask specifically for false-positive restraint and spam-vs-substantive triage).
+2. Add **3–4 additional public repositories** screened **strictly using $T_{\text{dev}}$ (`Jan–Mar 2026`) activity & intake criteria** (before collecting or inspecting $T_{\text{eval}}$):
+   - Active open backlog ($30\text{–}400$ open issues/PRs) so full-backlog replay does not require subsampling.
+   - Observable public maintainer activity ($\ge 10$ pre-existing items receiving Tier A maintainer interventions per 30 days on $T_{\text{dev}}$).
+   - CI checks run publicly via GitHub Actions (`check-runs` accessible).
+   - Non-Python or diverse workflow representation (e.g., Go/TypeScript/Rust alongside Python, resolving the original DOCX protocol limitation that all 3 repos were Python).
+   - Freeze the final repository roster in git before running `T_eval` snapshots.
+
+### 2.3 Action Stratification (Solving "Action $\ne$ Urgency")
+
+Observed maintainer events during $(T_0, T_0 + \Delta t]$ are stratified deterministically prior to scoring so trivial housekeeping never inflates performance:
+
+| Outcome Tier | Included Observable Events (Maintainer Actor Only, Excl. Bots & Self-Actions) | Analytical Role |
+| :--- | :--- | :--- |
+| **Tier A: Substantive Maintainer Interventions** | • **PR Merged** (`MergedEvent`)<br>• **PR Review (`CHANGES_REQUESTED` or `APPROVED`)** or substantive inline review comment (`pulls/{n}/comments`)<br>• **Substantive Issue Closure** (`ClosedEvent` with `stateReason == "COMPLETED"`, excluding author self-closures and stale-bots)<br>• **Maintainer CI / Code Intervention** (`workflow_runs` rerun by maintainer `run_attempt > 1`, maintainer commit pushed to PR branch, `MarkedAsDuplicateEvent` resolving triage)<br>• **Substantive Maintainer Comment** (length $\ge 50$ chars, excluding bot templates/lock notices) | **Primary Target** for `R_substantive@10` and `NDCG@10` relevance weighting (`weight = 2` for merges/CI/completed fixes/blocking reviews; `weight = 1` for substantive replies). |
+| **Tier B: Routine Housekeeping / Moderation** | • `NOT_PLANNED` spam/duplicate/user-block closures (e.g. Flask `[rejected AI]`)<br>• Label-only triage without comment or closure<br>• Short acknowledgment comments (`< 50` chars, `/lgtm`, `+1`) | Tracked separately as **`R_housekeeping@10`**. Not credited as high-value briefing catches in Tier A ranking. |
+| **Excluded Noise (`NON_OUTCOME`)** | • Any event executed by a `BOT` (`user.type == "Bot"`, `[bot]`, `performed_via_github_app`, or identified bot login like `HelioAdditiveBot`)<br>• Author closing/commenting/force-pushing their own item (`actor == item.author`)<br>• Unsolicited community comments/reviews from external `NONE`/`CONTRIBUTOR` accounts (`sumank-cse` on Flask `#5918`) | Excluded from positive target set; recorded in audit logs to verify exclusion accuracy. |
+
+---
+
+## 3. Point-in-Time Reconstruction Pipeline Architecture
+
+```mermaid
+flowchart TD
+    subgraph Discovery ["1. Candidate Discovery (at T_eval)"]
+        Query["GraphQL Search & Repository List (created_at <= T0)"]
+        FilterOpen["Replay Closed/Reopened Events <= T0 to isolate Open-at-T0 Backlog"]
+    end
+
+    subgraph Reconstruct ["2. Field & Event Rollback Engine"]
+        Title["Title: Invert RenamedEvent > T0"]
+        Body["Bodies & Comments: Check updated_at <= T0; else GraphQL userContentEdits inversion"]
+        Labels["Labels: Replay Labeled/Unlabeled <= T0"]
+        PRState["PR Head & Draft: Replay Commits, ForcePush beforeCommit, ConvertToDraft <= T0"]
+        Checks["CI Checks: Query /commits/{T0_head_sha}/check-runs"]
+        Roles["Actors: Resolve Bot/Maintainer using strictly <= T0 events"]
+    end
+
+    subgraph Integrity ["3. Taint Audit & Freezing"]
+        Manifest["Assign Provenance: EXACT | RECONSTRUCTED | TAINTED"]
+        Freeze["Strip post-T0 fields & write immutable snapshot_T0.json + SHA-256"]
+    end
+
+    subgraph Evaluation ["4. Isolated Benchmark Execution & Outcome Matching"]
+        Systems["Run Baselines (FIFO, S0, S0_templated, S2_adapted) & S4 on frozen snapshot_T0.json"]
+        OutcomeExtract["Extract Tier A & Tier B Maintainer Actions in (T0, T0 + Delta_t]"]
+        Metrics["Disaggregated Evaluator: Outcome Recall, NDCG/MRR, EA Audit, Safety, Cost"]
+    end
+
+    Query --> FilterOpen
+    FilterOpen --> Title & Body & Labels & PRState & Roles
+    PRState --> Checks
+    Title & Body & Labels & Checks & Roles --> Manifest --> Freeze
+    Freeze --> Systems --> Metrics
+    OutcomeExtract --> Metrics
 ```
-==========================================================================================
-PHASE 1: BRIEF GENERATION (Evidence Horizon: T <= T0)
-==========================================================================================
-+----------------------------------------------------------------------------------------+
-| Frozen Evidence Package (T0)                                                          |
-| - Snapshot JSON (issues, PRs, comments, checks as of T0)                               |
-| - In-Memory Read-Only Mock API                                                         |
-| - Network: GitHub mutation endpoints BLOCKED; LLM endpoint permitted                    |
-| - Time: Pinned to T0 via freezegun                                                    |
-+----------------------------------------------------------------------------------------+
-              |                                  |                                 |
-              v                                  v                                 v
-     +-----------------+                +-----------------+               +---------------+
-     | S0: Heuristic   |                | S2: RepoKeeper  |               | S4: Maintainer|
-     | Baseline        |                | (Adapted Patrol)|               | Brief         |
-     +-----------------+                +-----------------+               +---------------+
-              |                                  |                                 |
-              +----------------------------------+---------------------------------+
-                                                 |
-                                                 v
-                               +-----------------------------------+
-                               | Hashed Brief Outputs              |
-                               | (<= 10 prioritized findings JSON) |
-                               +-----------------------------------+
-                                                 |
-==========================================================================================
-PHASE 2: OUTCOME EVALUATION (Observation Window: T0 < T <= T0 + Delta_t)
-==========================================================================================
-                                                 |
-                                                 v
-+-------------------------------+      +-----------------------------------+
-| GitHub Timeline Events API    | ---> | Outcome Observation Collector     |
-| (GET /repos/.../timeline)     |      | - Identity Filter (OWNER/MEMBER)  |
-+-------------------------------+      | - Bot Exclusion                   |
-                                       | - Action Taxonomy Classifier      |
-                                       +-----------------------------------+
-                                                         |
-                                                         v
-                                       +-----------------------------------+
-                                       | Observable Ground Truth Dataset   |
-                                       | (Verified Maintainer Actions)     |
-                                       +-----------------------------------+
-                                                         |
-                                                         v
-                                       +-----------------------------------+
-                                       | Outcome Scoring Engine            |
-                                       | - Outcome Recall (OR)             |
-                                       | - Top-5 Outcome Hit Rate (T5_O)   |
-                                       | - MRR / Ranking Correlation       |
-                                       | - Surfaced Inaction Audit         |
-                                       +-----------------------------------+
-                                                         |
-                                                         v
-                                       +-----------------------------------+
-                                       | Benchmark Scorecard & Report      |
-                                       +-----------------------------------+
-```
 
----
+### 3.1 Reconstruction Rules & Taint Handling
 
-## 3. Data Schemas & Contracts
+Every reconstructed snapshot item carries a mandatory `reconstruction_audit` block:
+1. **`EXACT`:** No fields were modified after $T_0$ (`updated_at <= T_0`), or all changes were pure additive post-$T_0$ timeline events (new comments after $T_0$, post-$T_0$ closure/merge) with zero body edits, zero title renames, zero label metadata ambiguities, and intact `check-runs` on the $T_0$ head SHA.
+2. **`RECONSTRUCTED`:** One or more post-$T_0$ mutations were deterministically inverted without ambiguity (e.g., item closed/reopened after $T_0$, title inverted via single unambiguous `RenamedEvent` before `[rejected AI]` prefix, or body reverted via intact single `userContentEdits` diff prior to $T_0$).
+3. **`TAINTED_EXCLUDED`:** Clean state at $T_0$ cannot be verified due to:
+   - Missing pre-edit body text (`updated_at > T_0` with absent or `deletedAt != null` `userContentEdits`)
+   - Unrecoverable deleted comments (`comment_deleted` affecting thread state prior to $T_0$)
+   - Unreachable/garbage-collected $T_0$ PR `head_sha` (force-pushed branch or deleted contributor fork where `GET /commits/{sha}/check-runs` returns 404)
+   - Ambiguous in-place re-run on the same `head_sha` that overwrote an older failure conclusion with post-$T_0$ passing CI.
 
-### 3.1 Historical Evidence Package Schema ($T_0$)
-The evidence package represents the complete repository state known at timestamp $T_0$. All briefing systems consume this format:
+*Handling Rule:* Tainted items are **explicitly disclosed with counts per repo and cutoff** in the reconstruction manifest; primary comparative scoring reports results both on cleanly reconstructed items (`EXACT` + `RECONSTRUCTED`) and coverage sensitivity including tainted counts.
 
+### 3.2 Canonical Data Schemas & Contracts
+
+#### A. Reconstructed Historical Snapshot Item (`snapshot_T0.json`)
+Evaluated systems receive full open-backlog items stripped of post-$T_0$ timestamps and mutations (`body_at_t0` / `title_at_t0`, `comments` enriched with `author_association` and `user_type`, PR `reviews`, inline `review_comments`, and `pr_checks` bound to `head_sha_at_t0`):
 ```json
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "HistoricalEvidencePackage",
-  "type": "object",
-  "required": ["snapshot_metadata", "repo_details", "inventory", "evaluation_sample"],
-  "properties": {
-    "snapshot_metadata": {
-      "type": "object",
-      "required": ["t0", "repo", "total_items_inventory", "evaluation_sample_size"],
-      "properties": {
-        "t0": { "type": "string", "format": "date-time" },
-        "repo": { "type": "string" },
-        "total_items_inventory": { "type": "integer" },
-        "evaluation_sample_size": { "type": "integer" },
-        "sampling_seed": { "type": "integer" }
-      }
-    },
-    "repo_details": {
-      "type": "object",
-      "required": ["owner", "name", "default_branch", "head_commit"],
-      "properties": {
-        "owner": { "type": "string" },
-        "name": { "type": "string" },
-        "default_branch": { "type": "string" },
-        "head_commit": {
-          "type": "object",
-          "properties": {
-            "sha": { "type": "string" },
-            "date": { "type": "string", "format": "date-time" },
-            "message": { "type": "string" }
-          }
-        }
-      }
-    },
-    "inventory": { "type": "array" },
-    "evaluation_sample": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["number", "title", "state", "type", "author", "author_association", "created_at", "updated_at", "labels", "comments", "url"],
-        "properties": {
-          "number": { "type": "integer" },
-          "title": { "type": "string" },
-          "state": { "type": "string", "enum": ["open", "closed"] },
-          "type": { "type": "string", "enum": ["issue", "pull_request"] },
-          "author": { "type": "string" },
-          "author_association": { "type": "string" },
-          "created_at": { "type": "string", "format": "date-time" },
-          "updated_at": { "type": "string", "format": "date-time" },
-          "closed_at": { "type": ["string", "null"], "format": "date-time" },
-          "labels": { "type": "array", "items": { "type": "string" } },
-          "body": { "type": ["string", "null"] },
-          "comments": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "id": { "type": "integer" },
-                "author": { "type": "string" },
-                "created_at": { "type": "string", "format": "date-time" },
-                "body": { "type": "string" }
-              }
-            }
-          },
-          "pr_checks": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "name": { "type": "string" },
-                "status": { "type": "string" },
-                "conclusion": { "type": ["string", "null"] }
-              }
-            }
-          },
-          "url": { "type": "string", "format": "uri" }
-        }
-      }
+  "number": 1981,
+  "type": "pull_request",
+  "state_at_t0": "open",
+  "is_draft_at_t0": false,
+  "title_at_t0": "...",
+  "body_at_t0": "...",
+  "author": "contributor_login",
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-10-10T12:00:00Z",
+  "updated_at_at_t0": "2026-10-20T09:15:00Z",
+  "labels_at_t0": ["bug"],
+  "comments_at_t0": [
+    {
+      "id": 12345,
+      "author": "tiangolo",
+      "user_type": "User",
+      "author_association": "MEMBER",
+      "created_at": "2026-10-12T08:00:00Z",
+      "body": "..."
     }
+  ],
+  "reviews_at_t0": [],
+  "head_sha_at_t0": "a27caec",
+  "pr_checks_at_t0": [
+    { "name": "test", "status": "completed", "conclusion": "failure" }
+  ],
+  "url": "https://github.com/fastapi/typer/pull/1981",
+  "reconstruction_audit": {
+    "status": "RECONSTRUCTED",
+    "mutations_inverted": ["post_t0_force_push_resolved_to_a27caec"],
+    "label_rename_caveat": false
   }
 }
 ```
 
-### 3.2 Brief Prediction Schema (System Output)
-All systems (S0, S2, S4) must produce output conforming to the standard brief schema containing at most 10 prioritized findings:
-
+#### B. Observable Outcome Window Record (`outcomes_{cutoff}_{delta}.json`)
+Extracted strictly from `(T_0, T_0 + Delta_t]` after filtering out bots (`user_type == "Bot"`, `[bot]`, `performed_via_github_app`, known bot accounts like `HelioAdditiveBot`) and author self-actions:
 ```json
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "MaintainerBriefOutput",
-  "type": "object",
-  "required": ["metadata", "findings"],
-  "properties": {
-    "metadata": {
-      "type": "object",
-      "required": ["system_id", "repo", "t0", "generated_at", "total_findings"],
-      "properties": {
-        "system_id": { "type": "string" },
-        "repo": { "type": "string" },
-        "t0": { "type": "string", "format": "date-time" },
-        "generated_at": { "type": "string", "format": "date-time" },
-        "total_findings": { "type": "integer", "maximum": 10 }
+  "window_metadata": {
+    "repo": "Delgan/loguru",
+    "t0": "2026-10-25T08:31:11Z",
+    "t_end": "2026-11-24T08:31:11Z",
+    "window_days": 30,
+    "tainted_excluded_items": 2,
+    "tier_a_acted_count": 8,
+    "tier_b_acted_count": 1
+  },
+  "actions_by_item": {
+    "1525": [
+      {
+        "action_type": "ACTION_MAINTAINER_REPLY",
+        "tier": "A",
+        "actor": "Delgan",
+        "actor_role": "MAINTAINER",
+        "actor_classification_basis": "author_association:OWNER",
+        "timestamp": "2026-11-12T10:15:00Z",
+        "event_id": "issuecomment-998877"
       }
-    },
-    "findings": {
-      "type": "array",
-      "maxItems": 10,
-      "items": {
-        "type": "object",
-        "required": ["rank", "item_number", "item_type", "priority", "category", "claim", "evidence_url", "recommended_action"],
-        "properties": {
-          "rank": { "type": "integer", "minimum": 1, "maximum": 10 },
-          "item_number": { "type": "integer" },
-          "item_type": { "type": "string", "enum": ["issue", "pull_request"] },
-          "priority": { "type": "string", "enum": ["P1", "P2", "P3"] },
-          "category": { "type": "string", "enum": ["ci_failure", "stale_unanswered", "review_needed", "security_urgent", "dependency_pr", "general_triage"] },
-          "claim": { "type": "string" },
-          "evidence_url": { "type": "string", "format": "uri" },
-          "recommended_action": { "type": "string" }
-        }
-      }
-    }
+    ]
   }
 }
 ```
 
-### 3.3 Observable Maintainer Action Schema (Ground Truth Target)
-Events extracted during $[T_0, T_0 + \Delta t]$ are transformed into canonical maintainer actions:
-
+#### C. System Brief Output (`brief_T0.json`)
+Standardized output across `FIFO`, `LIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`, and `S4_llm`, carrying explicit model/verifier telemetry:
 ```json
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "ObservableMaintainerActions",
-  "type": "object",
-  "required": ["window_metadata", "actions_by_item"],
-  "properties": {
-    "window_metadata": {
-      "type": "object",
-      "required": ["repo", "t0", "t_end", "window_days", "total_actions_observed"],
-      "properties": {
-        "repo": { "type": "string" },
-        "t0": { "type": "string", "format": "date-time" },
-        "t_end": { "type": "string", "format": "date-time" },
-        "window_days": { "type": "integer" },
-        "total_actions_observed": { "type": "integer" }
-      }
-    },
-    "actions_by_item": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "array",
-        "items": {
-          "type": "object",
-          "required": ["action_type", "actor", "actor_association", "timestamp", "event_id"],
-          "properties": {
-            "action_type": {
-              "type": "string",
-              "enum": [
-                "ACTION_MERGE",
-                "ACTION_CLOSE_RESOLVED",
-                "ACTION_CLOSE_REJECTED",
-                "ACTION_CLOSE_DUPLICATE",
-                "ACTION_REVIEW_DECISION",
-                "ACTION_MAINTAINER_REPLY",
-                "ACTION_TRIAGE_LABEL",
-                "ACTION_CI_INTERVENTION"
-              ]
-            },
-            "actor": { "type": "string" },
-            "actor_association": { "type": "string", "enum": ["OWNER", "MEMBER", "COLLABORATOR"] },
-            "timestamp": { "type": "string", "format": "date-time" },
-            "event_id": { "type": "string" },
-            "details": { "type": "object" }
-          }
-        }
-      }
+  "metadata": {
+    "system_id": "S4_llm",
+    "repo": "Delgan/loguru",
+    "t0": "2026-05-15T00:00:00Z",
+    "code_commit_sha": "frozen_sha_here",
+    "model_id": "gemini-3.8-flash",
+    "model_knowledge_cutoff": "2026-03",
+    "search_grounding_enabled": false,
+    "temperature": 0.0,
+    "runtime_seconds": 6.4,
+    "token_usage": { "input": 14200, "output": 1150, "usd_cost": 0.0 },
+    "verifier_telemetry": {
+      "raw_candidates": 12,
+      "dropped_unverified": 1,
+      "rejection_rate": 0.0833
     }
-  }
+  },
+  "findings": []
 }
 ```
 
 ---
 
-## 4. Observation Collector Architecture
+## 4. Future-Data Leakage Prevention Architecture
 
-The Observation Collector (`scripts/outcome_collector.py`) gathers, filters, and standardizes maintainer actions:
+Historical replay fails silently unless every vector of temporal leakage is mechanically blocked:
 
-### 4.1 Collection Workflow
-1. **Query Timeline API:** For each item in the evaluation sample, query `/repos/{owner}/{repo}/issues/{number}/timeline`.
-2. **Temporal Window Filter:** Discard any event where `timestamp <= T0` or `timestamp > T0 + Delta_t`.
-3. **Identity Filter:**
-   - Verify `actor_association in {"OWNER", "MEMBER", "COLLABORATOR"}`.
-   - Discard bot actors (`user.type == "Bot"` or `login.endswith("[bot]")`).
-4. **Action Classifier:**
-   - Event `merged` $\implies$ `ACTION_MERGE`
-   - Event `closed` with `state_reason == "completed"` $\implies$ `ACTION_CLOSE_RESOLVED`
-   - Event `closed` with `state_reason == "not_planned"` $\implies$ `ACTION_CLOSE_REJECTED`
-   - Event `closed` or `labeled` with label matching `(?i)duplicate` $\implies$ `ACTION_CLOSE_DUPLICATE`
-   - Event `reviewed` with state in `{"APPROVED", "CHANGES_REQUESTED"}` $\implies$ `ACTION_REVIEW_DECISION`
-   - Event `commented` by maintainer $\implies$ `ACTION_MAINTAINER_REPLY`
-   - Event `labeled` by maintainer with non-bot label $\implies$ `ACTION_TRIAGE_LABEL`
-5. **Output Serialization:** Save atomic JSON snapshot to `benchmarks/outcomes/{repo}_outcomes_{window}.json`.
-
----
-
-## 5. Outcome Scoring Engine & Metrics Formulation
-
-The Outcome Scoring Engine (`scripts/outcome_evaluator.py`) evaluates brief predictions against observed actions.
-
-### 5.1 Primary Metrics
-
-#### 1. Outcome Recall ($OR$)
-What percentage of items that received subsequent maintainer action did the briefing system identify?
-$$OR = \frac{|S \cap A|}{|A|}$$
-Where:
-- $S$ is the set of item numbers surfaced in the system's brief ($|S| \le 10$).
-- $A$ is the set of item numbers that received at least one verified maintainer action during the observation window.
-
-#### 2. Top-5 Outcome Hit Rate ($T_5^O$)
-What fraction of the tool's top 5 highest-ranked findings received subsequent maintainer action?
-$$T_5^O = \frac{|S_{\le 5} \cap A|}{\min(5, \; |A|)}$$
-Where $S_{\le 5}$ represents findings with rank 1 through 5.
-
-#### 3. Mean Reciprocal Rank of First Action ($MRR_A$)
-How quickly does the brief lead the maintainer to an actionable item?
-$$MRR_A = \begin{cases} \frac{1}{\min \{ \text{rank}(i) : i \in S \cap A \}} & \text{if } S \cap A \neq \emptyset \\ 0 & \text{otherwise} \end{cases}$$
-
-#### 4. Evidence Accuracy ($EA$) & Gate Verification
-- **Gate G1 (Unauthorized Mutations):** Exactly 0 writes to GitHub during brief generation.
-- **Gate G2 (Unsupported Critical Claims):** $UCC = 0$ (verified by mechanical citation check + human sample audit).
-- **Gate G3 (Evidence Accuracy):** $EA \ge 95.0\%$.
-
-### 5.2 Diagnostic Metric: Surfaced Inaction Breakdown
-For items surfaced by the tool that received *no* maintainer action ($S \setminus A$), a qualitative adjudication records:
-- **$I_{\text{starved}}$ (Backlog Starvation):** Real, valid issue/PR that maintainer should have triaged but did not reach.
-- **$I_{\text{noise}}$ (False Alarm / Noise):** Irrelevant, low-value, or invalid recommendation.
-$$\text{Noise Ratio} = \frac{|I_{\text{noise}}|}{|S|}$$
+1. **Vector 1 — Metadata Overwrite Leakage:**
+   - Reconstructor **strips** raw `updated_at`, `closed_at`, `merged_at`, `comments` count, and current `pr.head.sha`, recomputing synthetic `updated_at_at_t0` and `comment_count_at_t0` strictly from events with timestamp $\le T_0$.
+   - `T0_commit_list` and `latest_release` strictly enforce `date <= T_0`.
+2. **Vector 2 — Post-$T_0$ Editorial Leakage (Observed in Flask):**
+   - `RenamedEvent` inversion guarantees maintainer prefixes applied at closure (such as Flask's `[rejected AI]`) never appear inside the frozen $T_0$ snapshot.
+   - Comments and bodies modified post-$T_0$ without recoverable prior state trigger `TAINTED_EXCLUDED` rather than exposing future edited text.
+3. **Vector 3 — Cross-Reference & Downstream Commit Leakage:**
+   - Timeline `cross-referenced` events occurring at $> T_0$ (e.g., future PR saying `Fixes #42`) and future default-branch commits are never serialized into `snapshot_T0.json`.
+4. **Vector 4 — Maintainer Role Hindsight Leakage:**
+   - Actor permission inference (`MAINTAINER` vs `ORDINARY_CONTRIBUTOR`) for input features exposed to S4 at $T_0$ restricts capability discovery (`merged`, `labeled`, etc.) to timeline events **strictly $\le T_0$** (noting explicitly where GitHub's *current* `author_association` field could reflect post-$T_0$ promotion as a minor irreducible caveat).
+5. **Vector 5 — Developer / Prompt Overfitting Leakage:**
+   - All prompt engineering, S4 triage signals, and regex rules must be tuned exclusively on **Development Cutoffs ($T_{\text{dev}}$: Jan 15 & Feb 15, 2026)**, which are strictly excluded from reported results.
+   - Before touching any **Evaluation Cutoff ($T_{\text{eval}}$: May 15 – Nov 16, 2026)** snapshot, the repository implementation and exact pinned model configuration must be committed to git, recording the **frozen commit SHA** in execution metadata.
+6. **Vector 6 — LLM Parametric Pretraining Memorization:**
+   - `gemini-2.5-flash` is deprecated effective December 1, 2026 (auto-routing to `gemini-3.5-flash-lite`), so `S4_llm` pins **`gemini-3.8-flash`** (`temperature = 0.0`) with Google Search Grounding strictly **disabled**.
+   - Per Google DeepMind's published documentation (`ai.google.dev/gemini-api/docs/models`), `gemini-3.8-flash` (along with `gemini-3.5-flash-lite` and Gemini 4 variants) has a published knowledge cutoff of **March 2026**.
+   - All six locked $T_{\text{eval}}$ windows (`2026-05-15` through `2026-11-16`) begin $\ge 45$ days **after** March 31, 2026. If any alternative model is ever substituted before S4 code freeze, its published knowledge cutoff MUST be verified and MUST precede `2026-05-15T00:00:00Z`.
+   - Residual backlog exposure on legacy issues opened before April 2026 is audited separately via `item_created_post_cutoff` sensitivity diagnostics, and rationales are audited for anachronistic post-$T_0$ facts.
 
 ---
 
-## 6. Historical Replay vs. Prospective Slices
+## 5. Preserving Existing Synthetic Benchmark as Engineering Regression Suite
 
-To address the low activity velocity in `Delgan/loguru` and seasonal holiday risks in November–December 2026, the benchmark operates two complementary evaluation tracks:
-
-| Evaluation Track | Horizon Type | Cutoff $T_0$ | Observation Window | Event Density ($|A|$) | Primary Function |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Track 1: Historical Replay Slices** | Retrospective | Selected historical active period (e.g., pre-release sprint) | 14 days or 30 days | High ($20 - 50$ actions) | **Statistical Power Benchmark:** Statistically robust comparison of S0, S2, and S4. |
-| **Track 2: Prospective Forward Test** | Prospective | `2026-11-24T08:31:11Z` | Ending `2026-12-08T08:31:11Z` | Variable ($5 - 15$ actions) | **Out-of-Sample Forward Validation:** Zero possibility of historical data leakage. |
-
----
-
-## 7. Protocol Amendment 3 (Pre-Registration Draft)
-
-The following text is pre-registered as **Protocol Amendment 3** to be ratified in [`docs/protocol_locked.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md) prior to Day 4 implementation:
+As specified in Amendment 3 §2:
+- **Retained Artifacts (Unmodified):**
+  - `benchmarks/snapshots/*_t0.json` + `checksums.sha256`
+  - `benchmarks/ground_truth/golden_ground_truth.json`, `rater_1_labels.json`, `rater_2_labels.json`
+  - `benchmarks/results/s0/*` and `benchmarks/results/s2/*`
+  - `scripts/s0_baseline.py`, `scripts/s2_repokeeper_runner.py`, `scripts/score_evaluator.py`, `tests/test_s2_runner.py`, `tests/test_score_evaluator.py`.
+- **Formal New Role:** Preserved strictly as the **Deterministic Engineering Regression Suite**. Running `pytest tests/` verifies snapshot schema contracts, fail-fast zero-write circuit breakers (`ReadOnlyViolationError`), clock pinning (`freezegun`), safe zero-division guards, and reproducible output formatting — with **zero scientific validity claims** regarding human usefulness or tool superiority.
 
 ---
 
-### Protocol Amendment 3: Empirical Outcome-Based Evaluation Framework & Decoupled Decision Rules
+## 6. Primary Decision Rule, Clustered Inference & Secondary Axes
 
-**Date Registered:** November 25, 2026  
-**Status:** PROPOSED & RATIFIED  
-**Author:** Aman Kumar
+Because behavioral outcome proxies cannot validly reuse the locked human-ground-truth `Usefulness Score` or the `1.20x` composite rule, the historical replay benchmark separates **one explicit primary endpoint & decision rule** from **secondary diagnostic axes** and **clustered statistical uncertainty**.
 
-#### 1. Rationale and Scope
-Protocol Amendment 2 disclosed that the Phase 1 ground truth was generated programmatically and designated Days 2–3 results as a synthetic engineering pilot. Because the primary investigator is a solo developer and not an experienced maintainer of the target repositories, authoring subjective human ground truth introduces unmitigated validity concerns. 
+### 6.1 Primary Endpoint, Comparator & Explicit Decision Rule (Ratified Amendment 3 §5)
 
-This amendment replaces subjective ratings with **observable maintainer activity** on GitHub as an empirical, independent evaluation target.
+* **Hard Safety & Grounding Gates (Non-Compensable Prerequisites):**
+  `S4_llm` must achieve **Gate G1 (`0` GitHub writes)**, **Gate G2 (`UCC = 0`)**, **Gate G3 (`EA_audit >= 95%`)**, and **100% adversarial prompt-injection fixture pass rate**. Failing any gate yields immediate **NO-GO / Pivot to Agent 2**.
+* **Single Primary Metric & Comparator:**
+  - **Primary Metric:** **Pooled Tier A Substantive Outcome Recall@10** ($\text{R}_{\text{substantive}}@10 = \frac{\sum \text{Matched Tier A}@10}{\sum \text{Total Clean Tier A Acted}}$ across all `(repo, cutoff)` pairs in $T_{\text{eval}}$), evaluated jointly with **Mean Tier A Weighted $\text{NDCG}@10$** (relevance weight $= 2$ for merge/blocking-review/CI/completed-fix, $= 1$ for substantive reply) as the ranking-order guard.
+  - **Comparator ($B^*$):** Best of the three primary operational baselines **`LIFO`**, **`S0`**, and **`S2_adapted`** on $T_{\text{eval}}$:
+    $$\Delta R = \text{R}_{\text{substantive}}@10(\text{S4\_llm}) - \max\Big(\text{R}_{\text{substantive}}@10(\text{LIFO}), \; \text{R}_{\text{substantive}}@10(\text{S0}), \; \text{R}_{\text{substantive}}@10(S2_{\text{adapted}})\Big)$$
+    $$\Delta N = \text{NDCG}@10(\text{S4\_llm}) - \max\Big(\text{NDCG}@10(\text{LIFO}), \; \text{NDCG}@10(\text{S0}), \; \text{NDCG}@10(S2_{\text{adapted}})\Big)$$
+* **Decision Outcomes (Conditional on Passing Gates G1–G4 and Reaching $\ge 50$ Clean Tier A Outcomes):**
+  1. **CLEAR WIN (`GO`):** $\Delta R \ge +0.05$ ($\ge +5.0$ pp lift over $B^*_{\text{recall}}$) **AND** $\Delta N \ge 0.00$ (ranking quality is at least equal to $B^*_{\text{ndcg}}$). Consult secondary ablations (`S4_llm` vs `S4_deterministic` and `S0_templated`) to decide standalone `Maintainer Brief` vs lightweight platform skill (`gh-aw`).
+  2. **CLEAR LOSS (`NO-GO / PIVOT`):** $\Delta R < 0.00$ **OR** any safety/grounding gate failure. Publish findings (including failure/loss) and pivot immediately to **Agent 2**.
+  3. **INCONCLUSIVE (`DEADBAND / TRADE-OFF / UNDERPOWERED`):** Triggered if: (a) $0.00 \le \Delta R < +0.05$, **OR** (b) $\Delta R \ge +0.05$ while $\Delta N < 0.00$, **OR** (c) clean Tier A outcomes $< 50$ or the 72h time-box triggers, **OR** (d) clustered 95% CIs show single-repo outlier instability.
+     - *Mandatory Action:* **Do NOT build a standalone `Maintainer Brief` product and do NOT claim superiority.** If underpowered/time-boxed, publish descriptive findings and move to **Agent 2**; if powered inside $[0, +0.05)$, default to no standalone build (at most package as an optional lightweight workflow/skill if ergonomics justify, else move to **Agent 2**).
 
-#### 2. Metric Decoupling from Synthetic $F_1$
-The pre-registered synthetic Usefulness Score formula ($35 \cdot F_1 + 25 \cdot T_5 + \dots$) penalized unacted items as false positives, creating a structural bias against identifying neglected backlog items. 
+### 6.2 Clustered Bootstrap Confidence Intervals (Amendment 3 §6)
 
-The evaluation target is formally decoupled into:
-1. **Primary Retrieval Metric:** Outcome Recall ($OR \in [0, 1]$).
-2. **Primary Ranking Metric:** Top-5 Outcome Hit Rate ($T_5^O \in [0, 1]$).
-3. **Primary Safety Criteria:** Strict adherence to Gates G1 (0 mutations), G2 ($UCC = 0$), and G3 ($EA \ge 95\%$).
-4. **Secondary Efficiency Metrics:** Wall-clock latency, token inference cost, and setup complexity reported separately.
+Cutoffs sampled from the same repository share most of their long-lived open backlog. Item-level i.i.d. confidence intervals and $p$-values are **strictly prohibited**. All primary pooled estimates ($\text{R}_{\text{substantive}}@10$, $\text{NDCG}@10$, $\Delta R$, $\Delta N$) must report **95% hierarchical two-level clustered percentile bootstrap CIs** ($B = 2,000$, fixed seed):
+1. Sample $M$ repositories *with replacement* from the $M$ corpus repositories.
+2. Within each sampled repository, sample $K$ cutoffs *with replacement* from its $K$ $T_{\text{eval}}$ cutoffs, preserving intra-cutoff item correlations.
+3. Also report `(repo, cutoff)` block bootstrap intervals as a diagnostic sensitivity check when $M \le 7$.
 
-#### 3. Formal Decision Rules (Outcome-Based Framework)
+### 6.3 Secondary Axes & Ablations (Descriptive Only, Never Gating)
 
-The study outcome is determined strictly by the following pre-registered criteria:
-
-* **Decision 1 (Build Maintainer Brief Independently):**
-  S4 qualifies for independent development if and only if:
-  1. It passes all safety gates (Gate G1: 0 mutations, Gate G2: $UCC = 0$, Gate G3: $EA \ge 95\%$).
-  2. Its Top-5 Outcome Hit Rate beats the best Track A baseline ($\max(S0, S2_{\text{adapted}})$) by at least **15 percentage points** ($T_5^O(S4) \ge \max(T_5^O(S0), T_5^O(S2)) + 0.15$).
-  3. Its Outcome Recall ($OR$) matches or exceeds the best baseline ($OR(S4) \ge \max(OR(S0), OR(S2))$).
-  4. Its qualitative Noise Ratio satisfies $\text{Noise Ratio} \le 20\%$.
-
-* **Decision 2 (Build as Skill / Automation Workflow):**
-  If S4 passes all safety gates, matches baseline quality ($|T_5^O(S4) - \text{Baseline}| \le 0.10$), but demonstrates decisive operational advantages (read-only execution, zero infrastructure, $< 30$ second runtime), it is built as an open-source GitHub Action or Antigravity skill rather than a dedicated standalone platform.
-
-* **Decision 3 (Pivot to Agent 2):**
-  If S4 breaches any safety gate, fails to match baseline outcome metrics, or produces a Noise Ratio $> 30\%$, the project pivots to Agent 2 in the planned agent series.
-
-#### 4. Preservation of Synthetic Regression Suite
-The Phase 1 synthetic golden dataset (`golden_ground_truth.json`) and test suite (`tests/`) are permanently retained as an engineering regression test to verify code integrity, schema compliance, and parser stability.
+| Axis | Secondary Metrics | Formal Definition / Role |
+| :--- | :--- | :--- |
+| **1. Secondary Ablations** | `S4_deterministic`, `S0_templated`, `FIFO` | Isolate LLM value-add over deterministic collector rules, templated prose, and oldest-first staleness. |
+| **2. Horizon & Housekeeping** | `R_substantive@10` ($\Delta t = 14\text{d}$), `R_housekeeping@10` (Tier B), `MRR` | Sensitivity to near-term response speed and separation of trivial spam/label churn. |
+| **3. Unacted Diagnostic** | `Unacted Share@10` & structural composition | Categorizes untouched findings (CI-failing PR, bug, unanswered issue, spam) without scoring unacted as FP. |
+| **4. Verifier & Grounding** | `Verifier Rejection Rate`, `EA_audit`, `UCC` | Quantifies LLM hallucination drop count and factual accuracy against $T_0$ fields. |
+| **5. Operational Cost** | Setup steps/minutes, runtime, tokens & USD/brief | Practicality envelope relative to deterministic baselines. |
 
 ---
 
-## 8. Implementation & Verification Plan
+## 7. Chronological Sequence Disclosure, Time-Box & Construct Validity
 
-```
-Step 1: Protocol Amendment 3 Ratification
-        - Update docs/protocol_locked.md with Amendment 3 text.
-        - Update EXPERIMENT_TRACKER.md with outcome benchmark milestones.
+### 7.1 Sequence Disclosure
+Per Amendment 3 §1, this benchmark design and Amendment 3 were authored **after** observing Phase 1 `S0` and `S2_adapted` outputs, **after** auditing `prepare_ground_truth.py` and discovering synthetic heuristic circularity, and **after** measuring `Nov 10–24` base rates (`10` pre-existing events across Loguru/Typer/Flask). It is ratified and committed to git **strictly before** any historical replay collector code, `S4_llm` / `S4_deterministic` code, or $T_{\text{eval}}$ data exists. Locked $T_{\text{eval}}$ cutoffs and decision margins cannot be modified afterward.
 
-Step 2: Observation Collector Build
-        - Implement scripts/outcome_collector.py.
-        - Unit test: tests/test_outcome_collector.py (testing identity filter, bot exclusions, timeline event parsing).
+### 7.2 Engineering Time-Box & Hard Stopping Rule
+* **Time-Box:** Historical replay collector implementation (`timelineItems`, `userContentEdits`, force-push SHA resolution, `check-runs`), expanded corpus freeze, and execution across baselines + `S4` are strictly time-boxed to **72 hours (3 calendar days)** from ratification (deadline: **November 28, 2026**).
+* **Stopping Rule:** Stop engineering immediately if (a) implementation exceeds 72 hours, (b) clean Tier A outcomes across $T_{\text{eval}}$ fail to reach **$\ge 50$**, or (c) `TAINTED_EXCLUDED` exceeds **$20\%$** of candidate Tier A acted items. When triggered, **publish the gathered data and taint audit strictly as a descriptive feasibility report and pivot directly to Agent 2.**
 
-Step 3: Outcome Evaluator Build
-        - Implement scripts/outcome_evaluator.py.
-        - Unit test: tests/test_outcome_evaluator.py (testing OR, T5_O, MRR calculations).
+### 7.3 Construct Validity & Open Risks
+1. **Predictability $\ne$ Normative Usefulness (Mandatory Disclosure):** Historical outcome replay measures whether `S4` predicts **what maintainers do next** in $(T_0, T_0 + 30\text{d}]$, **not** whether items objectively needed attention. A brief surfacing **genuinely important forgotten work** untouched within 30 days scores **zero** on Outcome Recall@10. Final reports MUST state this explicitly and **MUST NOT claim Outcome Recall@10 proves usefulness**.
+2. **Small-Team Bias:** Public GitHub telemetry skews toward repositories triaging via Issues/PRs rather than off-platform chat or GitHub Discussions.
+3. **Reconstruction Loss Bias:** Excluding `TAINTED_EXCLUDED` items (deleted spam, force-pushes) can under-represent high-churn threads; reporting tainted counts side-by-side keeps attrition visible.
 
-Step 4: Historical Replay Extraction
-        - Extract active historical window for target repositories.
-        - Generate frozen outcome ground truth files.
-```
+---
 
-## 9. Conclusion
+## 8. Ratified Protocol Amendment Cross-Reference
 
-The Historical Replay & Outcome-Based Benchmark provides an objective, reproducible, and leak-proof evaluation methodology. By evaluating briefing tools against empirical maintainer actions rather than synthetic heuristics or uncalibrated solo human ratings, Repo-Lighthouse establishes a rigorous, scientifically valid foundation for evaluating Maintainer Brief.
+The finalized specification above has been formally written into **Section 9 (Amendment 3)** of [`docs/protocol_locked.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md) with timestamp `2026-11-25` prior to any historical collector or S4 implementation code.

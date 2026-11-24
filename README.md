@@ -4,14 +4,13 @@
 
 ---
 
-## 🎯 Feasibility Study: Maintainer Brief
+## 🎯 Feasibility Study: Maintainer Brief (Phase 2 — Historical Outcome Replay)
 
-This repository hosts the pre-registered 5-day feasibility study comparing an evidence-linked, zero-mutation **Maintainer Brief** (S4) against existing GitHub-native tools:
-- **S0:** Rule-based heuristic baseline ([scripts/s0_baseline.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/scripts/s0_baseline.py))
-- **S1:** GitHub Agentic Workflows (`gh-aw`)
-- **S2:** `RepoKeeper`
-- **S3:** `RepoHeart`
-- **S4:** `Maintainer Brief` Prototype
+This repository hosts the pre-registered feasibility study comparing an evidence-linked, zero-mutation **Maintainer Brief** (`S4_llm`) against existing baselines (`FIFO`, `LIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`) and qualitative Track B tools (`gh-aw`, `RepoHeart`).
+
+* **Current Phase:** **Ratified Amendment 3 (Pre-Collector / Pre-S4 Freeze)** — Evaluating whether `S4_llm` outperforms $\max(\text{LIFO}, \text{S0}, S2_{\text{adapted}})$ on pooled post-cutoff **Tier A Substantive Outcome Recall@10** ($\ge +5$ pp lift, non-negative **NDCG@10**), governed by a 72-hour time-box ending **November 28, 2026**.
+* **Phase 1 Archive:** Day 1–3 synthetic benchmark artifacts (`golden_ground_truth.json`, `S0`, `S2_adapted`, `score_evaluator.py`) are preserved unmodified as the **Synthetic Engineering Regression Suite**.
+* **Construct Validity Note:** Historical replay evaluates alignment with observed near-term maintainer actions (predicting what maintainers touch next), **not** normative importance or overall usefulness.
 
 ---
 
@@ -19,20 +18,21 @@ This repository hosts the pre-registered 5-day feasibility study comparing an ev
 
 | Document | Purpose |
 | :--- | :--- |
-| **[EXPERIMENT_TRACKER.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/EXPERIMENT_TRACKER.md)** | Live day-by-day feasibility study roadmap, gate criteria, and scorecard |
+| **[EXPERIMENT_TRACKER.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/EXPERIMENT_TRACKER.md)** | Live study roadmap, gate criteria, Amendment 3 decision matrix, and Phase 1 regression archive |
 | **[CHANGELOG.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/CHANGELOG.md)** | Keep-a-Changelog version history and completed milestone records |
-| **[GITLOG.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/GITLOG.md)** | Detailed commit log, semantic conventions, and version history |
+| **[GITLOG.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/GITLOG.md)** | Detailed commit log, semantic conventions, and exact SHA history |
 | **[CONTRIBUTING.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/CONTRIBUTING.md)** | Developer environment setup, benchmark replication, and safety guidelines |
-| **[docs/protocol_locked.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md)** | Pre-registered and locked scoring formulas, rubric weights, and go/no-go gates |
+| **[docs/protocol_locked.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md)** | Pre-registered and locked protocol including **Amendments 1, 2, and 3** |
+| **[docs/designs/SITEMAP.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/designs/SITEMAP.md)** | Index of all architecture designs, review reports, and outcome research documents |
 
 ---
 
 ## 🤖 Agent Governance & File Tracking System
 
 The **[.agents/](file:///Users/amankumar/Aman/Agents/repo-lighthouse/.agents)** directory provides central governance and tracking:
-- **[.agents/FILES.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/.agents/FILES.md):** Complete index of every file in the repository with ownership, purpose, and permissions.
-- **[.agents/manifest.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/.agents/manifest.json):** Machine-readable tracking manifest containing SHA-256 checksums and access controls.
-- **[.agents/ROLES.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/.agents/ROLES.md):** Formal definitions of all evaluation systems (S0–S4) and evaluator personas.
+- **[.agents/FILES.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/.agents/FILES.md):** Complete index of every tracked file in the repository with ownership, purpose, and permissions.
+- **[.agents/manifest.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/.agents/manifest.json):** Machine-readable tracking manifest containing SHA-256 checksums, sizes, and access controls.
+- **[.agents/ROLES.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/.agents/ROLES.md):** Formal definitions of all evaluation systems (`S0`–`S4`) and evaluator personas.
 - **[.agents/SAFETY_RULES.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/.agents/SAFETY_RULES.md):** Zero-mutation boundaries, prompt-injection defense, and citation enforcement.
 
 ---
@@ -44,7 +44,7 @@ repo-lighthouse/
 ├── README.md                          # Project overview and navigation
 ├── CHANGELOG.md                       # Version and release history
 ├── GITLOG.md                          # Commit tracking and conventions
-├── EXPERIMENT_TRACKER.md              # Live feasibility study tracking
+├── EXPERIMENT_TRACKER.md              # Live feasibility study tracking & decision rules
 ├── CONTRIBUTING.md                    # Setup and development instructions
 ├── .gitignore                         # Python and environment exclusions
 ├── .agents/                           # Central agent governance and file registry
@@ -53,46 +53,45 @@ repo-lighthouse/
 │   ├── manifest.json                  # Machine-readable file manifest & hashes
 │   ├── ROLES.md                       # System & evaluator role definitions
 │   └── SAFETY_RULES.md                # Upstream protection & safety boundaries
-├── docs/                              # Research documents and locked protocol
-│   ├── protocol_locked.md             # Pre-registered locked protocol
+├── docs/                              # Research documents, designs, and locked protocol
+│   ├── protocol_locked.md             # Pre-registered locked protocol (Amendments 1–3)
 │   ├── Maintainer Brief Feasibility Study Protocol.docx
-│   └── Open-Source Agent Series Scope Research and Where to Start.docx
+│   ├── Open-Source Agent Series Scope Research and Where to Start.docx
+│   ├── research/
+│   │   └── outcome_based_evaluation.md         # GitHub API empirical reconstruction & cadence study
+│   └── designs/                       # Architecture specs, plans, and multi-persona reviews
+│       ├── SITEMAP.md
+│       ├── historical_replay_benchmark.md      # Approved Amendment 3 benchmark design
+│       ├── day_4_maintainer_brief_architecture.md
+│       ├── day_3_protocol_amendments_and_s2_sandbox.md
+│       ├── day_3_implementation_plan.md
+│       └── *_report.md                         # Goldfish swarm review & audit reports
 ├── benchmarks/                        # Benchmark datasets and evaluation results
-│   ├── snapshots/                     # Frozen T0 snapshot datasets
-│   │   ├── delgan_loguru_t0.json
-│   │   ├── fastapi_typer_t0.json
-│   │   ├── pallets_flask_t0.json
-│   │   ├── checksums.sha256
-│   │   └── T0_metadata.json
-│   ├── ground_truth/                  # Ground truth evaluation datasets
-│   │   ├── rater_template.md          # Blind rater evaluation template
-│   │   ├── rater_1_labels.json        # Rater 1 classifications
-│   │   ├── rater_2_labels.json        # Rater 2 classifications
-│   │   ├── golden_ground_truth.json   # Adjudicated consensus golden dataset
-│   │   └── ground_truth_report.md     # Cohen's Kappa reliability report
-│   ├── results/                       # System evaluation outputs
-│   │   └── s0/                        # S0 heuristic baseline outputs
-│   │       ├── delgan_loguru_s0.json
-│   │       ├── fastapi_typer_s0.json
-│   │       ├── pallets_flask_s0.json
-│   │       ├── execution_metadata.json
-│   │       └── audit_report.md
-│   └── research/                      # Platform and competitor audits
-│       └── gh_aw_audit.md             # gh-aw trial mode & logical-repo audit
-└── scripts/                           # Tools and evaluators
-    ├── snapshot_collector.py          # Deterministic GitHub snapshot collector
-    ├── s0_baseline.py                 # Deterministic heuristic baseline analyzer
-    └── prepare_ground_truth.py        # Ground truth generation & Cohen's Kappa tool
+│   ├── snapshots/                     # Frozen Nov 24 T0 snapshot datasets (SHA-256 locked)
+│   ├── ground_truth/                  # Synthetic regression suite & human worksheet
+│   ├── results/                       # System evaluation outputs (s0/, s2/)
+│   └── research/                      # Track B audits (gh_aw_audit.md, s2_s3_track_b_audit.md)
+├── src/                               # Adapted baseline & upcoming S4 packages
+│   └── repokeeper/                    # Decoupled S2 patrol detection module
+├── scripts/                           # Collectors, runners, and scoring engines
+│   ├── snapshot_collector.py          # Nov 24 T0 GitHub snapshot collector
+│   ├── s0_baseline.py                 # S0 deterministic heuristic baseline
+│   ├── s2_repokeeper_runner.py        # S2_adapted zero-write mock runner
+│   ├── prepare_ground_truth.py        # Phase 1 synthetic regression generator
+│   └── score_evaluator.py             # Phase 1 regression retrieval/composite scorer
+└── tests/                             # Automated engineering regression test suite
+    ├── test_s2_runner.py
+    └── test_score_evaluator.py
 ```
 
 ---
 
-## 🔒 Target Repositories & $T_0$ Freeze Hashes
+## 🔒 Target Repositories & Nov 24 $T_0$ Freeze Hashes
 
-Frozen as of **November 24, 2026**:
+Frozen as of **November 24, 2026** (retained for descriptive Dec 8 prospective check & regression suite):
 
 | Repository | Workload Profile | Head SHA | Snapshot SHA-256 |
 | :--- | :--- | :--- | :--- |
 | **`Delgan/loguru`** | Issue-heavy, solo maintainer, bot PR noise | `e6fb410` | `3633f331ee3e8dd0015f8fdac95aa3ef7bfd879277a373a175b152e1f056f1c5` |
 | **`fastapi/typer`** | PR & docs-heavy, discussions support | `2517edd` | `d76cf245f50503ffe1d1c4c0e270e4e7570b437ec44a9b43b04d7c7f359a7dec` |
-| **`pallets/flask`** | Control repo (tightly triaged) | `49943b5` | `aa9be8211469c615e4371ea84f55931ccc1af568dccc3bcbcf32bdf6d6500ff5` |
+| **`pallets/flask`** | Low-backlog control (4 open items at $T_0$) | `49943b5` | `aa9be8211469c615e4371ea84f55931ccc1af568dccc3bcbcf32bdf6d6500ff5` |

@@ -2,7 +2,7 @@
 
 This registry tracks **every file** in `repo-lighthouse`, documenting its path, categorization, purpose, read/write permissions for agents, and cryptographic integrity.
 
-**Last Updated:** 2026-11-24 (Updated with Day 2 deliverables)  
+**Last Updated:** 2026-11-25 (Updated for Ratified Protocol Amendment 3)  
 **Integrity Policy:** Files marked `LOCKED` must never be modified by agents during benchmark runs.
 
 ---
@@ -11,36 +11,86 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 
 | File Path | Category | Status / Access | Description | Primary Component / Role |
 | :--- | :--- | :--- | :--- | :--- |
-| **`README.md`** | Documentation | `READ-WRITE` | Primary project overview, study objectives, and directory index | Project Navigation |
-| **`CHANGELOG.md`** | Tracking | `READ-WRITE` | Keep-a-Changelog release history and upcoming milestones | Project Versioning |
-| **`GITLOG.md`** | Tracking | `READ-WRITE` | Detailed commit log, conventions, and version history | Version Control |
-| **`EXPERIMENT_TRACKER.md`** | Tracking | `READ-WRITE` | Day 1–5 feasibility study tracker, gates, and scorecards | Experiment Operations |
+| **`README.md`** | Documentation | `READ-WRITE` | Primary project overview, Phase 2 status, and directory index | Project Navigation |
+| **`CHANGELOG.md`** | Tracking | `READ-WRITE` | Keep-a-Changelog release history (`0.1.0`–`0.5.0`) and roadmap | Project Versioning |
+| **`GITLOG.md`** | Tracking | `READ-WRITE` | Detailed commit log, conventions, and verified SHA history | Version Control |
+| **`EXPERIMENT_TRACKER.md`** | Tracking | `READ-WRITE` | Feasibility study roadmap, gate matrix, Amendment 3 rule, and Phase 1 archive | Experiment Operations |
 | **`CONTRIBUTING.md`** | Documentation | `READ-WRITE` | Developer setup, reproducibility guide, and safety rules | Developer Operations |
 | **`.gitignore`** | Configuration | `READ-WRITE` | Git exclusions for Python artifacts, venvs, and OS files | Repository Hygiene |
-| **`docs/protocol_locked.md`** | Protocol | `LOCKED (READ-ONLY)` | Pre-registered scoring formulas, weights, and decision rules | Benchmark Governance |
+| **`docs/protocol_locked.md`** | Protocol | `LOCKED (READ-ONLY)` | Pre-registered protocol including Amendments 1, 2, and ratified Amendment 3 | Benchmark Governance |
 | **`docs/Maintainer Brief Feasibility Study Protocol.docx`** | Reference | `LOCKED (READ-ONLY)` | Original feasibility study design document | Reference Research |
 | **`docs/Open-Source Agent Series Scope Research and Where to Start.docx`** | Reference | `LOCKED (READ-ONLY)` | Scope analysis, framework saturation, and series strategy | Reference Research |
-| **`benchmarks/snapshots/delgan_loguru_t0.json`** | Dataset | `LOCKED (READ-ONLY)` | Frozen $T_0$ snapshot (278 inventory, 60 sample) for `Delgan/loguru` | Benchmark Data |
-| **`benchmarks/snapshots/fastapi_typer_t0.json`** | Dataset | `LOCKED (READ-ONLY)` | Frozen $T_0$ snapshot (73 inventory, 60 sample) for `fastapi/typer` | Benchmark Data |
-| **`benchmarks/snapshots/pallets_flask_t0.json`** | Dataset | `LOCKED (READ-ONLY)` | Frozen $T_0$ snapshot (23 inventory, 23 sample) for `pallets/flask` | Benchmark Data |
-| **`benchmarks/snapshots/checksums.sha256`** | Dataset | `LOCKED (READ-ONLY)` | Official SHA-256 hashes of the three frozen $T_0$ snapshot files | Data Integrity |
+| **`docs/research/outcome_based_evaluation.md`** | Research | `READ-WRITE` | Empirical GitHub API reconstruction & 90-day maintainer activity audit | Outcome Methodology |
+| **`docs/designs/SITEMAP.md`** | Design Index | `READ-WRITE` | Index of architecture specifications, review reports, and research docs | Design Governance |
+| **`docs/designs/historical_replay_benchmark.md`** | Design Spec | `LOCKED (PRE-CODE)` | Approved historical replay architecture & Amendment 3 specification | Phase 2 Design |
+| **`docs/designs/day_4_maintainer_brief_architecture.md`** | Design Spec | `READ-ONLY` | Day 4 architecture design for `S4` prototype (model superseded by Amendment 3) | S4 Design Reference |
+| **`docs/designs/day_3_protocol_amendments_and_s2_sandbox.md`** | Design Spec | `READ-ONLY` | Pre-Day 3 Amendment 1 and S2 Track A sandbox design | Day 3 Design Reference |
+| **`docs/designs/day_3_implementation_plan.md`** | Design Plan | `READ-ONLY` | Step-by-step Day 3 implementation plan | Day 3 Plan Reference |
+| **`docs/designs/consolidated_review_report.md`** | Review Report | `READ-ONLY` | Multi-persona Goldfish consolidated review report | Architecture Audit |
+| **`docs/designs/zoom_out_report.md`** | Review Report | `READ-ONLY` | Stage 5 high-altitude simplicity & TRIZ audit | Architecture Audit |
+| **`docs/designs/comprehension_report.md`** | Review Report | `READ-ONLY` | Stage 6 naive-reader comprehension audit | Architecture Audit |
+| **`docs/designs/critic_report.md`** | Review Report | `READ-ONLY` | Stage 7 hostile design & editorial review | Architecture Audit |
+| **`docs/designs/intermediate_zoom_out_report.md`** | Review Report | `READ-ONLY` | Stage 8 re-grounding architecture check | Architecture Audit |
+| **`docs/designs/implementation_readiness_report.md`** | Review Report | `READ-ONLY` | Stage 9 tech-lead implementation readiness audit | Architecture Audit |
+| **`benchmarks/snapshots/delgan_loguru_t0.json`** | Dataset | `LOCKED (READ-ONLY)` | Frozen Nov 24 $T_0$ snapshot (278 inventory, 60 sample) for `Delgan/loguru` | Benchmark Data |
+| **`benchmarks/snapshots/fastapi_typer_t0.json`** | Dataset | `LOCKED (READ-ONLY)` | Frozen Nov 24 $T_0$ snapshot (73 inventory, 60 sample) for `fastapi/typer` | Benchmark Data |
+| **`benchmarks/snapshots/pallets_flask_t0.json`** | Dataset | `LOCKED (READ-ONLY)` | Frozen Nov 24 $T_0$ snapshot (23 inventory, 23 sample) for `pallets/flask` | Benchmark Data |
+| **`benchmarks/snapshots/checksums.sha256`** | Dataset | `LOCKED (READ-ONLY)` | Official SHA-256 hashes of the three frozen Nov 24 snapshot files | Data Integrity |
 | **`benchmarks/snapshots/T0_metadata.json`** | Dataset | `LOCKED (READ-ONLY)` | Master metadata, sampling seeds, and commit references | Data Integrity |
-| **`benchmarks/ground_truth/rater_template.md`** | Benchmark | `READ-ONLY` | Template and scoring guidelines for blind independent raters | Ground Truth Evaluation |
-| **`benchmarks/ground_truth/rater_1_labels.json`** | Benchmark | `READ-ONLY` | Independent Rater 1 classifications across 143 sampled items | Ground Truth Evaluation |
-| **`benchmarks/ground_truth/rater_2_labels.json`** | Benchmark | `READ-ONLY` | Independent Rater 2 classifications across 143 sampled items | Ground Truth Evaluation |
-| **`benchmarks/ground_truth/golden_ground_truth.json`** | Benchmark | `LOCKED (READ-ONLY)` | Adjudicated consensus golden ground truth dataset | Ground Truth Evaluation |
-| **`benchmarks/ground_truth/ground_truth_report.md`** | Benchmark | `READ-ONLY` | Cohen's Kappa inter-rater reliability report ($\kappa=0.4887 / 0.5217$) | Benchmark Governance |
+| **`benchmarks/ground_truth/rater_template.md`** | Regression Suite | `READ-ONLY` | Template and scoring guidelines for blind independent raters | Regression Archive |
+| **`benchmarks/ground_truth/rater_1_labels.json`** | Regression Suite | `READ-ONLY` | Synthetic pilot Rater 1 classifications across 143 sampled items | Regression Archive |
+| **`benchmarks/ground_truth/rater_2_labels.json`** | Regression Suite | `READ-ONLY` | Synthetic pilot Rater 2 classifications across 143 sampled items | Regression Archive |
+| **`benchmarks/ground_truth/golden_ground_truth.json`** | Regression Suite | `LOCKED (READ-ONLY)` | Phase 1 synthetic regression dataset (reclassified per Amendment 2/3) | Regression Archive |
+| **`benchmarks/ground_truth/ground_truth_report.md`** | Regression Suite | `READ-ONLY` | Synthetic pilot Cohen's $\kappa$ report ($\kappa=0.4887 / 0.5217$) | Regression Archive |
+| **`benchmarks/ground_truth/human_labeling_worksheet.md`** | Worksheet | `READ-ONLY` | Blind human labeling packet (markdown) for 143 Nov 24 items | Human Calibration |
+| **`benchmarks/ground_truth/human_labeling_worksheet.csv`** | Worksheet | `READ-ONLY` | Blind human labeling packet (CSV) for 143 Nov 24 items | Human Calibration |
 | **`benchmarks/results/s0/delgan_loguru_s0.json`** | Evaluation Output | `READ-ONLY` | S0 heuristic baseline report for `Delgan/loguru` (8 findings) | Baseline Systems |
 | **`benchmarks/results/s0/fastapi_typer_s0.json`** | Evaluation Output | `READ-ONLY` | S0 heuristic baseline report for `fastapi/typer` (10 findings) | Baseline Systems |
 | **`benchmarks/results/s0/pallets_flask_s0.json`** | Evaluation Output | `READ-ONLY` | S0 heuristic baseline report for `pallets/flask` (0 findings) | Baseline Systems |
 | **`benchmarks/results/s0/execution_metadata.json`** | Evaluation Output | `READ-ONLY` | S0 execution environment, timestamps, and input/output SHA-256 hashes | Baseline Systems |
 | **`benchmarks/results/s0/audit_report.md`** | Evaluation Output | `READ-ONLY` | S0 implementation audit (determinism, check status, link validity) | Quality Assurance |
-| **`benchmarks/research/gh_aw_audit.md`** | Research Audit | `READ-ONLY` | Inspection of `gh-aw v1.2.2`, trial sandboxing, and `--logical-repo` | Integration Research |
-| **`scripts/snapshot_collector.py`** | Tooling | `READ-WRITE` | Deterministic GitHub API collector and stratified sampler | Data Engineering |
+| **`benchmarks/results/s2/delgan_loguru_s2.json`** | Evaluation Output | `READ-ONLY` | $S2_{\text{adapted}}$ report for `Delgan/loguru` (10 findings) | Baseline Systems |
+| **`benchmarks/results/s2/fastapi_typer_s2.json`** | Evaluation Output | `READ-ONLY` | $S2_{\text{adapted}}$ report for `fastapi/typer` (10 findings) | Baseline Systems |
+| **`benchmarks/results/s2/pallets_flask_s2.json`** | Evaluation Output | `READ-ONLY` | $S2_{\text{adapted}}$ report for `pallets/flask` (0 findings) | Baseline Systems |
+| **`benchmarks/results/s2/execution_metadata.json`** | Evaluation Output | `READ-ONLY` | $S2_{\text{adapted}}$ execution environment, clock pin, and SHA-256 hashes | Baseline Systems |
+| **`benchmarks/results/s2/audit_report.md`** | Evaluation Output | `READ-ONLY` | $S2_{\text{adapted}}$ implementation & zero-write audit report | Quality Assurance |
+| **`benchmarks/research/gh_aw_audit.md`** | Research Audit | `READ-ONLY` | Inspection of `gh-aw v1.2.2`, trial sandboxing, and `--logical-repo` | Track B Research |
+| **`benchmarks/research/s2_s3_track_b_audit.md`** | Research Audit | `READ-ONLY` | Qualitative assessment of native S2 CLI and S3 RepoHeart barriers | Track B Research |
+| **`src/repokeeper/__init__.py`** | Source Code | `READ-WRITE` | Package init for decoupled RepoKeeper patrol module | Baseline Source |
+| **`src/repokeeper/patrol.py`** | Source Code | `READ-WRITE` | Decoupled `scan_stale_issues`, `scan_ci_failures`, and mutation stub | Baseline Source |
+| **`scripts/snapshot_collector.py`** | Tooling | `READ-WRITE` | Deterministic GitHub API collector and stratified sampler (Nov 24) | Data Engineering |
 | **`scripts/s0_baseline.py`** | Tooling | `READ-WRITE` | Deterministic heuristic rule-based maintainer analyzer (S0) | Baseline Systems |
-| **`scripts/prepare_ground_truth.py`** | Tooling | `READ-WRITE` | Ground truth preparation and Cohen's Kappa evaluation tool | Benchmark Tooling |
+| **`scripts/s2_repokeeper_runner.py`** | Tooling | `READ-WRITE` | Sandboxed Track A mock runner (`MockGitHubClient`, `freezegun`, circuit breaker) | Baseline Systems |
+| **`scripts/prepare_ground_truth.py`** | Tooling | `READ-WRITE` | Phase 1 synthetic regression generator & Cohen's Kappa calculator | Regression Tooling |
+| **`scripts/score_evaluator.py`** | Tooling | `READ-WRITE` | Phase 1 regression retrieval & composite scoring engine | Regression Tooling |
+| **`tests/test_s2_runner.py`** | Test Suite | `READ-WRITE` | Unit tests for S2 schema parity, circuit breaker, clock freeze, and SHA-256 | CI Regression |
+| **`tests/test_score_evaluator.py`** | Test Suite | `READ-WRITE` | Unit tests for matching rules, zero-division guard, and S0 regression | CI Regression |
 | **`.agents/README.md`** | Agent Registry | `READ-WRITE` | Overview of the `.agents` registry and tracking mechanisms | Agent Operations |
-| **`.agents/FILES.md`** | Agent Registry | `READ-WRITE` | Human-readable index of all files in the repository | Agent Operations |
+| **`.agents/FILES.md`** | Agent Registry | `READ-WRITE` | Human-readable index of every file in the repository | Agent Operations |
 | **`.agents/manifest.json`** | Agent Registry | `READ-WRITE` | Machine-readable manifest with SHA-256 checksums and permissions | Agent Operations |
 | **`.agents/ROLES.md`** | Agent Registry | `READ-WRITE` | Formal definitions of evaluation agents (S0–S4, Raters) | Agent Operations |
 | **`.agents/SAFETY_RULES.md`** | Agent Registry | `READ-WRITE` | Operational boundaries, zero-mutation rule, prompt-injection defense | Agent Governance |
+
+---
+
+## 🔒 Checksum Verification Script
+
+To audit file integrity across all tracked files:
+```bash
+python3 -c "
+import json, hashlib
+
+with open('.agents/manifest.json') as f:
+    manifest = json.load(f)
+
+for fpath, meta in manifest['files'].items():
+    try:
+        with open(fpath, 'rb') as f:
+            digest = hashlib.sha256(f.read()).hexdigest()
+        match = (digest == meta.get('sha256'))
+        status = 'OK' if match else 'HASH MISMATCH'
+        print(f'{fpath:55} : {status}')
+    except FileNotFoundError:
+        print(f'{fpath:55} : MISSING')
+"
+```

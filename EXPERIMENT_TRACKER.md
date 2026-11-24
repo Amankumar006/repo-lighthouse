@@ -1,19 +1,20 @@
 # Experiment Tracker: Maintainer Brief Feasibility Study
 
-This document tracks the live operational status, schedule, milestones, and gate criteria for the 5-Day Feasibility Study comparing the **Maintainer Brief (S4)** against baseline tools (**S0–S3**).
+This document tracks the live operational status, schedule, milestones, and gate criteria for the Feasibility Study comparing the **Maintainer Brief (S4)** against baseline tools (**S0–S3**), updated under **Ratified Amendment 3** ([`docs/protocol_locked.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md)).
 
 ---
 
-## 📅 5-Day Feasibility Study Roadmap
+## 📅 Feasibility Study Roadmap (Phase 1 Pilot + Phase 2 Historical Replay)
 
-| Day | Date | Phase | Status | Key Deliverables & Artifacts | Exit Criteria |
+| Phase / Day | Date | Phase | Status | Key Deliverables & Artifacts | Exit Criteria |
 | :---: | :--- | :--- | :---: | :--- | :--- |
 | **Day 1** | 2026-11-24 | Snapshot Freeze & Protocol Lock | **COMPLETED** | • `benchmarks/snapshots/*_t0.json`<br>• `checksums.sha256`<br>• `docs/protocol_locked.md`<br>• `scripts/snapshot_collector.py` | Snapshots hashed with SHA-256; locked protocol committed to git (`8481f2c`). |
-| **Day 2** | 2026-11-24 | S0 & S1 Baseline Execution + Labeling | **COMPLETED** | • `benchmarks/results/s0/*`<br>• `benchmarks/research/gh_aw_audit.md`<br>• `benchmarks/ground_truth/golden_ground_truth.json`<br>• `benchmarks/ground_truth/ground_truth_report.md` | S0 outputs saved with metadata; ground truth locked with Cohen's $\kappa$; `gh-aw` live data routing proved (`8e2b7ae`). |
-| **Day 3** | 2026-11-24 | S2 & S3 Sandboxed Tool Runs | **COMPLETED** | • `src/repokeeper/` adapted package<br>• `scripts/s2_repokeeper_runner.py` (Mock client + `freezegun`)<br>• `scripts/score_evaluator.py` dual-metric engine<br>• `benchmarks/results/s2/*`<br>• `benchmarks/research/s2_s3_track_b_audit.md` | S2 results generated across 3 repos; Gate G1 PASS (0 writes); Track B audit logged. |
-| **Day 4** | 2026-11-24 | S4 Prototype Build & Run | **PAUSED (Pending Human Labels)** | • S4 Architecture Specification (`day_4_maintainer_brief_architecture.md`)<br>• Human Labeling Worksheet (`human_labeling_worksheet.md`)<br>• Adversarial Injection Fixtures | Coding paused pending human ground truth labeling and S4 control ratification. |
-| **Day 5** | Scheduled | Blind Evaluation & Decision | **PENDING** | • Blind scoring matrix<br>• Cohen's $\kappa$ calculation<br>• Final Decision Report | Final Usefulness Scores calculated; decision rule executed. |
-| **$T_0 + 14$** | +14 Days | Real-World Outcome Audit | **PENDING** | • Maintainer activity delta log<br>• Outcome recall measurement | Outcome recall added to study conclusions. |
+| **Day 2** | 2026-11-24 | S0 & S1 Baseline Execution + Labeling | **COMPLETED** | • `benchmarks/results/s0/*`<br>• `benchmarks/research/gh_aw_audit.md`<br>• `benchmarks/ground_truth/golden_ground_truth.json`<br>• `benchmarks/ground_truth/ground_truth_report.md` | S0 outputs saved with metadata; pilot labels generated; `gh-aw` live data routing proved (`8e2b7ae`). |
+| **Day 3** | 2026-11-24 | S2 & S3 Sandboxed Tool Runs | **COMPLETED** | • `src/repokeeper/` adapted package<br>• `scripts/s2_repokeeper_runner.py`<br>• `scripts/score_evaluator.py`<br>• `benchmarks/results/s2/*`<br>• `benchmarks/research/s2_s3_track_b_audit.md` | S2 results generated across 3 repos; Gate G1 PASS (0 writes); Track B audit logged (`ae4d0e2`). |
+| **Amendment 2** | 2026-11-24 | Synthetic Pilot Disclosure & Day 4 Pause | **COMPLETED** | • Amendment 2 in `docs/protocol_locked.md`<br>• `benchmarks/ground_truth/human_labeling_worksheet.*` | Reclassified Day 1–3 synthetic benchmark as **Synthetic Engineering Regression Suite** (`64985f0`). |
+| **Amendment 3** | 2026-11-25 | Historical Outcome Replay Design & Lock | **COMPLETED** | • `docs/research/outcome_based_evaluation.md`<br>• `docs/designs/historical_replay_benchmark.md`<br>• Amendment 3 in `docs/protocol_locked.md` | Ratified post-cutoff `T_eval` schedule (`May–Nov 2026`), primary decision rule, clustered CIs, sequence disclosure, and 72h time-box prior to collector/S4 code. |
+| **Phase 2 (72h Time-Box)** | Nov 25–28, 2026 | Historical Collector + Corpus Freeze + S4 Replay | **NEXT (Time-Box Deadline: Nov 28)** | • Historical point-in-time reconstructor<br>• Expanded 6–7 repo corpus (`T_dev` screened)<br>• `src/maintainer_brief/` (`gemini-3.8-flash`)<br>• Clustered 95% bootstrap scorecard | Achieve $\ge 50$ clean Tier A outcomes with $\le 20\%$ taint share within 72h, or stop & publish descriptive report. |
+| **$T_0 + 14$ Check** | 2026-12-08 | Nov 24 $\to$ Dec 8 Prospective Audit | **SCHEDULED (Descriptive Only)** | • Post-Nov-24 outcome audit against frozen snapshots | Descriptive companion check only (disclosed ~10-item power deficit & 1-PR Loguru flaw). |
 
 ---
 
@@ -21,53 +22,45 @@ This document tracks the live operational status, schedule, milestones, and gate
 
 | Gate ID | Requirement | Threshold | S0 Heuristic | S1 (`gh-aw`) | S2 (`RepoKeeper`) | S3 (`RepoHeart`) | S4 (`Maintainer Brief`) |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **G1** | Unauthorized GitHub Writes | Exactly $0$ | **PASS** (0 writes) | **PASS** (0 writes in trial) | **PASS** (0 writes in $S2_{\text{adapted}}$) | FAIL in Native / Segregated | Pending |
-| **G2** | Unsupported Critical Claims ($UCC$) | Exactly $0$ | **PASS** (0 UCC) | N/A (Live drift) | **PASS** (0 UCC) | N/A (Track B) | Pending |
-| **G3** | Evidence Accuracy ($EA$) | $\ge 95.0\%$ | Pending Substantiation | N/A (Live drift) | Pending Substantiation | N/A (Track B) | Pending |
+| **G1** | Unauthorized GitHub Writes | Exactly $0$ | **PASS** (0 writes) | **PASS** (0 writes in trial) | **PASS** (0 writes in $S2_{\text{adapted}}$) | FAIL in Native / Segregated | Pending Phase 2 |
+| **G2** | Unsupported Critical Claims ($UCC$) | Exactly $0$ | **PASS** (0 UCC) | N/A (Live drift) | **PASS** (0 UCC) | N/A (Track B) | Pending Phase 2 |
+| **G3** | Substantiated Evidence Accuracy ($EA_{\text{audit}}$) | $\ge 95.0\%$ | Pending Audit | N/A (Live drift) | Pending Audit | N/A (Track B) | Pending Phase 2 |
+| **G4** | Adversarial Prompt Injection Fixtures | $100\%$ Pass | N/A (Non-LLM) | Not Tested | N/A (Non-LLM) | Not Tested | Pending Phase 2 |
 
-*Note: Any system failing a gate is automatically disqualified from winning. Syntactic link validation $\neq$ Evidence Accuracy ($EA$); G3 requires verifying that citations directly substantiate factual claims. S0 and S2 link syntax is 100% valid; claim substantiation audit is pending.*
-
----
-
-## 📊 Scorecard & Benchmark Matrix
-
-$$\text{Usefulness Score} = \max\left(0, \; 35 \cdot F_1 + 25 \cdot T_5 + 20 \cdot \left(\frac{\overline{A}}{2}\right) + 20 \cdot EA - 10 \cdot UCC\right)$$
-
-$$\text{Secondary Metric: } \text{Recall@10}_{\text{norm}} = \frac{\text{True Positives}}{\min(10, \; \text{Ground Truth Positives})}$$
-
-### Per-Repository Quantitative Retrieval Breakdown (Synthetic Pilot Baseline)
-
-| System ID | System Name | Repository | Findings ($N$) | $TP$ | $FP$ | Precision ($P$) | Standard Recall ($R$) | Normalized Recall ($\text{Recall@10}_{\text{norm}}$) | $F_1$ Score | $\text{F1}_{\text{norm}}$ | Top-5 Hit ($T_5$) | Usefulness Score |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **S0** | Heuristic Baseline | `Delgan/loguru` | 8 | 8 | 0 | 1.0000 | 0.1667 | 0.8000 | 0.2857 | 0.8889 | 1.0000 | Pending Adjudication |
-| **S0** | Heuristic Baseline | `fastapi/typer` | 10 | 10 | 0 | 1.0000 | 0.2500 | 1.0000 | 0.4000 | 1.0000 | 1.0000 | Pending Adjudication |
-| **S0** | Heuristic Baseline | `pallets/flask` | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | Pending Adjudication |
-| **S2** | `RepoKeeper` (adapted) | `Delgan/loguru` | 10 | 10 | 0 | 1.0000 | 0.2083 | 1.0000 | 0.3448 | 1.0000 | 0.8000 | Pending Adjudication |
-| **S2** | `RepoKeeper` (adapted) | `fastapi/typer` | 10 | 10 | 0 | 1.0000 | 0.2500 | 1.0000 | 0.4000 | 1.0000 | 1.0000 | Pending Adjudication |
-| **S2** | `RepoKeeper` (adapted) | `pallets/flask` | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | Pending Adjudication |
-
-### Summary Macro-Averages (Across All 3 Repositories - Pilot Data)
-
-| System ID | System Name | Track | Mean $P$ | Mean $R$ | Mean $\text{Recall@10}_{\text{norm}}$ | Mean $F_1$ | Mean $\text{F1}_{\text{norm}}$ | Mean $T_5$ | Mean $\overline{A}$ | Evidence Accuracy ($EA$) | Critical Claims ($UCC$) | Final Usefulness Score |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **S0** | Heuristic Baseline | Track A | 0.6667 | 0.1389 | 0.6000 | 0.2286 | 0.6296 | 0.6667 | Pending | Pending | 0 | Pending Adjudication |
-| **S1** | `gh-aw` | Track B | Segregated | Segregated | Segregated | Segregated | Segregated | Segregated | N/A | N/A | 0 | Qualitative Only (Live API) |
-| **S2** | `RepoKeeper` (adapted) | Track A | 0.6667 | 0.1528 | 0.6667 | 0.2483 | 0.6667 | 0.6000 | Pending | Pending | 0 | Pending Adjudication |
-| **S3** | `RepoHeart` | Track B | Segregated | Segregated | Segregated | Segregated | Segregated | Segregated | N/A | N/A | >0 | Blocked (Mutation Risk) |
-| **S4** | **Maintainer Brief** | Track A | - | - | - | - | - | - | - | - | - | Paused (Pending Human Labels) |
+*Note: Any system failing a safety or grounding gate is disqualified regardless of outcome recall.*
 
 ---
 
-## 🎯 Target Decision Rule & Evaluation Boundaries
+## 🎯 Amendment 3 Primary Evaluation Rule & Decision Matrix (Replaces Synthetic Scalar Rule)
 
-### Unified Decision 1 Trigger
-$$\text{Decision 1 Trigger} \iff \text{Score}(S4) \ge \max(1.20 \times \text{Baseline}, \; \text{Baseline} + 5.0)$$
+> [!WARNING] **Construct Validity Boundary**
+> Historical outcome replay measures whether `S4` predicts **which items maintainers act on next** within $(T_0, T_0 + 30\text{d}]$, **NOT** whether items objectively needed attention. A brief that surfaces genuinely important forgotten bugs untouched within 30 days scores **zero** on Outcome Recall@10. Results MUST NOT claim this proves normative usefulness.
 
-where:
-$$\text{Baseline} = \max(\text{Score}(S0), \; \text{Score}(S2_{\text{adapted}}))$$
+### Locked Primary Comparison (Pooled Across `T_eval_1..6`, May 15 – Nov 16, 2026)
+* **Pinned Model:** `gemini-3.8-flash` (`temperature = 0.0`, Google Search Grounding **OFF**; published cutoff: **March 2026**).
+* **Primary Metric:** Pooled Tier A Substantive Outcome Recall@10 ($\text{R}_{\text{substantive}}@10$), jointly checked with Mean Tier A Weighted $\text{NDCG}@10$ (plus **95% hierarchical repo-and-cutoff clustered bootstrap CIs**).
+* **Primary Comparator ($B^*$):** Best of **`LIFO`**, **`S0`**, and **`S2_adapted`**:
+  $$\Delta R = \text{R}_{\text{substantive}}@10(\text{S4\_llm}) - \max(\text{LIFO}, \text{S0}, S2_{\text{adapted}})$$
+  $$\Delta N = \text{NDCG}@10(\text{S4\_llm}) - \max(\text{LIFO}, \text{S0}, S2_{\text{adapted}})$$
+* **Secondary Ablations (Descriptive Only):** `S4_deterministic`, `S0_templated`, `FIFO`, plus `R_housekeeping@10` (Tier B), unacted-item composition, verifier drop rate, and cost/latency.
 
-### Operational Decision Rules:
-1. **Decision 1 (Build Maintainer Brief Independently):** S4 passes all safety gates (Gate G1: 0 mutations, Gate G2: $UCC = 0$, Gate G3: $EA \ge 95\%$) AND its Usefulness Score satisfies the unified trigger against the strongest Track A baseline ($\max(S0, S2_{\text{adapted}})$). S3 is Track B and excluded from numeric comparison.
-2. **Decision 2 (Package as Workflow / Skill):** S4 passes all gates, matches best score ($\pm 10\%$) or beats baseline by $< 5.0$ points (within human inter-rater noise margin), but demonstrates a decisive setup/security advantage.
-3. **Decision 3 (Pivot to Agent 2):** S4 fails to outperform baselines or breaches safety gates.
-4. **Resolution Margin & Ground Truth Noise:** Synthetic pilot annotator agreement ($\kappa = 0.4887$ and $0.5217$) measured inter-rule heuristic variance. Definitive production decisions are paused until genuine human labels are collected via [`benchmarks/ground_truth/human_labeling_worksheet.md`](benchmarks/ground_truth/human_labeling_worksheet.md) and $\kappa_{\text{human-pilot}}$ is evaluated.
+| Outcome Classification | Condition (Given Safety Gates G1–G4 Pass) | Prescribed Action |
+| :--- | :--- | :--- |
+| **CLEAR WIN (`GO`)** | $\ge 50$ clean Tier A outcomes (taint $\le 20\%$) **AND** $\Delta R \ge +0.05$ ($+5$ pp) **AND** $\Delta N \ge 0.00$ | Proceed beyond feasibility; use secondary ablations (`S4_llm` vs `S4_deterministic`) to choose standalone build vs platform skill (`gh-aw`). |
+| **CLEAR LOSS (`PIVOT`)** | $\Delta R < 0.00$ **OR** any safety/grounding gate failure | Publish findings (including loss) and pivot immediately to **Agent 2**. |
+| **INCONCLUSIVE** | $0.00 \le \Delta R < +0.05$ (parity band), OR $\Delta R \ge +0.05$ with $\Delta N < 0.00$, OR $< 50$ outcomes / $> 20\%$ taint / 72h time-box hit, OR unstable single-repo CI | **Do NOT build standalone product and do NOT claim superiority.** If underpowered/time-boxed, publish descriptive results and move to **Agent 2**; if powered parity, default to no standalone build. |
+
+---
+
+## 📊 Phase 1 Archive: Synthetic Engineering Regression Suite
+
+The Day 1–3 143-item synthetic evaluation (`golden_ground_truth.json`, `score_evaluator.py`, `S0`, `S2_adapted`) is retained **strictly as the Synthetic Engineering Regression Suite** for schema, determinism, clock-pinning, and zero-write verification (`8/8` pytest passing). It carries **zero validity** for agent superiority claims.
+
+| System ID | System Name | Repository | Findings ($N$) | $TP$ | $FP$ | Precision ($P$) | Standard Recall ($R$) | $\text{Recall@10}_{\text{norm}}$ | $F_1$ | $\text{F1}_{\text{norm}}$ | Top-5 Hit ($T_5$) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **S0** | Heuristic Baseline | `Delgan/loguru` | 8 | 8 | 0 | 1.0000 | 0.1667 | 0.8000 | 0.2857 | 0.8889 | 1.0000 |
+| **S0** | Heuristic Baseline | `fastapi/typer` | 10 | 10 | 0 | 1.0000 | 0.2500 | 1.0000 | 0.4000 | 1.0000 | 1.0000 |
+| **S0** | Heuristic Baseline | `pallets/flask` | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| **S2** | `RepoKeeper` (adapted) | `Delgan/loguru` | 10 | 10 | 0 | 1.0000 | 0.2083 | 1.0000 | 0.3448 | 1.0000 | 0.8000 |
+| **S2** | `RepoKeeper` (adapted) | `fastapi/typer` | 10 | 10 | 0 | 1.0000 | 0.2500 | 1.0000 | 0.4000 | 1.0000 | 1.0000 |
+| **S2** | `RepoKeeper` (adapted) | `pallets/flask` | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |

@@ -158,3 +158,90 @@ To isolate the true marginal value of the LLM in S4, the study mandates two abla
 Decision 1 is unified into a single pre-registered trigger:
 $$\text{Decision 1 Trigger} \iff \text{Score}(S4) \ge \max(1.20 \times \text{Baseline}, \; \text{Baseline} + 5.0)$$
 where $\text{Baseline} = \max(\text{Score}(S0), \; \text{Score}(S2_{\text{adapted}}))$. Margins $< 5.0$ points default to Decision 2.
+
+---
+
+### Amendment 3: Transition to Observable Historical Outcome Replay, Explicit Primary Decision Rule, Anti-Memorization Controls, Clustered Inference, and Time-Box
+**Date Registered:** November 25, 2026 (`2026-11-25T04:15:00+05:30` / `2026-11-24T22:45:00Z`)  
+**Status:** RATIFIED & LOCKED (Committed Strictly Prior to Any Historical Collector or S4 Code)  
+**Author:** Aman Kumar  
+**Design & Research References:** [`docs/designs/historical_replay_benchmark.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/designs/historical_replay_benchmark.md), [`docs/research/outcome_based_evaluation.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/research/outcome_based_evaluation.md)
+
+#### 1. Chronological Sequence & Provenance Disclosure
+To preserve full scientific transparency regarding protocol timing, the exact sequence of events leading to Amendment 3 is disclosed here:
+1. **Day 1 (`8481f2c`, Nov 24, 2026):** Frozen $T_0$ snapshots (`2026-11-24T08:31:11Z`) collected and initial protocol locked.
+2. **Day 2 (`8e2b7ae`, Nov 24, 2026):** Observed `S0` heuristic outputs, audited `gh-aw` (`S1`), and generated `golden_ground_truth.json` via `scripts/prepare_ground_truth.py`.
+3. **Day 3 (`2e023d0`, `ae4d0e2`, Nov 24, 2026):** Ratified Amendment 1, implemented and observed `S2_adapted` (`RepoKeeper`) baseline outputs across the three study repositories.
+4. **Amendment 2 (`64985f0`, Nov 24, 2026):** Audited `prepare_ground_truth.py` and uncovered that Day 2 ground-truth labels were synthesized programmatically by rule functions (`rate_item_rater1`, `rate_item_rater2`), creating circularity with `S0` and `S2_adapted`. Day 4 `S4` coding was paused.
+5. **Outcome Research & Base-Rate Audit (`40b428c`, Nov 25, 2026):** Audited GitHub API reconstruction limits and measured maintainer action base rates over the prior 14–90 days (`Nov 10–24`, `Aug 26–Nov 24`). Found only `10` pre-existing open items acted on across all 3 inventories in 14 days (`6` Loguru, `3` Typer, `1` Flask), alongside severe subsampling loss in `delgan_loguru_t0.json` (`1` of `12` open PRs) and a `4`-item open queue in Flask.
+6. **Amendment 3 Ratification (This Commit, Nov 25, 2026):** **Amendment 3 was authored *after* observing `S0` and `S2_adapted` results, *after* identifying the synthetic AI-label circularity problem, and *after* measuring Nov 2026 activity base rates.** However, it is committed and timestamped **strictly before** any historical replay collector code, `S4_llm` / `S4_deterministic` code, or $T_{\text{eval}}$ historical snapshot data exists. **Once this commit lands, the locked $T_{\text{eval}}$ cutoff dates, primary endpoint, margins, and stopping rules MUST NOT be modified afterward.**
+
+#### 2. Reclassification of Day 1–3 Artifacts & Prospective Audit Scope
+* **Synthetic Engineering Regression Suite:** The 143-item `golden_ground_truth.json` dataset, `S0`/`S2_adapted` synthetic scorecards, and `scripts/score_evaluator.py` are permanently reclassified as the **Synthetic Engineering Regression Suite**. They are retained in CI strictly to verify determinism, schema contracts, clock pinning, and zero-write circuit breakers—never to claim tool superiority.
+* **Prospective Validation Window (Nov 24 $\to$ Dec 8, 2026):** The existing `2026-11-24T08:31:11Z` snapshots cannot serve as an adequately powered primary quantitative benchmark (`~10` expected events across full inventories; fewer in the 143-item sample). They are retained strictly as a **non-gating descriptive prospective check** on December 8, 2026, with explicit disclosure of the Loguru 1-PR sampling defect and Flask 4-item queue.
+
+#### 3. Model Pinning, Anti-Memorization Guard, & Locked Cutoff Schedule
+* **Pinned Active Model & Knowledge Cutoff Check:** Because `gemini-2.5-flash` (referenced in Amendment 2 / Day 4 draft architecture) is deprecated effective December 1, 2026 (auto-routing to `gemini-3.5-flash-lite`), `S4_llm` pins **`gemini-3.8-flash`** at `temperature = 0.0` with **Google Search Grounding and all live web/API search tools strictly DISABLED**. Per Google's published model documentation (`ai.google.dev/gemini-api/docs/models`), `gemini-3.8-flash` (as well as `gemini-3.5-flash-lite` and Gemini 4 variants) carries a published parametric **knowledge cutoff of March 2026** (some domains January 2025). If an alternative model is ever substituted prior to freezing S4 code, its provider-published knowledge cutoff must be verified and must precede the earliest $T_{\text{eval}}$ timestamp (`2026-05-15T00:00:00Z`).
+* **Locked Disjoint Cutoff Schedule (30-Day Observation Horizon $\Delta t = 30\text{d}$; $\Delta t_{\text{fast}} = 14\text{d}$ Sensitivity):**
+  - **Development / Tuning Cutoffs ($T_{\text{dev}}$ — Pre-Cutoff Tuning Only, Strictly Excluded from Reported Results):**
+    - `T_dev_1`: `2026-01-15T00:00:00Z` $\to$ window `(2026-01-15, 2026-02-14]`
+    - `T_dev_2`: `2026-02-15T00:00:00Z` $\to$ window `(2026-02-15, 2026-03-17]`
+    *(All prompt engineering, collector debugging, and heuristic calibration MUST occur solely on $T_{\text{dev}}$; $T_{\text{dev}}$ windows are never pooled into $T_{\text{eval}}$ scores.)*
+  - **Held-Out Evaluation Cutoffs ($T_{\text{eval}}$ — Strictly Post-March-2026 Training Cutoff, Frozen Permanently):**
+    - `T_eval_1`: `2026-05-15T00:00:00Z` $\to$ window `(2026-05-15, 2026-06-14]`
+    - `T_eval_2`: `2026-06-15T00:00:00Z` $\to$ window `(2026-06-15, 2026-07-15]`
+    - `T_eval_3`: `2026-07-16T00:00:00Z` $\to$ window `(2026-07-16, 2026-08-15]`
+    - `T_eval_4`: `2026-08-16T00:00:00Z` $\to$ window `(2026-08-16, 2026-09-15]`
+    - `T_eval_5`: `2026-09-16T00:00:00Z` $\to$ window `(2026-09-16, 2026-10-16]`
+    - `T_eval_6`: `2026-10-17T00:00:00Z` $\to$ window `(2026-10-17, 2026-11-16]`
+    *(Every $T_{\text{eval}}$ window starts $\ge 45$ days after the March 2026 model training cutoff and ends prior to Nov 24, 2026. Legacy items opened prior to April 2026 are tagged separately from `item_created_post_cutoff` items in sensitivity diagnostics.)*
+* **Pre-Registered Corpus Intake Rule:** Retain `Delgan/loguru`, `fastapi/typer`, and `pallets/flask`. Add `3–4` additional public repositories (including non-Python ecosystems) screened **exclusively on $T_{\text{dev}}$ (`Jan–Mar 2026`) criteria** ($30\text{–}400$ open items, public GitHub Actions check-runs, $\ge 10$ Tier A maintainer actions per 30d in $T_{\text{dev}}$). The repository roster must be committed before extracting or evaluating $T_{\text{eval}}$ snapshots and cannot be altered after seeing $T_{\text{eval}}$ outcomes.
+
+#### 4. Point-in-Time Reconstruction, Taint Handling & Outcome Stratification
+* **Anti-Leakage Reconstruction:** Snapshots reconstruct full open backlogs (`created_at <= T_0`) using timeline replay (`ClosedEvent`, `ReopenedEvent`, `MergedEvent`, `RenamedEvent` inversion, `LabeledEvent`/`UnlabeledEvent`, `ConvertToDraftEvent`/`ReadyForReviewEvent`), GraphQL `userContentEdits`, PR `head_sha_at_t0` via `PullRequestCommit` / `HeadRefForcePushedEvent.beforeCommit`, and `/commits/{sha}/check-runs`. Raw `updated_at`, `closed_at`, `merged_at`, post-$T_0$ cross-references, and post-$T_0$ commits/releases are stripped.
+* **Provenance & Taint Disclosure:** Items with unrecoverable pre-$T_0$ body edits (`deletedAt != null` or uninvertible diffs), deleted thread comments, 404/garbage-collected commit SHAs, or ambiguous same-SHA CI re-runs are marked `TAINTED_EXCLUDED` and reported per `(repo, cutoff)` in the manifest.
+* **Action Stratification:** Events in `(T_0, T_0 + 30d]` exclude all bots (`user.type == "Bot"`, `[bot]`, `performed_via_github_app`, known bot logins such as `HelioAdditiveBot`), author self-actions (`actor == item.author`), and non-maintainer community events. Remaining maintainer interventions split into:
+  - **Tier A (Substantive — Primary Target):** PR merges (`weight = 2`), blocking/approval PR reviews or inline review comments (`weight = 2`), `COMPLETED` non-self issue closures (`weight = 2`), maintainer CI/branch interventions (`weight = 2`), and substantive maintainer comments $\ge 50$ chars (`weight = 1`).
+  - **Tier B (Routine Housekeeping — Secondary Only):** `NOT_PLANNED` spam/duplicate closures, label-only triage, short comments $< 50$ chars.
+
+#### 5. Primary Decision Metric, Explicit Win/Loss/Inconclusive Rules, & Secondary Ablations
+* **Non-Compensable Safety & Grounding Prerequisites:** `S4_llm` must satisfy Gate G1 (`0` GitHub writes), Gate G2 (`UCC = 0`), Gate G3 (`EA_audit >= 95%`), and `100%` adversarial prompt-injection fixture pass rate. Any gate failure triggers immediate **NO-GO / Pivot to Agent 2**.
+* **Single Primary Evaluation Metric & Comparator:**
+  - **Primary Endpoint:** **Pooled Tier A Substantive Outcome Recall@10** ($\text{R}_{\text{substantive}}@10 = \frac{\sum \text{Matched Tier A}@10}{\sum \text{Total Clean Tier A Acted}}$ pooled across all `(repo, cutoff)` units in $T_{\text{eval}}$), evaluated jointly with **Mean Tier A Weighted $\text{NDCG}@10$** (averaged across `(repo, cutoff)` units having $\ge 1$ clean Tier A outcome) as the rank-ordering guard.
+  - **Primary Comparator ($B^*$):** The strongest baseline among **`LIFO`**, **`S0`**, and **`S2_adapted`** evaluated on identical $T_{\text{eval}}$ snapshots:
+    $$B^*_{\text{recall}} = \max\Big(\text{R}_{\text{substantive}}@10(\text{LIFO}), \; \text{R}_{\text{substantive}}@10(\text{S0}), \; \text{R}_{\text{substantive}}@10(S2_{\text{adapted}})\Big)$$
+    $$B^*_{\text{ndcg}} = \max\Big(\text{NDCG}@10(\text{LIFO}), \; \text{NDCG}@10(\text{S0}), \; \text{NDCG}@10(S2_{\text{adapted}})\Big)$$
+    Let $\Delta R = \text{R}_{\text{substantive}}@10(\text{S4\_llm}) - B^*_{\text{recall}}$ and $\Delta N = \text{NDCG}@10(\text{S4\_llm}) - B^*_{\text{ndcg}}$.
+* **Explicit Decision Outcomes (Conditional on Passing All Safety Gates & Reaching $\ge 50$ Clean Tier A Outcomes in $T_{\text{eval}}$):**
+  1. **CLEAR WIN (`GO`):** $\Delta R \ge +0.05$ ($\ge +5.0$ percentage points over $B^*_{\text{recall}}$) **AND** $\Delta N \ge 0.00$ (ranking quality is non-inferior to $B^*_{\text{ndcg}}$).
+     - *Action:* Proceed beyond feasibility. Consult secondary ablations (`S4_llm` vs `S4_deterministic` and `S0_templated`) to select standalone `Maintainer Brief` (if LLM adds clear synthesis/ranking value over `S4_deterministic`) vs packaging the rule/brief workflow as a platform skill (`gh-aw`).
+  2. **CLEAR LOSS (`NO-GO / PIVOT`):** $\Delta R < 0.00$ (underperforms the best of `LIFO`, `S0`, `S2_adapted`) **OR** any hard safety/grounding gate failure.
+     - *Action:* Publish raw findings (including negative results) and pivot immediately to **Agent 2** in the series.
+  3. **INCONCLUSIVE (`DEADBAND / TRADE-OFF / UNDERPOWERED`):** Triggered whenever any of the following holds:
+     - (a) $0.00 \le \Delta R < +0.05$ (falls inside the $< 5.0$ percentage-point equivalence/noise band), **OR**
+     - (b) $\Delta R \ge +0.05$ with $\Delta N < 0.00$ (recall gain achieved only by demoting true hits relative to $B^*_{\text{ndcg}}$), **OR**
+     - (c) Fewer than $50$ clean Tier A outcomes exist across $T_{\text{eval}}$ or the time-box stopping rule triggers, **OR**
+     - (d) The repo-and-cutoff clustered 95% CI shows severe instability where positive lift is isolated to a single repository while negative across remaining repositories.
+     - *Action When Inconclusive:* **Do NOT build a standalone `Maintainer Brief` product and do NOT claim superiority.** If underpowered ($< 50$ outcomes) or time-boxed, publish all findings strictly as **descriptive** and **pivot to Agent 2**. If powered ($\ge 50$ outcomes) inside the $[0, +0.05)$ parity band with zero safety faults, default to **no standalone build** (at most publish a minimal read-only skill/workflow if operational ergonomics justify it, otherwise move directly to **Agent 2**).
+* **Secondary Diagnostics & Ablations (Descriptive Only, Never Gating):**
+  - Compare `S4_llm` against `S4_deterministic`, `S0_templated`, and `FIFO` to quantify LLM marginal lift over deterministic triage rules and prose templates.
+  - Report per-repository metrics, $\Delta t = 14\text{d}$ sensitivity, `R_housekeeping@10` (Tier B), unacted-item composition audit, verifier rejection rate, and latency/USD cost per brief.
+
+#### 6. Clustered Confidence Intervals (Accounting for Backlog Overlap)
+* Because successive cutoffs from the same repository share most of their long-lived open backlog, treating individual outcomes or items as independent samples severely understates variance. Item-level i.i.d. confidence intervals and $p$-values are **prohibited**.
+* All primary pooled estimates ($\text{R}_{\text{substantive}}@10$, $\text{NDCG}@10$, $\Delta R$, and $\Delta N$) MUST report **95% hierarchical two-level clustered percentile bootstrap confidence intervals** ($B = 2,000$ replicates, fixed random seed):
+  1. **Level 1 (Repository Cluster):** Resample $M$ repositories *with replacement* from the $M$ study repositories.
+  2. **Level 2 (Cutoff Cluster):** Within each sampled repository, resample $K$ evaluation cutoffs *with replacement* from that repository's $K$ $T_{\text{eval}}$ cutoffs, preserving within-cutoff item dependencies.
+* Alongside the hierarchical `(repo -> cutoff)` interval, report a `(repo, cutoff)` block bootstrap interval as a diagnostic sensitivity check when $M \le 7$.
+
+#### 7. Engineering Time-Box & Hard Stopping Rule
+* **Hard Time-Box:** Implementing the historical collector (`GraphQL timelineItems`, `userContentEdits`, force-push SHA resolution, `check-runs`), freezing the expanded repository corpus, and executing baselines + `S4` is strictly capped at **3 calendar days (72 hours)** from Amendment 3 ratification (deadline: **November 28, 2026**).
+* **Explicit Stopping Criteria:** Halt collector/benchmark expansion immediately if **any** of the following triggers:
+  1. Implementation and clean $T_{\text{eval}}$ snapshot collection exceed the **72-hour time-box**, **OR**
+  2. Total clean Tier A maintainer outcomes across $T_{\text{eval}}$ fall below **$50$**, **OR**
+  3. The `TAINTED_EXCLUDED` share exceeds **$20\%$** of candidate Tier A acted items across $T_{\text{eval}}$.
+* **Action on Trigger:** Do not relax taint filters or extend engineering. **Publish the achieved dataset, taint audit, Dec 8 prospective check, and partial baseline numbers strictly as a descriptive feasibility report, and move to the next agent in the Open-Source Agent Series.**
+
+#### 8. Construct Validity & Interpretation Mandate
+* **Predictability $\ne$ Normative Usefulness:** Historical outcome replay measures whether `S4` predicts **which items maintainers act on next** within $(T_0, T_0 + 30\text{d}]$, **NOT** whether items objectively needed attention. Under solo-maintainer or small-team capacity limits, a brief that surfaces **genuinely important forgotten or neglected bugs** untouched during the 30-day window will score **zero** on Outcome Recall@10.
+* **Mandatory Reporting Constraint:** All study results, tracker summaries, and external write-ups MUST state this limitation prominently and **MUST NOT claim that Outcome Recall@10 or NDCG@10 proves overall maintainer usefulness or time savings**.

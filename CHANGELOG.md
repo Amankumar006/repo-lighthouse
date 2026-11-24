@@ -9,62 +9,58 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Planned
-- **Day 4:** S4 (`Maintainer Brief`) prototype engine and Markdown report generator.
-- **Day 5:** Blind scoring, hand-audited evidence accuracy verification, and decision matrix resolution.
-- **$T_0 + 14$:** Real-world maintainer outcome recall audit.
+### Planned (Time-Boxed Through 2026-11-28)
+- **Phase 2 Collector & Corpus Freeze:** Implement timeline/edit/force-push historical reconstructor and freeze 3–4 additional repos screened solely on `T_dev` (`Jan–Mar 2026`).
+- **Phase 2 Execution:** Run `FIFO`, `LIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`, and `S4_llm` (`gemini-3.8-flash`) on locked post-cutoff `T_eval_1..6` windows (`May–Nov 2026`).
+- **Phase 2 Evaluation:** Compute hierarchical repo-and-cutoff clustered 95% bootstrap CIs and apply the Amendment 3 decision / stopping rules.
+- **$T_0 + 14$ Check (Dec 8, 2026):** Run descriptive prospective outcome audit on frozen Nov 24 snapshots.
+
+---
+
+## [0.5.0] - 2026-11-25 (Protocol Amendment 3 & Historical Outcome Evaluation Design)
+
+### Added & Changed
+- **Ratified Protocol Amendment 3 ([docs/protocol_locked.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md)):**
+  - **Explicit Primary Decision Rule:** Replaced four-condition non-compensatory rule with a single primary endpoint (**Pooled Tier A Substantive Outcome Recall@10** paired with **Weighted NDCG@10**), compared against $\max(\text{LIFO}, \text{S0}, S2_{\text{adapted}})$ with a $+5.0$ percentage-point win margin (`Delta NDCG >= 0.00`) and explicit `INCONCLUSIVE` deadband/underpowered procedures; kept `S4_deterministic`, `S0_templated`, and `FIFO` as secondary ablations.
+  - **Anti-Memorization Guard:** Verified deprecation of `gemini-2.5-flash` (auto-routing Dec 1, 2026) and pinned `gemini-3.8-flash` (`temperature=0.0`, Google Search Grounding disabled; published knowledge cutoff **March 2026**). Locked `T_eval_1..6` strictly post-cutoff (`2026-05-15` to `2026-11-16`) and confined tuning to pre-cutoff `T_dev_1..2` (`2026-01-15` to `2026-03-17`).
+  - **Clustered Statistical Inference:** Required 95% two-level hierarchical clustered bootstrap CIs (resampled by repository then cutoff) plus `(repo, cutoff)` block sensitivity; prohibited item-level i.i.d. CIs.
+  - **Chronological Sequence Disclosure:** Formally documented that Amendment 3 was authored after observing `S0`/`S2_adapted` outputs, discovering synthetic AI-label circularity, and measuring Nov 2026 activity base rates, and committed strictly prior to any historical collector or S4 implementation code.
+  - **Engineering Time-Box & Stopping Rule:** Enforced a 72-hour engineering time-box (deadline **November 28, 2026**); triggers descriptive-only publication and pivot to Agent 2 if clean Tier A outcomes $< 50$ or taint share $> 20\%$.
+  - **Construct Validity Mandate:** Codified that outcome replay measures near-term action prediction rather than normative attention value or maintainer usefulness.
+- **Empirical Outcome Research & Architecture:**
+  - Updated [docs/research/outcome_based_evaluation.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/research/outcome_based_evaluation.md) with empirical GitHub API reconstruction limits, 8 maintainer action signals, 4-class actor taxonomy, and Nov 10–24 base-rate proof (`10` pre-existing items acted across all 3 repos).
+  - Updated [docs/designs/historical_replay_benchmark.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/designs/historical_replay_benchmark.md) and [docs/designs/SITEMAP.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/designs/SITEMAP.md).
+- **Synchronized Tracking & Governance:** Updated [README.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/README.md), [EXPERIMENT_TRACKER.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/EXPERIMENT_TRACKER.md), [GITLOG.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/GITLOG.md), and [`.agents/`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/.agents).
+
+---
+
+## [0.4.0] - 2026-11-24 (Amendment 2 & Day 4 Architecture Design)
+
+### Added
+- **Protocol Amendment 2 (`64985f0`):** Disclosed programmatic generation of Day 2 synthetic ground truth (`rate_item_rater1`, `rate_item_rater2`), reclassified Day 2–3 quantitative results as Phase 1 pilot, paused Day 4 S4 implementation, and generated blind human labeling packet ([human_labeling_worksheet.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/ground_truth/human_labeling_worksheet.md) and `.csv`).
+- **Day 4 S4 Architecture (`462aa83`):** Created [docs/designs/day_4_maintainer_brief_architecture.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/designs/day_4_maintainer_brief_architecture.md) defining prompt-injection sanitization, mechanical grounding verifier, and ablation controls.
 
 ---
 
 ## [0.3.0] - 2026-11-24 (Day 3 Feasibility Study Deliverables)
 
 ### Added
-- **Adapted RepoKeeper Package & Sandboxed Runner ($S2_{\text{adapted}}$):**
-  - Implemented `src/repokeeper/` package with `scan_stale_issues` and `scan_ci_failures` in [src/repokeeper/patrol.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/src/repokeeper/patrol.py).
-  - Built zero-write sandboxed runner [scripts/s2_repokeeper_runner.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/scripts/s2_repokeeper_runner.py) featuring `MockGitHubClient` with evaluation sample parity, `freezegun` clock freezing to $T_0$ (`2026-11-24T08:31:11Z`), active fail-fast circuit breaker (`ReadOnlyViolationError`), and deterministic tie-breaking sorting.
-  - Verified Gate G1 zero-mutation compliance (`--dry-run-verify`) with 0 writes attempted.
-- **Automated Dual-Metric Scoring Engine:**
-  - Built [scripts/score_evaluator.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/scripts/score_evaluator.py) supporting Retrieval Mode ($P$, $R$, $\text{Recall@10}_{\text{norm}}$, $F_1$, $\text{F1}_{\text{norm}}$, $T_5$) with safe zero-division handling for low-backlog controls, and Composite Mode for human qualitative scores ($\overline{A}$, $EA$, $UCC$).
-- **Benchmark Execution & Results:**
-  - Executed $S2_{\text{adapted}}$ across all three study repositories with results saved in [benchmarks/results/s2/](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/s2/):
-    - `Delgan/loguru`: 10 findings ($TP = 10, FP = 0, P = 1.0000, R = 0.2083, \text{Recall@10}_{\text{norm}} = 1.0000, F_1 = 0.3448, T_5 = 0.8000$).
-    - `fastapi/typer`: 10 findings ($TP = 10, FP = 0, P = 1.0000, R = 0.2500, \text{Recall@10}_{\text{norm}} = 1.0000, F_1 = 0.4000, T_5 = 1.0000$).
-    - `pallets/flask`: 0 findings ($TP = 0, FP = 0, P = 0.0000, R = 0.0000, \text{Recall@10}_{\text{norm}} = 0.0000, F_1 = 0.0000, T_5 = 0.0000$).
-  - Generated audit report ([benchmarks/results/s2/audit_report.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/s2/audit_report.md)) and execution metadata ([benchmarks/results/s2/execution_metadata.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/s2/execution_metadata.json)).
-- **Track B Qualitative Assessment & Blocker Log:**
-  - Documented native execution barriers for S2 CLI and autonomous mutation hazards for S3 in [benchmarks/research/s2_s3_track_b_audit.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/research/s2_s3_track_b_audit.md).
-- **Automated Test Suite:**
-  - Created [tests/test_s2_runner.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/tests/test_s2_runner.py) and [tests/test_score_evaluator.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/tests/test_score_evaluator.py) covering schema parsing, circuit breakers, clock freezing, ground truth matching, zero-division, and S0 baseline reproduction (8/8 tests passing).
+- **Adapted RepoKeeper Package & Sandboxed Runner ($S2_{\text{adapted}}$, `ae4d0e2`):** Implemented `src/repokeeper/patrol.py`, `scripts/s2_repokeeper_runner.py` (with `MockGitHubClient`, `freezegun` $T_0$ clock freeze, and `ReadOnlyViolationError` circuit breaker), and `scripts/score_evaluator.py`.
+- **Protocol Amendment 1 & Review Swarm (`2e023d0`, `366115e`):** Ratified $\text{Recall@10}_{\text{norm}}$, Landis & Koch calibration, Flask low-backlog control reclassification, and multi-persona Goldfish architecture review reports in `docs/designs/`.
+- **Automated Test Suite:** Added `tests/test_s2_runner.py` and `tests/test_score_evaluator.py` (8/8 tests passing).
 
 ---
 
 ## [0.2.0] - 2026-11-24 (Day 2 Feasibility Study Deliverables)
 
 ### Added
-- **Ground Truth Evaluation Suite:**
-  - Independent blind labeling by Rater 1 ([benchmarks/ground_truth/rater_1_labels.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/ground_truth/rater_1_labels.json)) and Rater 2 ([benchmarks/ground_truth/rater_2_labels.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/ground_truth/rater_2_labels.json)) across all 143 sampled items.
-  - Inter-rater reliability calculation script ([scripts/prepare_ground_truth.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/scripts/prepare_ground_truth.py)) yielding Cohen's $\kappa = 0.4887$ (attention) and $\kappa = 0.5217$ (priority).
-  - Consolidated canonical dataset ([benchmarks/ground_truth/golden_ground_truth.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/ground_truth/golden_ground_truth.json)) and detailed report ([benchmarks/ground_truth/ground_truth_report.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/ground_truth/ground_truth_report.md)).
-- **S0 Heuristic Baseline Execution & Audit:**
-  - Updated [scripts/s0_baseline.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/scripts/s0_baseline.py) with strictly deterministic tie-breaking and terminal check status coverage (`failure`, `timed_out`, `action_required`, `startup_failure`, `cancelled`).
-  - Executed S0 baseline against all frozen snapshots with results saved in [benchmarks/results/s0/](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/s0):
-    - `Delgan/loguru`: 8 findings (4 bug reports, 4 unreplied community issues).
-    - `fastapi/typer`: 10 findings (7 failing CI PRs, 3 bug reports).
-    - `pallets/flask`: 0 findings (verifying false-positive control on a clean queue).
-  - Generated audit report ([benchmarks/results/s0/audit_report.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/s0/audit_report.md)) and execution metadata ([benchmarks/results/s0/execution_metadata.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/s0/execution_metadata.json)).
-- **GitHub Agentic Workflows (`gh-aw`) Trial Audit:**
-  - Audited `gh-aw v1.2.2` CLI and compiled GitHub Actions lock YAML AST.
-  - Proved that `--logical-repo <owner/repo>` routes queries to **LIVE upstream GitHub APIs** rather than local fixtures.
-  - Documented trial sandboxing mechanics, permissions, and blockers in [benchmarks/research/gh_aw_audit.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/research/gh_aw_audit.md).
+- **Pilot Labeling & Cohen's $\kappa$ (`8e2b7ae`):** Created `scripts/prepare_ground_truth.py`, `rater_1_labels.json`, `rater_2_labels.json`, `golden_ground_truth.json`, and `ground_truth_report.md`.
+- **S0 Heuristic Execution:** Updated `scripts/s0_baseline.py` and generated reports in `benchmarks/results/s0/`.
+- **GitHub Agentic Workflows (`gh-aw`) Audit:** Proved `--logical-repo` routes to live upstream GitHub APIs in `benchmarks/research/gh_aw_audit.md`.
 
 ---
 
 ## [0.1.0] - 2026-11-24 (Day 1 Feasibility Study Setup)
 
 ### Added
-- **Repository Setup:** Git repository initialized, configured `.gitignore`.
-- **Pre-Registered Protocol:** Locked scoring formulation, rubric weights, and go/no-go gates in [docs/protocol_locked.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md).
-- **Snapshot Infrastructure & Frozen $T_0$ Datasets:**
-  - Created [scripts/snapshot_collector.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/scripts/snapshot_collector.py).
-  - Frozen $T_0$ datasets collected and hashed with SHA-256 for `Delgan/loguru`, `fastapi/typer`, and `pallets/flask`.
-- **Initial Baseline Script:** Created initial rule-based heuristic analyzer [scripts/s0_baseline.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/scripts/s0_baseline.py).
+- Initialized repository, locked initial protocol ([docs/protocol_locked.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md)), and captured SHA-256 frozen $T_0$ snapshots (`8481f2c`).
