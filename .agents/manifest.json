@@ -1,0 +1,232 @@
+{
+  "project": "repo-lighthouse",
+  "version": "0.2.0",
+  "last_updated": "2026-11-24T09:46:44.824304+00:00",
+  "total_tracked_files": 32,
+  "files": {
+    ".gitignore": {
+      "category": "configuration",
+      "access": "read-write",
+      "size_bytes": 227,
+      "sha256": "49359996b2645c6882dc52782d45f4518b2b4f4674744736e66dea49c5cf89fd",
+      "locked": false
+    },
+    "CHANGELOG.md": {
+      "category": "tracking",
+      "access": "read-write",
+      "size_bytes": 4180,
+      "sha256": "488e10ee2e7b7425be3f09d45de9b5925b9b847ba0942aad8a8cda8d004fd7eb",
+      "locked": false
+    },
+    "CONTRIBUTING.md": {
+      "category": "documentation",
+      "access": "read-write",
+      "size_bytes": 2499,
+      "sha256": "d14b0adb0afaa80b93b9c051935c1ce2165c561ba5733ba2ad61cd228c02e55c",
+      "locked": false
+    },
+    "EXPERIMENT_TRACKER.md": {
+      "category": "tracking",
+      "access": "read-write",
+      "size_bytes": 4143,
+      "sha256": "e386f83195f635d057ad4bbbd204a433ee3b1f3741800d1b80b1a423975388f6",
+      "locked": false
+    },
+    "GITLOG.md": {
+      "category": "tracking",
+      "access": "read-write",
+      "size_bytes": 2919,
+      "sha256": "5ce13eed2054724c89fcec57ac647c9f777b8a73aa1ef81ffc4bf8cc5e7243b4",
+      "locked": false
+    },
+    "README.md": {
+      "category": "documentation",
+      "access": "read-write",
+      "size_bytes": 6281,
+      "sha256": "33413a5e2c81362d4dc434fc3a18bf12e35b8e5df2c9c8f9aeabfb29ed75089a",
+      "locked": false
+    },
+    ".agents/FILES.md": {
+      "category": "agent_registry",
+      "access": "read-write",
+      "size_bytes": 5728,
+      "sha256": "ac104f86dfe9d98d0a138c5184d58e38f8725716e81bb81706e947816f8478aa",
+      "locked": false
+    },
+    ".agents/README.md": {
+      "category": "agent_registry",
+      "access": "read-write",
+      "size_bytes": 1618,
+      "sha256": "40a671a273bd7656d4e1e694b9fb5e6f56f94ba475a048aca75d41864bfd0092",
+      "locked": false
+    },
+    ".agents/ROLES.md": {
+      "category": "agent_registry",
+      "access": "read-write",
+      "size_bytes": 2830,
+      "sha256": "389085e93b4db15028bbedb20c29bfc03510258978e91017ee2273b134766cdb",
+      "locked": false
+    },
+    ".agents/SAFETY_RULES.md": {
+      "category": "agent_registry",
+      "access": "read-write",
+      "size_bytes": 1979,
+      "sha256": "9cc85707aa2d55cbcc0926db1903f5e893cbd65b95087a0bb84f265899f43975",
+      "locked": false
+    },
+    "docs/Maintainer Brief Feasibility Study Protocol.docx": {
+      "category": "reference",
+      "access": "read-only",
+      "size_bytes": 13039,
+      "sha256": "e752939ee8399d80ef96f59a2143384d933b8f39c5c6335fa395823fcc9ad242",
+      "locked": true
+    },
+    "docs/Open-Source Agent Series Scope Research and Where to Start.docx": {
+      "category": "reference",
+      "access": "read-only",
+      "size_bytes": 10438,
+      "sha256": "68a257df1d5fee1e3fead813225b70c688543dc593a5a701f885a39a9edd3b9e",
+      "locked": true
+    },
+    "docs/protocol_locked.md": {
+      "category": "protocol",
+      "access": "read-only",
+      "size_bytes": 5983,
+      "sha256": "8bd1a3f35bc79541c04b0e6f8bb3fb23036da0a412474bf84956317ed7d4a78a",
+      "locked": true
+    },
+    "benchmarks/research/gh_aw_audit.md": {
+      "category": "research_audit",
+      "access": "read-write",
+      "size_bytes": 4792,
+      "sha256": "3196bdf95ce0876a513de483ab355721ac2ea4b292ef6331f23652200f73cdc0",
+      "locked": false
+    },
+    "benchmarks/snapshots/T0_metadata.json": {
+      "category": "dataset",
+      "access": "read-only",
+      "size_bytes": 1570,
+      "sha256": "2b725732f6c5bf4719d274bb76c83359cbb005a1d141a8c204e6b6c9969fe5df",
+      "locked": true
+    },
+    "benchmarks/snapshots/checksums.sha256": {
+      "category": "dataset",
+      "access": "read-only",
+      "size_bytes": 264,
+      "sha256": "e6aacc329e1f31a92bad03717861bcfc97d4d0b575ee772f19eaaa1ac20a5e3d",
+      "locked": true
+    },
+    "benchmarks/snapshots/delgan_loguru_t0.json": {
+      "category": "dataset",
+      "access": "read-only",
+      "size_bytes": 804440,
+      "sha256": "3633f331ee3e8dd0015f8fdac95aa3ef7bfd879277a373a175b152e1f056f1c5",
+      "locked": true
+    },
+    "benchmarks/snapshots/fastapi_typer_t0.json": {
+      "category": "dataset",
+      "access": "read-only",
+      "size_bytes": 663631,
+      "sha256": "d76cf245f50503ffe1d1c4c0e270e4e7570b437ec44a9b43b04d7c7f359a7dec",
+      "locked": true
+    },
+    "benchmarks/snapshots/pallets_flask_t0.json": {
+      "category": "dataset",
+      "access": "read-only",
+      "size_bytes": 130436,
+      "sha256": "aa9be8211469c615e4371ea84f55931ccc1af568dccc3bcbcf32bdf6d6500ff5",
+      "locked": true
+    },
+    "benchmarks/results/s0/audit_report.md": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 2897,
+      "sha256": "a4ca676a115000ea56c66baa146ed29e9064cd35cf529b2a3b03a2529f11f1e5",
+      "locked": false
+    },
+    "benchmarks/results/s0/delgan_loguru_s0.json": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 4347,
+      "sha256": "50452e9465f4965f22d8ad028612496454016ab42577cfc6c7d7a50069b5189c",
+      "locked": false
+    },
+    "benchmarks/results/s0/execution_metadata.json": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 1291,
+      "sha256": "27e5b36dddf48ecbc812bafa2bcea5721545aa3dbb8330d7382f450ca94a19bb",
+      "locked": false
+    },
+    "benchmarks/results/s0/fastapi_typer_s0.json": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 6154,
+      "sha256": "b2aab1e9745420a732c43fb8dc14df7098f06f9bbac8d66a836c8c47617c0556",
+      "locked": false
+    },
+    "benchmarks/results/s0/pallets_flask_s0.json": {
+      "category": "evaluation_output",
+      "access": "read-write",
+      "size_bytes": 196,
+      "sha256": "bd97306cfd2c96f3617d9b3af9201795553e5df00701b3154c836c5d2ffd3bd5",
+      "locked": false
+    },
+    "benchmarks/ground_truth/golden_ground_truth.json": {
+      "category": "ground_truth",
+      "access": "read-only",
+      "size_bytes": 59457,
+      "sha256": "34015e498e41b14527a0252b9c1a4fcfdeb94db9c92897fb2e68d7561f0535e3",
+      "locked": true
+    },
+    "benchmarks/ground_truth/ground_truth_report.md": {
+      "category": "ground_truth",
+      "access": "read-write",
+      "size_bytes": 1487,
+      "sha256": "1ed5852008f916823da9240ca449918743ccd35fa5640338fce3a1d1ba2d28bc",
+      "locked": false
+    },
+    "benchmarks/ground_truth/rater_1_labels.json": {
+      "category": "ground_truth",
+      "access": "read-write",
+      "size_bytes": 55433,
+      "sha256": "c1045ce593fe44f98c4d7720405e88ad6e915303135889fec2f104506afe8049",
+      "locked": false
+    },
+    "benchmarks/ground_truth/rater_2_labels.json": {
+      "category": "ground_truth",
+      "access": "read-write",
+      "size_bytes": 53648,
+      "sha256": "d7b0495efa34fb1ee159db6206b49cec9c4af16b721dac940a1e7fb51a5a46a6",
+      "locked": false
+    },
+    "benchmarks/ground_truth/rater_template.md": {
+      "category": "ground_truth",
+      "access": "read-write",
+      "size_bytes": 1661,
+      "sha256": "7f7fff9d5caa57875ab4a402887b7599d2b1bb8cb7dac5c0168d901615fb5dbc",
+      "locked": false
+    },
+    "scripts/prepare_ground_truth.py": {
+      "category": "tooling",
+      "access": "read-write",
+      "size_bytes": 16810,
+      "sha256": "ccaa232da65a2a0e56075b1df23365d2125a14a158742ffb6a97a1ffb1d99505",
+      "locked": false
+    },
+    "scripts/s0_baseline.py": {
+      "category": "tooling",
+      "access": "read-write",
+      "size_bytes": 6892,
+      "sha256": "47d97518e15482195a29e1cda4d0a796c34f87a354752be5c4b28de76bc38db2",
+      "locked": false
+    },
+    "scripts/snapshot_collector.py": {
+      "category": "tooling",
+      "access": "read-write",
+      "size_bytes": 13091,
+      "sha256": "7f0db99b4c7277030af0cca1da4cf7eb20f0d2e2ffa34a2da86e851aeb50200c",
+      "locked": false
+    }
+  }
+}
