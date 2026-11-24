@@ -6,6 +6,42 @@ This document tracks all version-controlled milestones, commit history, and bran
 
 ## 📌 Commit History Log
 
+### Commit `e517d59` (Day 3 Deliverables)
+* **Commit:** `e517d59`
+* **Date:** 2026-11-24 20:34:00 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `feat(day3)`
+* **Subject:** implement S2 adapted patrol runner, dual-metric scoring engine, test suite, and Track B audit
+* **Files Added/Modified:**
+  - `src/repokeeper/__init__.py`: Package init for adapted RepoKeeper.
+  - `src/repokeeper/patrol.py`: Detection logic (`scan_stale_issues`, `scan_ci_failures`) and uncalled mutation stub.
+  - `scripts/s2_repokeeper_runner.py`: Sandboxed runner with `MockGitHubClient`, `freezegun` time freeze, fail-fast circuit breaker, and deterministic tie-breaking.
+  - `scripts/score_evaluator.py`: Automated dual-metric scoring engine with safe zero-division handling for low-backlog controls.
+  - `tests/test_s2_runner.py`: Unit tests for schema parsing, circuit breaker, clock freezing, and checksum verification.
+  - `tests/test_score_evaluator.py`: Unit tests for ground truth matching, zero division, composite usefulness, and S0 baseline reproduction.
+  - `benchmarks/results/s2/delgan_loguru_s2.json`: S2 findings for `Delgan/loguru` (10 findings).
+  - `benchmarks/results/s2/fastapi_typer_s2.json`: S2 findings for `fastapi/typer` (10 findings).
+  - `benchmarks/results/s2/pallets_flask_s2.json`: S2 findings for `pallets/flask` (0 findings).
+  - `benchmarks/results/s2/execution_metadata.json`: S2 execution environment details and SHA-256 digests.
+  - `benchmarks/results/s2/audit_report.md`: S2 baseline execution audit report.
+  - `benchmarks/research/s2_s3_track_b_audit.md`: Qualitative assessment of native CLI barriers and autonomous mutation risks for S2/S3.
+  - `EXPERIMENT_TRACKER.md`: Day 3 milestone marked completed, Gate G1 PASS, and retrieval score matrix populated.
+  - `CHANGELOG.md`: Logged release 0.3.0.
+
+### Commit `366115e` (Day 3 Implementation Plan)
+* **Commit:** `366115e`
+* **Date:** 2026-11-24 19:46:33 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `docs(plan)`
+* **Subject:** add Day 3 implementation plan for S2 runner, dual-metric scoring engine, and Track B audit
+
+### Commit `2e023d0` (Day 3 Protocol Amendments & Review)
+* **Commit:** `2e023d0`
+* **Date:** 2026-11-24 19:36:13 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `docs(protocol)`
+* **Subject:** apply Day 3 amendments, complete multi-persona review, and finalize S2 sandboxed execution design
+
 ### Commit `8e2b7ae` (Day 2 Deliverables)
 * **Commit:** `8e2b7ae`
 * **Date:** 2026-11-24 14:56:47 +0530

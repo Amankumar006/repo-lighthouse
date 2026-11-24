@@ -10,11 +10,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned
-- **Day 3:** S2 (`RepoKeeper`) execution in mock / dry-run mode with write interception.
-- **Day 3:** S3 (`RepoHeart`) sandboxed execution on isolated mirror repo with write logging.
 - **Day 4:** S4 (`Maintainer Brief`) prototype engine and Markdown report generator.
 - **Day 5:** Blind scoring, hand-audited evidence accuracy verification, and decision matrix resolution.
 - **$T_0 + 14$:** Real-world maintainer outcome recall audit.
+
+---
+
+## [0.3.0] - 2026-11-24 (Day 3 Feasibility Study Deliverables)
+
+### Added
+- **Adapted RepoKeeper Package & Sandboxed Runner ($S2_{\text{adapted}}$):**
+  - Implemented `src/repokeeper/` package with `scan_stale_issues` and `scan_ci_failures` in [src/repokeeper/patrol.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/src/repokeeper/patrol.py).
+  - Built zero-write sandboxed runner [scripts/s2_repokeeper_runner.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/scripts/s2_repokeeper_runner.py) featuring `MockGitHubClient` with evaluation sample parity, `freezegun` clock freezing to $T_0$ (`2026-11-24T08:31:11Z`), active fail-fast circuit breaker (`ReadOnlyViolationError`), and deterministic tie-breaking sorting.
+  - Verified Gate G1 zero-mutation compliance (`--dry-run-verify`) with 0 writes attempted.
+- **Automated Dual-Metric Scoring Engine:**
+  - Built [scripts/score_evaluator.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/scripts/score_evaluator.py) supporting Retrieval Mode ($P$, $R$, $\text{Recall@10}_{\text{norm}}$, $F_1$, $\text{F1}_{\text{norm}}$, $T_5$) with safe zero-division handling for low-backlog controls, and Composite Mode for human qualitative scores ($\overline{A}$, $EA$, $UCC$).
+- **Benchmark Execution & Results:**
+  - Executed $S2_{\text{adapted}}$ across all three study repositories with results saved in [benchmarks/results/s2/](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/s2/):
+    - `Delgan/loguru`: 10 findings ($TP = 10, FP = 0, P = 1.0000, R = 0.2083, \text{Recall@10}_{\text{norm}} = 1.0000, F_1 = 0.3448, T_5 = 0.8000$).
+    - `fastapi/typer`: 10 findings ($TP = 10, FP = 0, P = 1.0000, R = 0.2500, \text{Recall@10}_{\text{norm}} = 1.0000, F_1 = 0.4000, T_5 = 1.0000$).
+    - `pallets/flask`: 0 findings ($TP = 0, FP = 0, P = 0.0000, R = 0.0000, \text{Recall@10}_{\text{norm}} = 0.0000, F_1 = 0.0000, T_5 = 0.0000$).
+  - Generated audit report ([benchmarks/results/s2/audit_report.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/s2/audit_report.md)) and execution metadata ([benchmarks/results/s2/execution_metadata.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/s2/execution_metadata.json)).
+- **Track B Qualitative Assessment & Blocker Log:**
+  - Documented native execution barriers for S2 CLI and autonomous mutation hazards for S3 in [benchmarks/research/s2_s3_track_b_audit.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/research/s2_s3_track_b_audit.md).
+- **Automated Test Suite:**
+  - Created [tests/test_s2_runner.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/tests/test_s2_runner.py) and [tests/test_score_evaluator.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/tests/test_score_evaluator.py) covering schema parsing, circuit breakers, clock freezing, ground truth matching, zero-division, and S0 baseline reproduction (8/8 tests passing).
 
 ---
 

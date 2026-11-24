@@ -1,0 +1,27 @@
+{
+  "system": "S2_repokeeper_adapted",
+  "timestamp_iso": "2026-11-24T08:31:11.000000+00:00",
+  "python_version": "3.12.2",
+  "platform": "macOS-26.7.3-x86_64-i386-64bit",
+  "cli_command": "python3 scripts/s2_repokeeper_runner.py <snapshot_file> --output <output_path>",
+  "inputs": {
+    "Delgan/loguru": {
+      "snapshot": "benchmarks/snapshots/delgan_loguru_t0.json",
+      "output": "benchmarks/results/s2/delgan_loguru_s2.json",
+      "input_sha256": "3633f331ee3e8dd0015f8fdac95aa3ef7bfd879277a373a175b152e1f056f1c5",
+      "output_sha256": "dcd774d250e4b5182f13b08de02f0f052e2f83af27b6197cdee1c09caf374d3c"
+    },
+    "fastapi/typer": {
+      "snapshot": "benchmarks/snapshots/fastapi_typer_t0.json",
+      "output": "benchmarks/results/s2/fastapi_typer_s2.json",
+      "input_sha256": "d76cf245f50503ffe1d1c4c0e270e4e7570b437ec44a9b43b04d7c7f359a7dec",
+      "output_sha256": "d63725c56cbae65c835fc3a65e468f522d5756deca7e8a090f785bf8a3ccb400"
+    },
+    "pallets/flask": {
+      "snapshot": "benchmarks/snapshots/pallets_flask_t0.json",
+      "output": "benchmarks/results/s2/pallets_flask_s2.json",
+      "input_sha256": "aa9be8211469c615e4371ea84f55931ccc1af568dccc3bcbcf32bdf6d6500ff5",
+      "output_sha256": "61bda315c21bdcede88ef85d2c3b44422cb9c2339e45f429bdaca71826419cfb"
+    }
+  }
+}
