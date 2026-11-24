@@ -1,0 +1,46 @@
+{
+  "t0_iso": "2026-11-24T08:31:11.953669+00:00",
+  "seed": 42,
+  "max_sample_size": 60,
+  "repos": {
+    "Delgan/loguru": {
+      "file": "benchmarks/snapshots/delgan_loguru_t0.json",
+      "sha256": "3633f331ee3e8dd0015f8fdac95aa3ef7bfd879277a373a175b152e1f056f1c5",
+      "inventory_count": 278,
+      "sample_count": 60,
+      "license": "MIT",
+      "default_branch": "master",
+      "head_commit": {
+        "sha": "e6fb4104f0dbdfe19fc40d307ec1a97fd6c8ab6e",
+        "date": "2026-11-23T07:20:12Z",
+        "message": "Fix typo causing dead link in CHANGELOG.rst"
+      }
+    },
+    "fastapi/typer": {
+      "file": "benchmarks/snapshots/fastapi_typer_t0.json",
+      "sha256": "d76cf245f50503ffe1d1c4c0e270e4e7570b437ec44a9b43b04d7c7f359a7dec",
+      "inventory_count": 73,
+      "sample_count": 60,
+      "license": "MIT",
+      "default_branch": "master",
+      "head_commit": {
+        "sha": "2517edde5a1292a712e2f16e600754c52c6f00d9",
+        "date": "2026-11-18T11:09:01Z",
+        "message": "\ud83d\udd16 Release version 0.29.2 (#2022)"
+      }
+    },
+    "pallets/flask": {
+      "file": "benchmarks/snapshots/pallets_flask_t0.json",
+      "sha256": "aa9be8211469c615e4371ea84f55931ccc1af568dccc3bcbcf32bdf6d6500ff5",
+      "inventory_count": 23,
+      "sample_count": 23,
+      "license": "BSD-3-Clause",
+      "default_branch": "main",
+      "head_commit": {
+        "sha": "49943b5a94413a530761350f04e896f76e8d620e",
+        "date": "2026-10-30T15:05:20Z",
+        "message": "add `versionchanged` for ctx signature change (#6176)"
+      }
+    }
+  }
+}
