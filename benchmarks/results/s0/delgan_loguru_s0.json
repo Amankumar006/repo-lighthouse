@@ -1,0 +1,105 @@
+{
+  "system": "S0_heuristic_baseline",
+  "repo": "Delgan/loguru",
+  "t0": "2026-11-24T08:31:11.953669+00:00",
+  "total_evaluated_items": 60,
+  "total_findings_generated": 8,
+  "top_findings": [
+    {
+      "id": "S0-01",
+      "priority": "P2",
+      "category": "needs_reply",
+      "title": "Unanswered community issue #1525 (51 days idle)",
+      "claim": "Issue #1525 by @Syh-Xiong has received 0 comments and has been idle for 51 days.",
+      "evidence_url": "https://github.com/Delgan/loguru/issues/1525",
+      "target_item": 1525,
+      "item_type": "issue",
+      "recommended_action": "Provide an initial maintainer response on #1525 or request missing context.",
+      "heuristic_score": 9
+    },
+    {
+      "id": "S0-02",
+      "priority": "P2",
+      "category": "needs_reply",
+      "title": "Unanswered community issue #1414 (375 days idle)",
+      "claim": "Issue #1414 by @kiml has received 0 comments and has been idle for 375 days.",
+      "evidence_url": "https://github.com/Delgan/loguru/issues/1414",
+      "target_item": 1414,
+      "item_type": "issue",
+      "recommended_action": "Provide an initial maintainer response on #1414 or request missing context.",
+      "heuristic_score": -315
+    },
+    {
+      "id": "S0-03",
+      "priority": "P2",
+      "category": "needs_reply",
+      "title": "Unanswered community issue #1276 (676 days idle)",
+      "claim": "Issue #1276 by @Delgan has received 0 comments and has been idle for 676 days.",
+      "evidence_url": "https://github.com/Delgan/loguru/issues/1276",
+      "target_item": 1276,
+      "item_type": "issue",
+      "recommended_action": "Provide an initial maintainer response on #1276 or request missing context.",
+      "heuristic_score": -616
+    },
+    {
+      "id": "S0-04",
+      "priority": "P2",
+      "category": "bug_report",
+      "title": "Open bug report #837: Logging is blocked when log file is compressing",
+      "claim": "Issue #837 is labeled as a bug/urgent issue and has been idle for 968 days.",
+      "evidence_url": "https://github.com/Delgan/loguru/issues/837",
+      "target_item": 837,
+      "item_type": "issue",
+      "recommended_action": "Triage issue #837, verify reproduction steps, and assign a priority milestone.",
+      "heuristic_score": -888
+    },
+    {
+      "id": "S0-05",
+      "priority": "P2",
+      "category": "bug_report",
+      "title": "Open bug report #655: read(handle, remaining) timeout",
+      "claim": "Issue #655 is labeled as a bug/urgent issue and has been idle for 1648 days.",
+      "evidence_url": "https://github.com/Delgan/loguru/issues/655",
+      "target_item": 655,
+      "item_type": "issue",
+      "recommended_action": "Triage issue #655, verify reproduction steps, and assign a priority milestone.",
+      "heuristic_score": -1568
+    },
+    {
+      "id": "S0-06",
+      "priority": "P2",
+      "category": "needs_reply",
+      "title": "Unanswered community issue #532 (1640 days idle)",
+      "claim": "Issue #532 by @riyadparvez has received 0 comments and has been idle for 1640 days.",
+      "evidence_url": "https://github.com/Delgan/loguru/issues/532",
+      "target_item": 532,
+      "item_type": "issue",
+      "recommended_action": "Provide an initial maintainer response on #532 or request missing context.",
+      "heuristic_score": -1580
+    },
+    {
+      "id": "S0-07",
+      "priority": "P2",
+      "category": "bug_report",
+      "title": "Open bug report #453: Windows allure report error",
+      "claim": "Issue #453 is labeled as a bug/urgent issue and has been idle for 2003 days.",
+      "evidence_url": "https://github.com/Delgan/loguru/issues/453",
+      "target_item": 453,
+      "item_type": "issue",
+      "recommended_action": "Triage issue #453, verify reproduction steps, and assign a priority milestone.",
+      "heuristic_score": -1923
+    },
+    {
+      "id": "S0-08",
+      "priority": "P2",
+      "category": "bug_report",
+      "title": "Open bug report #340: add pls inode check",
+      "claim": "Issue #340 is labeled as a bug/urgent issue and has been idle for 2241 days.",
+      "evidence_url": "https://github.com/Delgan/loguru/issues/340",
+      "target_item": 340,
+      "item_type": "issue",
+      "recommended_action": "Triage issue #340, verify reproduction steps, and assign a priority milestone.",
+      "heuristic_score": -2161
+    }
+  ]
+}

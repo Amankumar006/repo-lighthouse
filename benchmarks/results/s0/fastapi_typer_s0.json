@@ -1,0 +1,129 @@
+{
+  "system": "S0_heuristic_baseline",
+  "repo": "fastapi/typer",
+  "t0": "2026-11-24T08:31:11.953669+00:00",
+  "total_evaluated_items": 60,
+  "total_findings_generated": 21,
+  "top_findings": [
+    {
+      "id": "S0-01",
+      "priority": "P1",
+      "category": "failing_ci",
+      "title": "PR #1115 has failing CI checks (pre-commit-alls-green, pre-commit)",
+      "claim": "Pull request '\u2728 Add ability to show sub-command tree' (#1115) has failing checks and requires maintainer or contributor attention.",
+      "evidence_url": "https://github.com/fastapi/typer/pull/1115",
+      "target_item": 1115,
+      "item_type": "pull_request",
+      "recommended_action": "Inspect check logs on PR #1115 and notify author @rickwporter or fix test failures.",
+      "heuristic_score": 87
+    },
+    {
+      "id": "S0-02",
+      "priority": "P1",
+      "category": "failing_ci",
+      "title": "PR #1918 has failing CI checks (check-labels)",
+      "claim": "Pull request 'Fix atomic writes replacing destinations after command failures' (#1918) has failing checks and requires maintainer or contributor attention.",
+      "evidence_url": "https://github.com/fastapi/typer/pull/1918",
+      "target_item": 1918,
+      "item_type": "pull_request",
+      "recommended_action": "Inspect check logs on PR #1918 and notify author @wterrr or fix test failures.",
+      "heuristic_score": 86
+    },
+    {
+      "id": "S0-03",
+      "priority": "P1",
+      "category": "failing_ci",
+      "title": "PR #1719 has failing CI checks (check, test-redistribute-alls-green, pre-commit-alls-green)",
+      "claim": "Pull request 'Support union types' (#1719) has failing checks and requires maintainer or contributor attention.",
+      "evidence_url": "https://github.com/fastapi/typer/pull/1719",
+      "target_item": 1719,
+      "item_type": "pull_request",
+      "recommended_action": "Inspect check logs on PR #1719 and notify author @tylerriccio33 or fix test failures.",
+      "heuristic_score": 86
+    },
+    {
+      "id": "S0-04",
+      "priority": "P1",
+      "category": "failing_ci",
+      "title": "PR #1610 has failing CI checks (check-labels)",
+      "claim": "Pull request 'Change envvar type from list[str] to Sequence[str]' (#1610) has failing checks and requires maintainer or contributor attention.",
+      "evidence_url": "https://github.com/fastapi/typer/pull/1610",
+      "target_item": 1610,
+      "item_type": "pull_request",
+      "recommended_action": "Inspect check logs on PR #1610 and notify author @thakoreh or fix test failures.",
+      "heuristic_score": 86
+    },
+    {
+      "id": "S0-05",
+      "priority": "P1",
+      "category": "failing_ci",
+      "title": "PR #1490 has failing CI checks (check-labels)",
+      "claim": "Pull request 'fix: show default values for single boolean flags with default=False' (#1490) has failing checks and requires maintainer or contributor attention.",
+      "evidence_url": "https://github.com/fastapi/typer/pull/1490",
+      "target_item": 1490,
+      "item_type": "pull_request",
+      "recommended_action": "Inspect check logs on PR #1490 and notify author @timonrieger or fix test failures.",
+      "heuristic_score": 86
+    },
+    {
+      "id": "S0-06",
+      "priority": "P1",
+      "category": "failing_ci",
+      "title": "PR #1190 has failing CI checks (check, test-redistribute-alls-green, pre-commit-alls-green)",
+      "claim": "Pull request '\u2728 Support bytes in Options and Arguments' (#1190) has failing checks and requires maintainer or contributor attention.",
+      "evidence_url": "https://github.com/fastapi/typer/pull/1190",
+      "target_item": 1190,
+      "item_type": "pull_request",
+      "recommended_action": "Inspect check logs on PR #1190 and notify author @doubledare704 or fix test failures.",
+      "heuristic_score": 86
+    },
+    {
+      "id": "S0-07",
+      "priority": "P2",
+      "category": "bug_report",
+      "title": "Open bug report #2016: Fix allow_dash for Path parameters",
+      "claim": "Issue #2016 is labeled as a bug/urgent issue and has been idle for 11 days.",
+      "evidence_url": "https://github.com/fastapi/typer/pull/2016",
+      "target_item": 2016,
+      "item_type": "pull_request",
+      "recommended_action": "Triage issue #2016, verify reproduction steps, and assign a priority milestone.",
+      "heuristic_score": 69
+    },
+    {
+      "id": "S0-08",
+      "priority": "P2",
+      "category": "bug_report",
+      "title": "Open bug report #1563: Fix enum convertor returning None for already-converted values",
+      "claim": "Issue #1563 is labeled as a bug/urgent issue and has been idle for 14 days.",
+      "evidence_url": "https://github.com/fastapi/typer/pull/1563",
+      "target_item": 1563,
+      "item_type": "pull_request",
+      "recommended_action": "Triage issue #1563, verify reproduction steps, and assign a priority milestone.",
+      "heuristic_score": 66
+    },
+    {
+      "id": "S0-09",
+      "priority": "P2",
+      "category": "bug_report",
+      "title": "Open bug report #1977: \ud83d\udc1b Keep `CliRunner` output buffers open when its stream wrappers close",
+      "claim": "Issue #1977 is labeled as a bug/urgent issue and has been idle for 25 days.",
+      "evidence_url": "https://github.com/fastapi/typer/pull/1977",
+      "target_item": 1977,
+      "item_type": "pull_request",
+      "recommended_action": "Triage issue #1977, verify reproduction steps, and assign a priority milestone.",
+      "heuristic_score": 55
+    },
+    {
+      "id": "S0-10",
+      "priority": "P1",
+      "category": "failing_ci",
+      "title": "PR #1673 has failing CI checks (check, test-redistribute-alls-green, test (windows-latest, 3.13, highest))",
+      "claim": "Pull request '\ud83d\udc1b Fix shell completion for Path arguments when using TyperGroup' (#1673) has failing checks and requires maintainer or contributor attention.",
+      "evidence_url": "https://github.com/fastapi/typer/pull/1673",
+      "target_item": 1673,
+      "item_type": "pull_request",
+      "recommended_action": "Inspect check logs on PR #1673 and notify author @AdamF-G or fix test failures.",
+      "heuristic_score": 38
+    }
+  ]
+}

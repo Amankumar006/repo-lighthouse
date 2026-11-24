@@ -33,13 +33,17 @@ def generate_s0_report(snapshot_data: Dict[str, Any], t0: datetime.datetime) -> 
     for item in evaluation_sample:
         num = item["number"]
         title = item["title"]
-        url = item.get("url", f"https://github.com/{repo}/issues/{num}")
         item_type = item["type"]
         state = item["state"]
+        
+        # Ensure fallback URL correctly handles pull vs issue
+        default_url = f"https://github.com/{repo}/pull/{num}" if item_type == "pull_request" else f"https://github.com/{repo}/issues/{num}"
+        url = item.get("url") or default_url
+        
         labels = [l.lower() for l in item.get("labels", [])]
         author = item.get("author", "")
         updated_at = parse_date(item["updated_at"])
-        days_idle = (t0 - updated_at).days
+        days_idle = max(0, (t0 - updated_at).days)
         comments = item.get("comments", [])
         pr_checks = item.get("pr_checks", [])
 
@@ -47,8 +51,13 @@ def generate_s0_report(snapshot_data: Dict[str, Any], t0: datetime.datetime) -> 
             continue
 
         # Rule 1: PR with failing checks
+        # Handles all terminal non-success statuses in GitHub Actions
         if item_type == "pull_request" and pr_checks:
-            failing = [c["name"] for c in pr_checks if c.get("conclusion") in ["failure", "timed_out", "action_required"]]
+            failing = [
+                c.get("name", "unnamed-check") 
+                for c in pr_checks 
+                if c.get("conclusion") in ["failure", "timed_out", "action_required", "startup_failure", "cancelled"]
+            ]
             if failing:
                 findings.append({
                     "id": f"S0-{finding_id:02d}",
@@ -58,6 +67,7 @@ def generate_s0_report(snapshot_data: Dict[str, Any], t0: datetime.datetime) -> 
                     "claim": f"Pull request '{title}' (#{num}) has failing checks and requires maintainer or contributor attention.",
                     "evidence_url": url,
                     "target_item": num,
+                    "item_type": item_type,
                     "recommended_action": f"Inspect check logs on PR #{num} and notify author @{author} or fix test failures.",
                     "heuristic_score": 100 - days_idle
                 })
@@ -68,12 +78,13 @@ def generate_s0_report(snapshot_data: Dict[str, Any], t0: datetime.datetime) -> 
         if any("bug" in l or "urgent" in l or "security" in l for l in labels):
             findings.append({
                 "id": f"S0-{finding_id:02d}",
-                "priority": "P1" if "security" in " ".join(labels) else "P2",
+                "priority": "P1" if any("security" in l or "urgent" in l for l in labels) else "P2",
                 "category": "bug_report",
                 "title": f"Open bug report #{num}: {title}",
                 "claim": f"Issue #{num} is labeled as a bug/urgent issue and has been idle for {days_idle} days.",
                 "evidence_url": url,
                 "target_item": num,
+                "item_type": item_type,
                 "recommended_action": f"Triage issue #{num}, verify reproduction steps, and assign a priority milestone.",
                 "heuristic_score": 80 - days_idle
             })
@@ -90,6 +101,7 @@ def generate_s0_report(snapshot_data: Dict[str, Any], t0: datetime.datetime) -> 
                 "claim": f"Issue #{num} by @{author} has received 0 comments and has been idle for {days_idle} days.",
                 "evidence_url": url,
                 "target_item": num,
+                "item_type": item_type,
                 "recommended_action": f"Provide an initial maintainer response on #{num} or request missing context.",
                 "heuristic_score": 60 - days_idle
             })
@@ -106,15 +118,20 @@ def generate_s0_report(snapshot_data: Dict[str, Any], t0: datetime.datetime) -> 
                 "claim": f"Automated dependency PR #{num} by @{author} is open and has been idle for {days_idle} days.",
                 "evidence_url": url,
                 "target_item": num,
+                "item_type": item_type,
                 "recommended_action": f"Review CI status and merge or close #{num} to keep dependencies fresh.",
                 "heuristic_score": 40 - days_idle
             })
             finding_id += 1
             continue
 
-    # Sort by heuristic score descending, cap at top 10
-    findings.sort(key=lambda x: x["heuristic_score"], reverse=True)
+    # Strictly deterministic ordering: primary sort by heuristic_score descending, tie-break by target_item descending
+    findings.sort(key=lambda x: (x["heuristic_score"], x["target_item"]), reverse=True)
+    
+    # Re-index finding IDs deterministically after sorting
     top_findings = findings[:10]
+    for idx, f in enumerate(top_findings, start=1):
+        f["id"] = f"S0-{idx:02d}"
 
     return {
         "system": "S0_heuristic_baseline",

@@ -1,0 +1,8 @@
+{
+  "system": "S0_heuristic_baseline",
+  "repo": "pallets/flask",
+  "t0": "2026-11-24T08:31:11.953669+00:00",
+  "total_evaluated_items": 23,
+  "total_findings_generated": 0,
+  "top_findings": []
+}
