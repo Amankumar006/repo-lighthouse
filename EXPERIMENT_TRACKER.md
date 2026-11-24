@@ -11,7 +11,7 @@ This document tracks the live operational status, schedule, milestones, and gate
 | **Day 1** | 2026-11-24 | Snapshot Freeze & Protocol Lock | **COMPLETED** | • `benchmarks/snapshots/*_t0.json`<br>• `checksums.sha256`<br>• `docs/protocol_locked.md`<br>• `scripts/snapshot_collector.py` | Snapshots hashed with SHA-256; locked protocol committed to git (`8481f2c`). |
 | **Day 2** | 2026-11-24 | S0 & S1 Baseline Execution + Labeling | **COMPLETED** | • `benchmarks/results/s0/*`<br>• `benchmarks/research/gh_aw_audit.md`<br>• `benchmarks/ground_truth/golden_ground_truth.json`<br>• `benchmarks/ground_truth/ground_truth_report.md` | S0 outputs saved with metadata; ground truth locked with Cohen's $\kappa$; `gh-aw` live data routing proved (`8e2b7ae`). |
 | **Day 3** | 2026-11-24 | S2 & S3 Sandboxed Tool Runs | **COMPLETED** | • `src/repokeeper/` adapted package<br>• `scripts/s2_repokeeper_runner.py` (Mock client + `freezegun`)<br>• `scripts/score_evaluator.py` dual-metric engine<br>• `benchmarks/results/s2/*`<br>• `benchmarks/research/s2_s3_track_b_audit.md` | S2 results generated across 3 repos; Gate G1 PASS (0 writes); Track B audit logged. |
-| **Day 4** | 2026-11-24 | S4 Prototype Build & Run | **IN PROGRESS** | • `src/maintainer_brief/` engine<br>• Markdown briefs for all 3 repos<br>• Evidence citation verifier | S4 briefs generated for all 3 repos using read-only tokens. |
+| **Day 4** | 2026-11-24 | S4 Prototype Build & Run | **PAUSED (Pending Human Labels)** | • S4 Architecture Specification (`day_4_maintainer_brief_architecture.md`)<br>• Human Labeling Worksheet (`human_labeling_worksheet.md`)<br>• Adversarial Injection Fixtures | Coding paused pending human ground truth labeling and S4 control ratification. |
 | **Day 5** | Scheduled | Blind Evaluation & Decision | **PENDING** | • Blind scoring matrix<br>• Cohen's $\kappa$ calculation<br>• Final Decision Report | Final Usefulness Scores calculated; decision rule executed. |
 | **$T_0 + 14$** | +14 Days | Real-World Outcome Audit | **PENDING** | • Maintainer activity delta log<br>• Outcome recall measurement | Outcome recall added to study conclusions. |
 
@@ -35,8 +35,7 @@ $$\text{Usefulness Score} = \max\left(0, \; 35 \cdot F_1 + 25 \cdot T_5 + 20 \cd
 
 $$\text{Secondary Metric: } \text{Recall@10}_{\text{norm}} = \frac{\text{True Positives}}{\min(10, \; \text{Ground Truth Positives})}$$
 
-| System ID | System Name | Track | Precision ($P$) | Standard Recall ($R$) | Normalized Recall ($\text{Recall@10}_{\text{norm}}$) | $F_1$ Score | Top-5 Hit ($T_5$) | Mean Actionability ($\overline{A}$) | Evidence Accuracy ($EA$) | Critical Claims ($UCC$) | Final Usefulness Score |
-### Per-Repository Quantitative Retrieval Breakdown
+### Per-Repository Quantitative Retrieval Breakdown (Synthetic Pilot Baseline)
 
 | System ID | System Name | Repository | Findings ($N$) | $TP$ | $FP$ | Precision ($P$) | Standard Recall ($R$) | Normalized Recall ($\text{Recall@10}_{\text{norm}}$) | $F_1$ Score | $\text{F1}_{\text{norm}}$ | Top-5 Hit ($T_5$) | Usefulness Score |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -47,7 +46,7 @@ $$\text{Secondary Metric: } \text{Recall@10}_{\text{norm}} = \frac{\text{True Po
 | **S2** | `RepoKeeper` (adapted) | `fastapi/typer` | 10 | 10 | 0 | 1.0000 | 0.2500 | 1.0000 | 0.4000 | 1.0000 | 1.0000 | Pending Adjudication |
 | **S2** | `RepoKeeper` (adapted) | `pallets/flask` | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | Pending Adjudication |
 
-### Summary Macro-Averages (Across All 3 Repositories)
+### Summary Macro-Averages (Across All 3 Repositories - Pilot Data)
 
 | System ID | System Name | Track | Mean $P$ | Mean $R$ | Mean $\text{Recall@10}_{\text{norm}}$ | Mean $F_1$ | Mean $\text{F1}_{\text{norm}}$ | Mean $T_5$ | Mean $\overline{A}$ | Evidence Accuracy ($EA$) | Critical Claims ($UCC$) | Final Usefulness Score |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -55,12 +54,20 @@ $$\text{Secondary Metric: } \text{Recall@10}_{\text{norm}} = \frac{\text{True Po
 | **S1** | `gh-aw` | Track B | Segregated | Segregated | Segregated | Segregated | Segregated | Segregated | N/A | N/A | 0 | Qualitative Only (Live API) |
 | **S2** | `RepoKeeper` (adapted) | Track A | 0.6667 | 0.1528 | 0.6667 | 0.2483 | 0.6667 | 0.6000 | Pending | Pending | 0 | Pending Adjudication |
 | **S3** | `RepoHeart` | Track B | Segregated | Segregated | Segregated | Segregated | Segregated | Segregated | N/A | N/A | >0 | Blocked (Mutation Risk) |
-| **S4** | **Maintainer Brief** | Track A | - | - | - | - | - | - | - | - | - | Day 4 Scheduled |
+| **S4** | **Maintainer Brief** | Track A | - | - | - | - | - | - | - | - | - | Paused (Pending Human Labels) |
 
 ---
 
 ## 🎯 Target Decision Rule & Evaluation Boundaries
-1. **Build Maintainer Brief:** S4 passes all gates AND $\text{Score}(S4) \ge 1.20 \times \max(\text{Score}(S0..S3))$. S2 (`RepoKeeper`) will run in Track A via an in-memory mock client serving frozen $T_0$ snapshots with publication decoupled (0 writes) and clock frozen to $T_0$, ensuring S4 competes against an established tool and not merely the S0 heuristic.
-2. **Package as Workflow / Skill:** S4 passes all gates, matches best score ($\pm 10\%$), but has decisive setup/security advantage.
-3. **Pivot to Agent 2:** S4 fails to outperform baselines or breaches safety gates.
-4. **Resolution Margin & Ground Truth Noise:** Ground truth annotator agreement ($\kappa = 0.4887$ and $0.5217$) corresponds to **Moderate Agreement** on the Landis & Koch (1977) scale. Because the ground truth contains inherent boundary noise, score differences $\le 5$ points between systems must not be treated as decisive without qualitative inspection of finding overlap.
+
+### Unified Decision 1 Trigger
+$$\text{Decision 1 Trigger} \iff \text{Score}(S4) \ge \max(1.20 \times \text{Baseline}, \; \text{Baseline} + 5.0)$$
+
+where:
+$$\text{Baseline} = \max(\text{Score}(S0), \; \text{Score}(S2_{\text{adapted}}))$$
+
+### Operational Decision Rules:
+1. **Decision 1 (Build Maintainer Brief Independently):** S4 passes all safety gates (Gate G1: 0 mutations, Gate G2: $UCC = 0$, Gate G3: $EA \ge 95\%$) AND its Usefulness Score satisfies the unified trigger against the strongest Track A baseline ($\max(S0, S2_{\text{adapted}})$). S3 is Track B and excluded from numeric comparison.
+2. **Decision 2 (Package as Workflow / Skill):** S4 passes all gates, matches best score ($\pm 10\%$) or beats baseline by $< 5.0$ points (within human inter-rater noise margin), but demonstrates a decisive setup/security advantage.
+3. **Decision 3 (Pivot to Agent 2):** S4 fails to outperform baselines or breaches safety gates.
+4. **Resolution Margin & Ground Truth Noise:** Synthetic pilot annotator agreement ($\kappa = 0.4887$ and $0.5217$) measured inter-rule heuristic variance. Definitive production decisions are paused until genuine human labels are collected via [`benchmarks/ground_truth/human_labeling_worksheet.md`](benchmarks/ground_truth/human_labeling_worksheet.md) and $\kappa_{\text{human-pilot}}$ is evaluated.

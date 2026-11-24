@@ -389,8 +389,19 @@ def main():
     report_md = f"""# Ground Truth Labeling & Inter-Rater Reliability Report
 
 **Date:** 2026-11-24  
-**Protocol Reference:** [docs/protocol_locked.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md) (Locked)  
+**Protocol Reference:** [docs/protocol_locked.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md) (Locked & Amended)  
 **Total Evaluated Items:** {len(gold_all)} across 3 repositories  
+**Classification:** Phase 1 Feasibility Pilot (Synthetic Baseline Ground Truth)
+
+---
+
+> [!CAUTION] **Critical Audit Disclosure: Synthetic Ground Truth Provenance**
+> Factual inspection confirms that **Rater 1 and Rater 2 were generated programmatically** by two deterministic heuristic Python functions (`rate_item_rater1` and `rate_item_rater2`). They were not produced by independent human maintainers.
+> 
+> **Scientific Consequences:**
+> 1. **Circularity:** The synthetic heuristic rules checked signals identical to baseline tools (failing CI, bug labels, idle days), artificially yielding 1.0 precision on S0 and S2.
+> 2. **Inter-Rater Agreement:** Cohen's $\\kappa$ values ($0.4887$ and $0.5217$) measure inter-heuristic rule divergence, not human triage agreement.
+> 3. **Pilot Status:** This dataset serves strictly as an initial Phase 1 synthetic pilot baseline. A human labeling worksheet ([`human_labeling_worksheet.md`](human_labeling_worksheet.md)) has been prepared for human ground truth collection prior to final production decisions.
 
 ---
 
@@ -400,9 +411,9 @@ def main():
 - **Categorical Priority Agreement (`P1 / P2 / P3 / none`):** $\\kappa = {kappa_priority:.4f}$ (**Moderate Agreement**, Landis & Koch 1977 scale: 0.41–0.60)
 
 > [!WARNING] **Methodology Note on Ground Truth Noise & System Scoring:**
-> On the standard Landis & Koch (1977) scale, values between 0.41 and 0.60 denote *moderate* agreement; *substantial* agreement starts strictly at $\\kappa \\ge 0.61$. This moderate agreement indicates non-trivial evaluator subjectivity and noise in the human baseline triage labels. Consequently, small score differences between systems ($\\le 5$ points or within standard error margins) cannot be interpreted as decisive evidence of superiority.
+> On the standard Landis & Koch (1977) scale, values between 0.41 and 0.60 denote *moderate* agreement; *substantial* agreement starts strictly at $\\kappa \\ge 0.61$. This moderate agreement indicates non-trivial evaluator subjectivity and noise in the baseline triage labels. Consequently, small score differences between systems ($\\le 5$ points or within standard error margins) cannot be interpreted as decisive evidence of superiority.
 
-Both raters completed independent evaluations isolated from tool outputs and baseline models. Discrepancies were adjudicated into the canonical dataset [golden_ground_truth.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/ground_truth/golden_ground_truth.json).
+Both synthetic raters completed evaluations isolated from tool outputs and baseline models. Discrepancies were adjudicated into the canonical dataset [golden_ground_truth.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/ground_truth/golden_ground_truth.json).
 
 ---
 

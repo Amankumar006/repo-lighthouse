@@ -123,3 +123,38 @@ Baseline heuristic (S0) outputs were generated and inspected on November 24, 202
 #### 6. Landis & Koch Agreement Calibration and Noise Bounds
 * Inter-annotator agreement on the ground truth dataset yielded Cohen's $\kappa$ of 0.4887 (Needs Attention) and 0.5217 (Priority Bucket). Under the standard Landis & Koch (1977) scale (0.41–0.60), these values represent **Moderate Agreement**, not substantial.
 * Ground truth contains inherent boundary ambiguity at the threshold between low-priority triage items and unneeded attention. Consequently, score differentials $\le 5$ points between competing systems are within measurement noise and must not be treated as decisive without qualitative audit.
+
+---
+
+### Amendment 2: Disclosure of Synthetic Pilot Ground Truth, Human Relabeling Protocol, and Day 4 S4 Controls
+**Date Registered:** November 24, 2026  
+**Status:** RATIFIED & LOCKED (Prior to Day 4 S4 Build)  
+**Author:** Aman Kumar
+
+#### 1. Full Disclosure of Synthetic Pilot Ground Truth Provenance
+* **Factual Determination:** A critical audit of [`scripts/prepare_ground_truth.py`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/scripts/prepare_ground_truth.py) revealed that datasets labeled as "Rater 1" and "Rater 2" were generated **programmatically** using two deterministic Python rule functions (`rate_item_rater1` and `rate_item_rater2`). They were not produced by independent human maintainers.
+* **Methodological Impact:**
+  1. *Circularity:* The synthetic heuristic functions checked the exact signals used by baseline tools (failing CI, bug labels, idle days), artificially driving S0 and $S2_{\text{adapted}}$ precision to 1.0000.
+  2. *Inter-Rater Agreement:* The reported Cohen's $\kappa$ of 0.4887 and 0.5217 represents inter-heuristic rule divergence, not human triage agreement.
+  3. *Reclassification:* All Day 2 and Day 3 results are formally reclassified as **"Phase 1 Feasibility Pilot (Synthetic Baseline Benchmark)"**. No definitive go/no-go production decision can be triggered against synthetic labels alone.
+
+#### 2. Human Ground Truth Relabeling Protocol
+* **Primary Ground Truth:** A human labeling packet ([`benchmarks/ground_truth/human_labeling_worksheet.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/ground_truth/human_labeling_worksheet.md)) will be completed blind by human evaluators across the 143 sampled items.
+* **Reality Gap Measurement:** Upon receipt of human labels, inter-annotator agreement $\kappa_{\text{human-pilot}}$ will be computed between the human consensus and the synthetic golden dataset to quantify the exact divergence between rule heuristics and human maintainer judgement.
+
+#### 3. Day 4 S4 Development Controls (Preventing Overfitting)
+* **Zero Sample Tuning:** S4 prompt engineering, triage thresholds, and few-shot examples must strictly be developed against the unlabelled `inventory` items outside `evaluation_sample` (278 items for Loguru, 83 for Typer, 23 for Flask).
+* **Code Hash Freeze:** The S4 codebase must be committed to git with a verified commit SHA before running on the 143-item evaluation sample.
+* **Single Model Pinning & Loud Failure:** S4 benchmark runs must pin an exact model string (e.g. `gemini-2.5-flash` at `temperature=0.0`). Silent fallback to deterministic rules is strictly prohibited; API errors must fail loudly and record the failure.
+* **Network Boundary Clarification:** The S4 runner strictly prohibits all network requests to GitHub mutation endpoints, while explicitly permitting outgoing HTTPS calls to the designated LLM inference endpoint.
+* **Shoring Up Verification Claims:** The citation verifier performs mechanical auditing on structured fields (canonical URL, item existence, check conclusion, maintainer comment count), but cannot guarantee factual accuracy on free-text claims. Unsupported Critical Claims ($UCC$) and Evidence Accuracy ($EA$) remain subject to independent human audit. S4 must log the number of candidate findings rejected by the verifier per run.
+
+#### 4. Mandatory Ablation Suite
+To isolate the true marginal value of the LLM in S4, the study mandates two ablation baselines:
+1. $S4_{\text{deterministic}}$: S4's triage pipeline running strictly on rules without LLM synthesis.
+2. $S0_{\text{templated}}$: S0 heuristic augmented with standardized maintainer action recommendations.
+
+#### 5. Unified Decision Rule
+Decision 1 is unified into a single pre-registered trigger:
+$$\text{Decision 1 Trigger} \iff \text{Score}(S4) \ge \max(1.20 \times \text{Baseline}, \; \text{Baseline} + 5.0)$$
+where $\text{Baseline} = \max(\text{Score}(S0), \; \text{Score}(S2_{\text{adapted}}))$. Margins $< 5.0$ points default to Decision 2.
