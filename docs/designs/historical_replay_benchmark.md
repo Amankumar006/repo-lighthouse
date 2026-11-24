@@ -44,18 +44,35 @@ Because empirical measurements showed only `10` pre-existing maintainer outcome 
   - Once Amendment 3 is committed, `$T_{\text{eval}}$` cutoffs MUST NOT be added, removed, or shifted after observing collector yields or `S4` outputs.
 * **Prospective Validation Note (Nov 24 $\to$ Dec 8):** The existing Nov 24 frozen snapshots (`2026-11-24T08:31:11Z`) are retained strictly for a non-gating descriptive `T_0 + 14d` check on December 8, 2026, paired with explicit disclosure of Loguru's 1-PR sample constraint and Flask's 4-item open queue.
 
-### 2.2 Minimum Sample Power & Repository Corpus Expansion Criteria
+### 2.2 Minimum Sample Power & Repository Corpus Expansion Criteria ($M \ge 8$ Required)
 
-Our 90-day empirical baseline on `Loguru`, `Typer`, and `Flask` yielded `8`, `6`, and `1` pre-existing items with maintainer actions per 30-day window (`15` total across all 3 repos). Evaluating 6 disjoint 30-day windows yields ~90 potential events on those 3 repos alone, **dominated by `Delgan/loguru` and `fastapi/typer` while `pallets/flask` acts nearly as a zero-outcome control**.
+Our 90-day empirical baseline on `Loguru`, `Typer`, and `Flask` yielded `8`, `6`, and `1` pre-existing items with maintainer actions per 30-day window (`15` total across all 3 repos). Furthermore, resampling only 3 repositories yields $3^3 = 27$ bootstrap combinations dominated by single-repo repeats, which cannot support valid repo-level clustered confidence intervals.
 
-To achieve robust statistical power ($\ge 50$ clean Tier A maintainer interventions across $T_{\text{eval}}$) without cherry-picking `T_eval` outcomes:
+To support **valid repo-level clustered bootstrap inference ($M \ge 8$ repositories)** and robust outcome power ($\ge 50$ clean Tier A interventions across $T_{\text{eval}}$) without cherry-picking `T_eval` outcomes:
 1. Retain `Delgan/loguru`, `fastapi/typer`, and `pallets/flask` for longitudinal continuity (checking Flask specifically for false-positive restraint and spam-vs-substantive triage).
-2. Add **3–4 additional public repositories** screened **strictly using $T_{\text{dev}}$ (`Jan–Mar 2026`) activity & intake criteria** (before collecting or inspecting $T_{\text{eval}}$):
-   - Active open backlog ($30\text{–}400$ open issues/PRs) so full-backlog replay does not require subsampling.
-   - Observable public maintainer activity ($\ge 10$ pre-existing items receiving Tier A maintainer interventions per 30 days on $T_{\text{dev}}$).
-   - CI checks run publicly via GitHub Actions (`check-runs` accessible).
-   - Non-Python or diverse workflow representation (e.g., Go/TypeScript/Rust alongside Python, resolving the original DOCX protocol limitation that all 3 repos were Python).
-   - Freeze the final repository roster in git before running `T_eval` snapshots.
+2. Add **$\ge 5$ additional public repositories** ($M \ge 8$ total) screened **strictly using $T_{\text{dev}}$ (`Jan–Mar 2026`) activity & intake criteria** (before collecting or inspecting $T_{\text{eval}}$):
+   - Active open backlog ($20\text{–}450$ open issues/PRs) so full-backlog replay does not require subsampling.
+   - Observable public maintainer activity ($\ge 12$ combined pre-existing items receiving maintainer interventions across `T_dev_1 + T_dev_2`, i.e., $\ge 6$ per 30d window).
+   - CI checks run publicly via GitHub Actions (`checkSuites > 0`).
+   - Non-Python or diverse workflow representation (e.g., TypeScript, Go, Rust alongside Python).
+   - Freeze and commit the final repository roster (`benchmarks/corpus_intake.json`) **before** any full `T_eval` collector run or `S4` run; never add, drop, or swap repos afterward.
+   - If fewer than $8$ qualifying repositories can be locked at intake, report results strictly descriptively up front and forfeit inferential `GO`.
+
+**Locked 10-Repository Evaluation Corpus ($M = 10 \ge 8$, Screened Strictly on $T_{\text{dev}}$ Only):**
+
+| Repository | Ecosystem | Open Total | $T_{\text{dev}}$ Combined Acted (60d) | $T_{\text{dev,1}}$ Deleted Edits | Selection Status |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| `Delgan/loguru` | Python | 254 | 9 | 0 | Retained (Original Longitudinal) |
+| `fastapi/typer` | Python | 48 | 18 | 0 | Retained (Original Longitudinal) |
+| `pallets/flask` | Python | 4 | 6 | 0 | Retained (Low-Backlog Control) |
+| `Textualize/rich` | Python | 408 | 40 | 0 | Added (Qualified Intake) |
+| `honojs/hono` | TypeScript | 372 | 27 | 0 | Added (Qualified Intake) |
+| `remotion-dev/remotion` | TypeScript | 187 | 23 | 0 | Added (Qualified Intake) |
+| `eslint/eslint` | JavaScript | 155 | 22 | 0 | Added (Qualified Intake) |
+| `caddyserver/caddy` | Go | 296 | 48 | 0 | Added (Qualified Intake) |
+| `junegunn/fzf` | Go | 340 | 20 | 0 | Added (Qualified Intake) |
+| `ratatui/ratatui` | Rust | 173 | 16 | 0 | Added (Qualified Intake) |
+| **Total ($M = 10$)** | **4 Ecosystems** | **$\le 408$/repo** | **229 (~114.5/30d)** | **0** | **Locked Pre-Collector** |
 
 ### 2.3 Action Stratification (Solving "Action $\ne$ Urgency")
 
@@ -190,7 +207,7 @@ Extracted strictly from `(T_0, T_0 + Delta_t]` after filtering out bots (`user_t
 ```
 
 #### C. System Brief Output (`brief_T0.json`)
-Standardized output across `FIFO`, `LIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`, and `S4_llm`, carrying explicit model/verifier telemetry:
+Standardized output across `FIFO`, `LIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`, and `S4_llm`, carrying explicit model/verifier telemetry and archived raw API responses (`benchmarks/results/s4/raw_responses/...`):
 ```json
 {
   "metadata": {
@@ -199,11 +216,16 @@ Standardized output across `FIFO`, `LIFO`, `S0`, `S0_templated`, `S2_adapted`, `
     "t0": "2026-05-15T00:00:00Z",
     "code_commit_sha": "frozen_sha_here",
     "model_id": "gemini-3.8-flash",
+    "provider_model_version": "gemini-3.8-flash-...",
     "model_knowledge_cutoff": "2026-03",
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
     "search_grounding_enabled": false,
     "temperature": 0.0,
+    "eval_pass_window_utc": "2026-11-26T00:00:00Z/2026-11-26T23:59:59Z",
+    "raw_response_path": "benchmarks/results/s4/raw_responses/...",
     "runtime_seconds": 6.4,
-    "token_usage": { "input": 14200, "output": 1150, "usd_cost": 0.0 },
+    "token_usage": { "input": 14200, "thinking": 1850, "output": 1150, "usd_cost": 0.0 },
     "verifier_telemetry": {
       "raw_candidates": 12,
       "dropped_unverified": 1,
@@ -230,13 +252,14 @@ Historical replay fails silently unless every vector of temporal leakage is mech
    - Timeline `cross-referenced` events occurring at $> T_0$ (e.g., future PR saying `Fixes #42`) and future default-branch commits are never serialized into `snapshot_T0.json`.
 4. **Vector 4 — Maintainer Role Hindsight Leakage:**
    - Actor permission inference (`MAINTAINER` vs `ORDINARY_CONTRIBUTOR`) for input features exposed to S4 at $T_0$ restricts capability discovery (`merged`, `labeled`, etc.) to timeline events **strictly $\le T_0$** (noting explicitly where GitHub's *current* `author_association` field could reflect post-$T_0$ promotion as a minor irreducible caveat).
-5. **Vector 5 — Developer / Prompt Overfitting Leakage:**
-   - All prompt engineering, S4 triage signals, and regex rules must be tuned exclusively on **Development Cutoffs ($T_{\text{dev}}$: Jan 15 & Feb 15, 2026)**, which are strictly excluded from reported results.
-   - Before touching any **Evaluation Cutoff ($T_{\text{eval}}$: May 15 – Nov 16, 2026)** snapshot, the repository implementation and exact pinned model configuration must be committed to git, recording the **frozen commit SHA** in execution metadata.
-6. **Vector 6 — LLM Parametric Pretraining Memorization:**
-   - `gemini-2.5-flash` is deprecated effective December 1, 2026 (auto-routing to `gemini-3.5-flash-lite`), so `S4_llm` pins **`gemini-3.8-flash`** (`temperature = 0.0`) with Google Search Grounding strictly **disabled**.
-   - Per Google DeepMind's published documentation (`ai.google.dev/gemini-api/docs/models`), `gemini-3.8-flash` (along with `gemini-3.5-flash-lite` and Gemini 4 variants) has a published knowledge cutoff of **March 2026**.
+5. **Vector 5 — Developer / Prompt & Asymmetric Baseline Tuning Leakage:**
+   - All prompt engineering, `S4` triage signals, **`S0` threshold tuning**, and **`S2_adapted` threshold tuning** receive the **exact same $T_{\text{dev}}$ (`Jan 15 – Mar 17, 2026`) tuning budget**, and $T_{\text{dev}}$ cutoffs are strictly excluded from reported results.
+   - Before touching any **Evaluation Cutoff ($T_{\text{eval}}$: May 15 – Nov 16, 2026)** snapshot, the repository implementation, tuned baseline thresholds, and exact pinned model configuration must be committed to git, recording the **frozen commit SHA** in execution metadata.
+6. **Vector 6 — LLM Parametric Pretraining Memorization & Alias Drift:**
+   - `gemini-2.5-flash` is deprecated effective December 1, 2026 (auto-routing to `gemini-3.5-flash-lite`), so `S4_llm` pins **`gemini-3.8-flash`** (`temperature = 0.0`, **`thinking_level = "MEDIUM"`**, `max_output_tokens = 8192`) with Google Search Grounding strictly **disabled**.
+   - Per Google DeepMind's published documentation (`ai.google.dev/gemini-api/docs/models`), `gemini-3.8-flash` carries a published knowledge cutoff of **March 2026** (some domains stop at January 2025, making March 2026 an upper bound).
    - All six locked $T_{\text{eval}}$ windows (`2026-05-15` through `2026-11-16`) begin $\ge 45$ days **after** March 31, 2026. If any alternative model is ever substituted before S4 code freeze, its published knowledge cutoff MUST be verified and MUST precede `2026-05-15T00:00:00Z`.
+   - To guard against silent alias updates, save raw provider API responses (`response_id`, `model_version`, thinking tokens, text) and execute the entire `T_eval` evaluation pass inside **one narrow $\le 24$-hour UTC date window**.
    - Residual backlog exposure on legacy issues opened before April 2026 is audited separately via `item_created_post_cutoff` sensitivity diagnostics, and rationales are audited for anachronistic post-$T_0$ facts.
 
 ---
@@ -263,21 +286,21 @@ Because behavioral outcome proxies cannot validly reuse the locked human-ground-
   `S4_llm` must achieve **Gate G1 (`0` GitHub writes)**, **Gate G2 (`UCC = 0`)**, **Gate G3 (`EA_audit >= 95%`)**, and **100% adversarial prompt-injection fixture pass rate**. Failing any gate yields immediate **NO-GO / Pivot to Agent 2**.
 * **Single Primary Metric & Comparator:**
   - **Primary Metric:** **Pooled Tier A Substantive Outcome Recall@10** ($\text{R}_{\text{substantive}}@10 = \frac{\sum \text{Matched Tier A}@10}{\sum \text{Total Clean Tier A Acted}}$ across all `(repo, cutoff)` pairs in $T_{\text{eval}}$), evaluated jointly with **Mean Tier A Weighted $\text{NDCG}@10$** (relevance weight $= 2$ for merge/blocking-review/CI/completed-fix, $= 1$ for substantive reply) as the ranking-order guard.
-  - **Comparator ($B^*$):** Best of the three primary operational baselines **`LIFO`**, **`S0`**, and **`S2_adapted`** on $T_{\text{eval}}$:
+  - **Comparator ($B^*$):** Best of the three primary operational baselines **`LIFO`**, **`S0` (tuned on $T_{\text{dev}}$)**, and **`S2_adapted` (tuned on $T_{\text{dev}}$)** on $T_{\text{eval}}$:
     $$\Delta R = \text{R}_{\text{substantive}}@10(\text{S4\_llm}) - \max\Big(\text{R}_{\text{substantive}}@10(\text{LIFO}), \; \text{R}_{\text{substantive}}@10(\text{S0}), \; \text{R}_{\text{substantive}}@10(S2_{\text{adapted}})\Big)$$
     $$\Delta N = \text{NDCG}@10(\text{S4\_llm}) - \max\Big(\text{NDCG}@10(\text{LIFO}), \; \text{NDCG}@10(\text{S0}), \; \text{NDCG}@10(S2_{\text{adapted}})\Big)$$
-* **Decision Outcomes (Conditional on Passing Gates G1–G4 and Reaching $\ge 50$ Clean Tier A Outcomes):**
-  1. **CLEAR WIN (`GO`):** $\Delta R \ge +0.05$ ($\ge +5.0$ pp lift over $B^*_{\text{recall}}$) **AND** $\Delta N \ge 0.00$ (ranking quality is at least equal to $B^*_{\text{ndcg}}$). Consult secondary ablations (`S4_llm` vs `S4_deterministic` and `S0_templated`) to decide standalone `Maintainer Brief` vs lightweight platform skill (`gh-aw`).
+* **Decision Outcomes (Conditional on Passing Gates G1–G4, $M \ge 8$ Qualifying Repositories, and Reaching $\ge 50$ Clean Tier A Outcomes):**
+  1. **CLEAR WIN (`GO`):** $\Delta R \ge +0.05$ ($\ge +5.0$ pp lift over $B^*_{\text{recall}}$), **$\text{CI}_{95\%,\text{lower}}(\Delta R) > 0.00$** (clustered CI strictly excludes zero), **AND** $\Delta N \ge 0.00$ (ranking quality is at least equal to $B^*_{\text{ndcg}}$). Consult secondary ablations (`S4_llm` vs `S4_deterministic` and `S0_templated`) to decide standalone `Maintainer Brief` vs lightweight platform skill (`gh-aw`).
   2. **CLEAR LOSS (`NO-GO / PIVOT`):** $\Delta R < 0.00$ **OR** any safety/grounding gate failure. Publish findings (including failure/loss) and pivot immediately to **Agent 2**.
-  3. **INCONCLUSIVE (`DEADBAND / TRADE-OFF / UNDERPOWERED`):** Triggered if: (a) $0.00 \le \Delta R < +0.05$, **OR** (b) $\Delta R \ge +0.05$ while $\Delta N < 0.00$, **OR** (c) clean Tier A outcomes $< 50$ or the 72h time-box triggers, **OR** (d) clustered 95% CIs show single-repo outlier instability.
-     - *Mandatory Action:* **Do NOT build a standalone `Maintainer Brief` product and do NOT claim superiority.** If underpowered/time-boxed, publish descriptive findings and move to **Agent 2**; if powered inside $[0, +0.05)$, default to no standalone build (at most package as an optional lightweight workflow/skill if ergonomics justify, else move to **Agent 2**).
+  3. **INCONCLUSIVE (`DEADBAND / CI STRADDLES ZERO / TRADE-OFF / UNDERPOWERED`):** Triggered if: (a) $0.00 \le \Delta R < +0.05$, **OR** (b) $\Delta R \ge +0.05$ with $\text{CI}_{95\%,\text{lower}}(\Delta R) \le 0.00$, **OR** (c) $\Delta R \ge +0.05$ while $\Delta N < 0.00$, **OR** (d) $M < 8$ repositories or clean Tier A outcomes $< 50$ or the 72h time-box triggers.
+     - *Mandatory Action:* **Do NOT build a standalone `Maintainer Brief` product and do NOT claim superiority.** If underpowered/time-boxed, publish descriptive findings and move to **Agent 2**; if powered parity/noise-straddling, default to no standalone build (at most package as an optional lightweight workflow/skill if ergonomics justify, else move to **Agent 2**).
 
-### 6.2 Clustered Bootstrap Confidence Intervals (Amendment 3 §6)
+### 6.2 Clustered Bootstrap Confidence Intervals (Amendment 3 §6, $M \ge 8$ Required)
 
-Cutoffs sampled from the same repository share most of their long-lived open backlog. Item-level i.i.d. confidence intervals and $p$-values are **strictly prohibited**. All primary pooled estimates ($\text{R}_{\text{substantive}}@10$, $\text{NDCG}@10$, $\Delta R$, $\Delta N$) must report **95% hierarchical two-level clustered percentile bootstrap CIs** ($B = 2,000$, fixed seed):
+Cutoffs sampled from the same repository share most of their long-lived open backlog. Item-level i.i.d. confidence intervals and $p$-values are **strictly prohibited**, and resampling 3 repositories ($3^3 = 27$ combinations) is invalid. **Repo-level clustered bootstrap CIs require $M \ge 8$ locked repositories; if $M < 8$, results must be reported strictly descriptively.** When $M \ge 8$, all primary pooled estimates ($\text{R}_{\text{substantive}}@10$, $\text{NDCG}@10$, $\Delta R$, $\Delta N$) must report **95% hierarchical two-level clustered percentile bootstrap CIs** ($B = 2,000$, fixed seed):
 1. Sample $M$ repositories *with replacement* from the $M$ corpus repositories.
 2. Within each sampled repository, sample $K$ cutoffs *with replacement* from its $K$ $T_{\text{eval}}$ cutoffs, preserving intra-cutoff item correlations.
-3. Also report `(repo, cutoff)` block bootstrap intervals as a diagnostic sensitivity check when $M \le 7$.
+3. Also report `(repo, cutoff)` block bootstrap intervals as a diagnostic sensitivity check.
 
 ### 6.3 Secondary Axes & Ablations (Descriptive Only, Never Gating)
 

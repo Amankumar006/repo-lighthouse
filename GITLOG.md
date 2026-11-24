@@ -6,6 +6,17 @@ This document tracks all version-controlled milestones, commit history, and bran
 
 ## 📌 Commit History Log
 
+### Commit `50a3aa7` (Protocol Amendment 3 Ratification)
+* **Commit:** `50a3aa7`
+* **Date:** 2026-11-25 04:13:41 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `docs(protocol)`
+* **Subject:** ratify Amendment 3 with primary rule, post-cutoff windows, clustered CIs, sequence disclosure, and 72h time-box
+* **Files Added/Modified:**
+  - `docs/protocol_locked.md`: Ratified Amendment 3 prior to historical collector or `S4` code.
+  - `docs/designs/historical_replay_benchmark.md`, `docs/research/outcome_based_evaluation.md`, `docs/designs/day_4_maintainer_brief_architecture.md`, `docs/designs/SITEMAP.md`.
+  - `README.md`, `CHANGELOG.md`, `GITLOG.md`, `EXPERIMENT_TRACKER.md`, `.agents/FILES.md`, `.agents/ROLES.md`, `.agents/manifest.json`.
+
 ### Commit `40b428c` (Outcome-Based Evaluation Research & Historical Replay Design)
 * **Commit:** `40b428c`
 * **Date:** 2026-11-25 00:38:56 +0530
@@ -23,11 +34,6 @@ This document tracks all version-controlled milestones, commit history, and bran
 * **Author:** Amankumar006 <006amanraj@gmail.com>
 * **Type:** `docs(protocol)`
 * **Subject:** ratify Amendment 2, disclose synthetic pilot ground truth, pause Day 4 coding, and establish human relabeling worksheet
-* **Files Added/Modified:**
-  - `docs/protocol_locked.md`: Ratified Amendment 2 (synthetic pilot disclosure, Day 4 controls, ablations, unified decision trigger).
-  - `EXPERIMENT_TRACKER.md`, `benchmarks/ground_truth/ground_truth_report.md`, `scripts/prepare_ground_truth.py`.
-  - `benchmarks/ground_truth/human_labeling_worksheet.md` and `.csv`: Blind human relabeling packet (143 items).
-  - `docs/designs/day_4_maintainer_brief_architecture.md`: Revised architecture controls.
 
 ### Commit `462aa83` (Day 4 Architecture Design)
 * **Commit:** `462aa83`
@@ -42,14 +48,6 @@ This document tracks all version-controlled milestones, commit history, and bran
 * **Author:** Amankumar006 <006amanraj@gmail.com>
 * **Type:** `feat(day3)`
 * **Subject:** implement S2 adapted patrol runner, dual-metric scoring engine, test suite, and Track B audit
-* **Files Added/Modified:**
-  - `src/repokeeper/__init__.py`, `src/repokeeper/patrol.py`: Adapted RepoKeeper patrol detection module.
-  - `scripts/s2_repokeeper_runner.py`: Sandboxed Track A runner (`MockGitHubClient`, `freezegun`, `ReadOnlyViolationError`).
-  - `scripts/score_evaluator.py`: Automated dual-metric scoring engine.
-  - `tests/test_s2_runner.py`, `tests/test_score_evaluator.py`: Unit & regression tests (8/8 passing).
-  - `benchmarks/results/s2/*`: S2 results, metadata, and audit report.
-  - `benchmarks/research/s2_s3_track_b_audit.md`: Track B qualitative audit for S2 CLI and S3 RepoHeart.
-  - `EXPERIMENT_TRACKER.md`, `CHANGELOG.md`.
 
 ### Commit `366115e` (Day 3 Implementation Plan)
 * **Commit:** `366115e`

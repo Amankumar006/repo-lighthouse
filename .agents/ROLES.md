@@ -16,6 +16,7 @@ This document defines the roles, objectives, input boundaries, and operational p
 ### `S0` & `S0_templated` (Rule-Based Heuristic Baselines)
 * **Component Path:** `scripts/s0_baseline.py`
 * **Role:** Non-AI deterministic control (`S0` in primary comparator; `S0_templated` in secondary actionability ablation).
+* **Tuning Budget:** Receives the exact same $T_{\text{dev}}$ (`Jan 15 – Mar 17, 2026`) threshold-tuning budget as `S4`, frozen at the pre-$T_{\text{eval}}$ commit SHA.
 * **Objective:** Scans frozen metadata to flag high-signal maintenance issues (failing CI, bug labels, unanswered issues > 7 days, idle dependency PRs).
 * **Permissions:** Read-only local file access. No network, no API tokens, no writes.
 
@@ -31,6 +32,7 @@ This document defines the roles, objectives, input boundaries, and operational p
 ### `S2_adapted`: `RepoKeeper` (Sandboxed Track A Runner)
 * **Component Path:** `src/repokeeper/patrol.py`, `scripts/s2_repokeeper_runner.py`
 * **Role:** Primary adapted maintenance tool comparator.
+* **Tuning Budget:** Receives the exact same $T_{\text{dev}}$ (`Jan 15 – Mar 17, 2026`) staleness/check tuning budget as `S4`, frozen at the pre-$T_{\text{eval}}$ commit SHA.
 * **Objective:** Executes `scan_stale_issues` and `scan_ci_failures` against frozen snapshot data with pinned clock (`freezegun`) and fail-fast mutation blocking (`ReadOnlyViolationError`).
 * **Permissions:** Strictly zero-write mock harness.
 
@@ -45,7 +47,7 @@ This document defines the roles, objectives, input boundaries, and operational p
 ### `S4_llm` & `S4_deterministic`: Maintainer Brief (Candidate Prototype)
 * **Component Path:** `src/maintainer_brief/` (Phase 2 build, post-Amendment 3 ratification)
 * **Role:** Read-only, evidence-grounded briefing agent.
-* **Pinned Model (`S4_llm`):** `gemini-3.8-flash` (`temperature = 0.0`, Google Search Grounding **OFF**; published cutoff **March 2026**).
+* **Pinned Model & Contract (`S4_llm`):** `gemini-3.8-flash` (`temperature = 0.0`, `thinking_level = "MEDIUM"`, `max_output_tokens = 8192`, Google Search Grounding **OFF**; published cutoff **March 2026**). Raw API payloads archived; entire `T_eval` pass executed within one $\le 24\text{h}$ UTC date window after code-hash freeze.
 * **Secondary Ablation (`S4_deterministic`):** S4 triage pipeline without LLM synthesis to isolate marginal LLM lift.
 * **Permissions:** **Strictly read-only.** Zero GitHub write permissions; outgoing HTTPS restricted strictly to the pinned LLM API endpoint.
 

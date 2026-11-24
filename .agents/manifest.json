@@ -1,14 +1,14 @@
 {
   "project": "repo-lighthouse",
-  "version": "0.5.0",
-  "last_updated": "2026-11-24T22:43:30.774029+00:00",
-  "total_tracked_files": 59,
+  "version": "0.5.1",
+  "last_updated": "2026-11-24T23:11:15.089872+00:00",
+  "total_tracked_files": 60,
   "files": {
     ".agents/FILES.md": {
       "category": "agent_registry",
       "access": "read-write",
-      "size_bytes": 10614,
-      "sha256": "8202cc0fe2c5b9e39804c1bf1ec9ea5acc06db27a7d2ced09e33626036360b62",
+      "size_bytes": 10796,
+      "sha256": "b2b75b7529c868debf4a00764ad9bf210a8e81b2e75fede671b123c4dd707664",
       "locked": false
     },
     ".agents/README.md": {
@@ -21,8 +21,8 @@
     ".agents/ROLES.md": {
       "category": "agent_registry",
       "access": "read-write",
-      "size_bytes": 3262,
-      "sha256": "2da1680d719396b95b7f05ac2c337d186d4c510e5f6d6c2eb71ccc1c8f0eb5f4",
+      "size_bytes": 3803,
+      "sha256": "f3088f75a668434279c335dd0986d2ff883b5e8c8b48c997ad26e9e304dd26c9",
       "locked": false
     },
     ".agents/SAFETY_RULES.md": {
@@ -35,8 +35,8 @@
     ".agents/manifest.json": {
       "category": "agent_registry",
       "access": "read-write",
-      "size_bytes": 7980,
-      "sha256": "351d6bdf12d5575038de902c375ecc57cc48887569f666a3094bf51c49ace5bb",
+      "size_bytes": 14835,
+      "sha256": "f3dd58a4fe01f5028700625bab2a48e1ab7f209bd2845797ea5208b78a54d947",
       "locked": false
     },
     ".gitignore": {
@@ -49,8 +49,8 @@
     "CHANGELOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 6432,
-      "sha256": "b98bd99196012a3df3a5c7fbed3c9ed334e338f50fa2299dab26effeef789166",
+      "size_bytes": 5490,
+      "sha256": "543c27fbfbad7ee107cc4e580feecfa13b4e751e789b9f862c4f6551dd5d29a3",
       "locked": false
     },
     "CONTRIBUTING.md": {
@@ -63,23 +63,30 @@
     "EXPERIMENT_TRACKER.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 7938,
-      "sha256": "46cebaefc18c43ded4ead3f4ea0d6576c25bce95741d2d064c7e74ec423bc482",
+      "size_bytes": 8831,
+      "sha256": "49766b84b30f4b5b8bb28ad25850848e8104bf1a5129df2ecb80aa542033b6e4",
       "locked": false
     },
     "GITLOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 4980,
-      "sha256": "6111e7d01b91ef009a42b723b06e65368af73d428cb791bd888cbdc632c73495",
+      "size_bytes": 4609,
+      "sha256": "3b7bc7cadcdfcec1ce1ae2a4a2278b9b7221c2f4ffc0f32e5e68bc84cc20148c",
       "locked": false
     },
     "README.md": {
       "category": "documentation",
       "access": "read-write",
-      "size_bytes": 7505,
-      "sha256": "276cc018e354c5c0aebc26f874ce55bac2b45e8ff1d5361b2a60acb194649d4a",
+      "size_bytes": 7829,
+      "sha256": "0dbb6caa2dc1717bebd720f6faf4b23ca623f429a54103c04d3e45a47a87c9f5",
       "locked": false
+    },
+    "benchmarks/corpus_intake.json": {
+      "category": "corpus_lock",
+      "access": "read-only",
+      "size_bytes": 7568,
+      "sha256": "9bf8cc1045e9c55d0505716e6e501f2351e792c6eede65016ef68968fecd2412",
+      "locked": true
     },
     "benchmarks/ground_truth/golden_ground_truth.json": {
       "category": "ground_truth_regression",
@@ -315,8 +322,8 @@
     "docs/designs/historical_replay_benchmark.md": {
       "category": "design_spec",
       "access": "read-only",
-      "size_bytes": 26013,
-      "sha256": "f52a9c48f4b15c3e0a6cf5987122f6714c31b64023558533d8ce4a48bf14e687",
+      "size_bytes": 28720,
+      "sha256": "689549799a7f2f7c69f748a999bb73dfd4bae7f277f5db03c898fa3712467e2a",
       "locked": true
     },
     "docs/designs/implementation_readiness_report.md": {
@@ -343,15 +350,15 @@
     "docs/protocol_locked.md": {
       "category": "protocol",
       "access": "read-only",
-      "size_bytes": 29750,
-      "sha256": "f88a2443dfa32b39c0feac45cd79509831c94dde5e4a82cd53e318596f68a184",
+      "size_bytes": 32890,
+      "sha256": "5aa24ebe4b2cebe1e4467cf5c21e1bbf343bca085fc2fe0cb3c2ad2a3ef7ebac",
       "locked": true
     },
     "docs/research/outcome_based_evaluation.md": {
       "category": "research",
       "access": "read-write",
-      "size_bytes": 33936,
-      "sha256": "06c07701871210879089f9f08d6f7d2030b220f819625e782626fdef6959109a",
+      "size_bytes": 34238,
+      "sha256": "30ea18b5841af1ede021b0512eb1a3afd72a26ad6738c6d2a556352e2ab204f4",
       "locked": false
     },
     "scripts/prepare_ground_truth.py": {

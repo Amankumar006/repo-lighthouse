@@ -37,6 +37,7 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 | **`benchmarks/snapshots/pallets_flask_t0.json`** | Dataset | `LOCKED (READ-ONLY)` | Frozen Nov 24 $T_0$ snapshot (23 inventory, 23 sample) for `pallets/flask` | Benchmark Data |
 | **`benchmarks/snapshots/checksums.sha256`** | Dataset | `LOCKED (READ-ONLY)` | Official SHA-256 hashes of the three frozen Nov 24 snapshot files | Data Integrity |
 | **`benchmarks/snapshots/T0_metadata.json`** | Dataset | `LOCKED (READ-ONLY)` | Master metadata, sampling seeds, and commit references | Data Integrity |
+| **`benchmarks/corpus_intake.json`** | Corpus Lock | `LOCKED (READ-ONLY)` | Pre-collector $T_{\text{dev}}$-screened locked 10-repository corpus ($M=10 \ge 8$) | Corpus Governance |
 | **`benchmarks/ground_truth/rater_template.md`** | Regression Suite | `READ-ONLY` | Template and scoring guidelines for blind independent raters | Regression Archive |
 | **`benchmarks/ground_truth/rater_1_labels.json`** | Regression Suite | `READ-ONLY` | Synthetic pilot Rater 1 classifications across 143 sampled items | Regression Archive |
 | **`benchmarks/ground_truth/rater_2_labels.json`** | Regression Suite | `READ-ONLY` | Synthetic pilot Rater 2 classifications across 143 sampled items | Regression Archive |

@@ -8,7 +8,7 @@
 
 This repository hosts the pre-registered feasibility study comparing an evidence-linked, zero-mutation **Maintainer Brief** (`S4_llm`) against existing baselines (`FIFO`, `LIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`) and qualitative Track B tools (`gh-aw`, `RepoHeart`).
 
-* **Current Phase:** **Ratified Amendment 3 (Pre-Collector / Pre-S4 Freeze)** — Evaluating whether `S4_llm` outperforms $\max(\text{LIFO}, \text{S0}, S2_{\text{adapted}})$ on pooled post-cutoff **Tier A Substantive Outcome Recall@10** ($\ge +5$ pp lift, non-negative **NDCG@10**), governed by a 72-hour time-box ending **November 28, 2026**.
+* **Current Phase:** **Ratified Amendment 3 + Locked 10-Repo Corpus (Pre-Collector / Pre-S4 Freeze)** — Evaluating whether `S4_llm` (`gemini-3.8-flash`, `temperature=0.0`, `thinking_level="MEDIUM"`) outperforms $\max(\text{LIFO}, \text{S0}, S2_{\text{adapted}})$ (all tuned equally on $T_{\text{dev}}$) across $M=10$ locked repositories ([`benchmarks/corpus_intake.json`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/corpus_intake.json)) on pooled post-cutoff **Tier A Substantive Outcome Recall@10** ($\ge +5$ pp lift, **95% clustered CI lower bound $> 0$**, non-negative **NDCG@10**), governed by a 72-hour time-box ending **November 28, 2026**.
 * **Phase 1 Archive:** Day 1–3 synthetic benchmark artifacts (`golden_ground_truth.json`, `S0`, `S2_adapted`, `score_evaluator.py`) are preserved unmodified as the **Synthetic Engineering Regression Suite**.
 * **Construct Validity Note:** Historical replay evaluates alignment with observed near-term maintainer actions (predicting what maintainers touch next), **not** normative importance or overall usefulness.
 
