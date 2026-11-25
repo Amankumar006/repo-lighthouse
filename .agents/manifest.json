@@ -1,7 +1,7 @@
 {
   "project": "repo-lighthouse",
   "version": "0.8.1",
-  "last_updated": "2026-11-25T15:07:55.434611+00:00",
+  "last_updated": "2026-11-25T15:19:27.703496+00:00",
   "total_tracked_files": 84,
   "files": {
     ".agents/FILES.md": {
@@ -196,8 +196,8 @@
     "benchmarks/results/phase2_dev/tuned_configs.json": {
       "category": "config_lock",
       "access": "read-only",
-      "size_bytes": 22930,
-      "sha256": "2e00db75a164c132710e236c5d5bdf96e7c805233093605556407092319bcb1d",
+      "size_bytes": 22881,
+      "sha256": "06c628b74a4003a160344a73cbd893a3746277a6cd6e725128babe3c2e21c5e1",
       "locked": false
     },
     "benchmarks/results/s0/audit_report.md": {
