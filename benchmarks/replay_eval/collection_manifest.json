@@ -1,0 +1,932 @@
+{
+  "cutoffs": {
+    "T_eval_1": "2026-05-15T00:00:00Z",
+    "T_eval_2": "2026-06-15T00:00:00Z",
+    "T_eval_3": "2026-07-16T00:00:00Z",
+    "T_eval_4": "2026-08-16T00:00:00Z",
+    "T_eval_5": "2026-09-16T00:00:00Z",
+    "T_eval_6": "2026-10-17T00:00:00Z"
+  },
+  "repos": {
+    "Delgan/loguru": {
+      "T_eval_1": {
+        "file": "delgan_loguru_t_eval_1.json",
+        "sha256": "557c2f865b40c1feaf1cd165a9e8bb8b02c495e50feb72ac534e8ffcd7e527af",
+        "manifest": {
+          "candidates_discovered": 249,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 249,
+          "exact_count": 242,
+          "reconstructed_count": 7,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 2,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_2": {
+        "file": "delgan_loguru_t_eval_2.json",
+        "sha256": "fbf11dd567b5aa7d8b2ddd5348a2259c36f94535282a1f03dbe52b959207dbf7",
+        "manifest": {
+          "candidates_discovered": 249,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 249,
+          "exact_count": 242,
+          "reconstructed_count": 7,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 0,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_3": {
+        "file": "delgan_loguru_t_eval_3.json",
+        "sha256": "08bbf9e08731b423765811d4e0c22296e919b4b8b0607e1e2f733f2ce7182e2f",
+        "manifest": {
+          "candidates_discovered": 261,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 261,
+          "exact_count": 242,
+          "reconstructed_count": 19,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 0,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_4": {
+        "file": "delgan_loguru_t_eval_4.json",
+        "sha256": "a8802ae67dac773f6cd5f4c58013070c991a0a3026a9e1f4a10cbbd8561e789f",
+        "manifest": {
+          "candidates_discovered": 263,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 263,
+          "exact_count": 242,
+          "reconstructed_count": 21,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 22,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_5": {
+        "file": "delgan_loguru_t_eval_5.json",
+        "sha256": "28db30bd4f71684535ead4ef70727c25c50d4f1b4d6343e5468fea357ae49203",
+        "manifest": {
+          "candidates_discovered": 252,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 252,
+          "exact_count": 250,
+          "reconstructed_count": 2,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 0,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_6": {
+        "file": "delgan_loguru_t_eval_6.json",
+        "sha256": "090deafba247952da51fb7e1e39b10838f09d230212fc72f8da9df9cb2941895",
+        "manifest": {
+          "candidates_discovered": 256,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 256,
+          "exact_count": 253,
+          "reconstructed_count": 3,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 2,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      }
+    },
+    "fastapi/typer": {
+      "T_eval_1": {
+        "file": "fastapi_typer_t_eval_1.json",
+        "sha256": "f3b586f8f3ade7a60683f072745956e5de4606be3f6770e65d7fd1ec46f34f34",
+        "manifest": {
+          "candidates_discovered": 77,
+          "closed_before_t0_filtered": 1,
+          "open_at_t0_total": 76,
+          "exact_count": 21,
+          "reconstructed_count": 55,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 23,
+        "tier_b_only_count": 5,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_2": {
+        "file": "fastapi_typer_t_eval_2.json",
+        "sha256": "a256d1b298dc6b878cd924563cce6e701daa523f37d7e9155bd790fbc73fb7f1",
+        "manifest": {
+          "candidates_discovered": 48,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 48,
+          "exact_count": 18,
+          "reconstructed_count": 29,
+          "tainted_excluded_count": 1
+        },
+        "tier_a_clean_count": 2,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_3": {
+        "file": "fastapi_typer_t_eval_3.json",
+        "sha256": "1926bf4afdfd4b595f4663346f9c75be0e75e78d390f1eb7b12e071a3d8bce54",
+        "manifest": {
+          "candidates_discovered": 43,
+          "closed_before_t0_filtered": 3,
+          "open_at_t0_total": 40,
+          "exact_count": 20,
+          "reconstructed_count": 19,
+          "tainted_excluded_count": 1
+        },
+        "tier_a_clean_count": 4,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_4": {
+        "file": "fastapi_typer_t_eval_4.json",
+        "sha256": "e60422c7fa2b229972f878a5fa83ff07271b708c46eafe3b375507bf3e1fd3e1",
+        "manifest": {
+          "candidates_discovered": 40,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 40,
+          "exact_count": 22,
+          "reconstructed_count": 18,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 0,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_5": {
+        "file": "fastapi_typer_t_eval_5.json",
+        "sha256": "75d4f17259bbc2f4be5c00f1e1d91a849ad629e89e7de390bb3a9566570912af",
+        "manifest": {
+          "candidates_discovered": 45,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 45,
+          "exact_count": 27,
+          "reconstructed_count": 18,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 3,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_6": {
+        "file": "fastapi_typer_t_eval_6.json",
+        "sha256": "d087215875991b9a24cc79107a7b314b0cd36b5d4625497376b5248274b8da52",
+        "manifest": {
+          "candidates_discovered": 43,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 43,
+          "exact_count": 28,
+          "reconstructed_count": 15,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 2,
+        "tier_b_only_count": 1,
+        "tier_a_tainted_count": 0
+      }
+    },
+    "pallets/flask": {
+      "T_eval_1": {
+        "file": "pallets_flask_t_eval_1.json",
+        "sha256": "675fbee21233d5eec0b6c938b14133015b0b92c07e85c2c8aa7914280eeaed79",
+        "manifest": {
+          "candidates_discovered": 3,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 3,
+          "exact_count": 0,
+          "reconstructed_count": 0,
+          "tainted_excluded_count": 3
+        },
+        "tier_a_clean_count": 0,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_2": {
+        "file": "pallets_flask_t_eval_2.json",
+        "sha256": "1b55204e1b91afe33762e482521cd0099908d611b944117c78d93fb49aedc8f5",
+        "manifest": {
+          "candidates_discovered": 4,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 4,
+          "exact_count": 1,
+          "reconstructed_count": 0,
+          "tainted_excluded_count": 3
+        },
+        "tier_a_clean_count": 0,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_3": {
+        "file": "pallets_flask_t_eval_3.json",
+        "sha256": "d1f5f1f1104dabc1c5af2e21c1f42a4900396f04dd1744213512a066e2bcadf6",
+        "manifest": {
+          "candidates_discovered": 10,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 10,
+          "exact_count": 1,
+          "reconstructed_count": 6,
+          "tainted_excluded_count": 3
+        },
+        "tier_a_clean_count": 6,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 1
+      },
+      "T_eval_4": {
+        "file": "pallets_flask_t_eval_4.json",
+        "sha256": "0971a274c9a0e1ddf5f8ae8e90a5564227074a7ff1dcb288f6bb90f8d50802b0",
+        "manifest": {
+          "candidates_discovered": 3,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 3,
+          "exact_count": 1,
+          "reconstructed_count": 0,
+          "tainted_excluded_count": 2
+        },
+        "tier_a_clean_count": 0,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_5": {
+        "file": "pallets_flask_t_eval_5.json",
+        "sha256": "9a7316379553e88ed0f3ccba6801c3cca6f9988278755953fb9564b39edd829d",
+        "manifest": {
+          "candidates_discovered": 5,
+          "closed_before_t0_filtered": 1,
+          "open_at_t0_total": 4,
+          "exact_count": 1,
+          "reconstructed_count": 0,
+          "tainted_excluded_count": 3
+        },
+        "tier_a_clean_count": 0,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_6": {
+        "file": "pallets_flask_t_eval_6.json",
+        "sha256": "2e777662b9153c3c83a1205ff2b6835d7d70fc243c4901ea9b27b908470966ae",
+        "manifest": {
+          "candidates_discovered": 5,
+          "closed_before_t0_filtered": 1,
+          "open_at_t0_total": 4,
+          "exact_count": 1,
+          "reconstructed_count": 0,
+          "tainted_excluded_count": 3
+        },
+        "tier_a_clean_count": 0,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 1
+      }
+    },
+    "Textualize/rich": {
+      "T_eval_1": {
+        "file": "textualize_rich_t_eval_1.json",
+        "sha256": "029542f141fda1ccdc1f610a0caaf95b3433690a1a28155d3c337001a5325edd",
+        "manifest": {
+          "candidates_discovered": 324,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 324,
+          "exact_count": 309,
+          "reconstructed_count": 14,
+          "tainted_excluded_count": 1
+        },
+        "tier_a_clean_count": 1,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_2": {
+        "file": "textualize_rich_t_eval_2.json",
+        "sha256": "1d4c05b923251946da79bded283526627342b25029f6f5f677518fce39af2199",
+        "manifest": {
+          "candidates_discovered": 344,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 344,
+          "exact_count": 324,
+          "reconstructed_count": 18,
+          "tainted_excluded_count": 2
+        },
+        "tier_a_clean_count": 0,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_3": {
+        "file": "textualize_rich_t_eval_3.json",
+        "sha256": "d891d22fdecc61808265b2065ad2d3b388c5548e50cdf24f099e5c3b3779533e",
+        "manifest": {
+          "candidates_discovered": 359,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 359,
+          "exact_count": 346,
+          "reconstructed_count": 11,
+          "tainted_excluded_count": 2
+        },
+        "tier_a_clean_count": 0,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_4": {
+        "file": "textualize_rich_t_eval_4.json",
+        "sha256": "ab857ee04e15095e85f576ee41e01669232dc2d3cf21b4dfabda06962cd57e5d",
+        "manifest": {
+          "candidates_discovered": 368,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 368,
+          "exact_count": 357,
+          "reconstructed_count": 9,
+          "tainted_excluded_count": 2
+        },
+        "tier_a_clean_count": 0,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_5": {
+        "file": "textualize_rich_t_eval_5.json",
+        "sha256": "29069687c5cb2c1d4df0355ae0ecb70e7ae8aa59abbd2d58c9af2bf241e48fb3",
+        "manifest": {
+          "candidates_discovered": 375,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 375,
+          "exact_count": 365,
+          "reconstructed_count": 9,
+          "tainted_excluded_count": 1
+        },
+        "tier_a_clean_count": 0,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_6": {
+        "file": "textualize_rich_t_eval_6.json",
+        "sha256": "9a5af91aab4734625abff5cacacfe0da81ffb66e57222d6f5eaeff616292842e",
+        "manifest": {
+          "candidates_discovered": 382,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 382,
+          "exact_count": 376,
+          "reconstructed_count": 6,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 1,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      }
+    },
+    "honojs/hono": {
+      "T_eval_1": {
+        "file": "honojs_hono_t_eval_1.json",
+        "sha256": "a874199cfc50461aa6fbe03ab19232cc4abd1dca365812e98f25d4c2fba7390a",
+        "manifest": {
+          "candidates_discovered": 365,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 365,
+          "exact_count": 300,
+          "reconstructed_count": 65,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 19,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_2": {
+        "file": "honojs_hono_t_eval_2.json",
+        "sha256": "426fc2e7cfd054b835e9de948c556a216ff1e9267997e2ae50741c1d2e775566",
+        "manifest": {
+          "candidates_discovered": 370,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 370,
+          "exact_count": 308,
+          "reconstructed_count": 62,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 22,
+        "tier_b_only_count": 1,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_3": {
+        "file": "honojs_hono_t_eval_3.json",
+        "sha256": "3cad8be3853bf944387136b68deb847c62b468eefc9b004f712ea06b9590cdfa",
+        "manifest": {
+          "candidates_discovered": 364,
+          "closed_before_t0_filtered": 3,
+          "open_at_t0_total": 361,
+          "exact_count": 312,
+          "reconstructed_count": 49,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 15,
+        "tier_b_only_count": 1,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_4": {
+        "file": "honojs_hono_t_eval_4.json",
+        "sha256": "4cc1ae938401a26c3ef7eb8050dd0b1bc685bbf05dbc1c1d4cc4e48729f48c09",
+        "manifest": {
+          "candidates_discovered": 372,
+          "closed_before_t0_filtered": 2,
+          "open_at_t0_total": 370,
+          "exact_count": 318,
+          "reconstructed_count": 51,
+          "tainted_excluded_count": 1
+        },
+        "tier_a_clean_count": 23,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 1
+      },
+      "T_eval_5": {
+        "file": "honojs_hono_t_eval_5.json",
+        "sha256": "c922d36025e412c39a9498bfd41e9344bcbc69b6832d1ffc072c926bf8730582",
+        "manifest": {
+          "candidates_discovered": 394,
+          "closed_before_t0_filtered": 4,
+          "open_at_t0_total": 390,
+          "exact_count": 332,
+          "reconstructed_count": 58,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 35,
+        "tier_b_only_count": 3,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_6": {
+        "file": "honojs_hono_t_eval_6.json",
+        "sha256": "a735b14c2d47e2529345c629bc7cd90350cf6638c22793195bed701b4520c0ac",
+        "manifest": {
+          "candidates_discovered": 401,
+          "closed_before_t0_filtered": 10,
+          "open_at_t0_total": 391,
+          "exact_count": 349,
+          "reconstructed_count": 41,
+          "tainted_excluded_count": 1
+        },
+        "tier_a_clean_count": 21,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      }
+    },
+    "remotion-dev/remotion": {
+      "T_eval_1": {
+        "file": "remotion-dev_remotion_t_eval_1.json",
+        "sha256": "63c127178be60165cdbf609230849ebca7bf7701663a101b2996c19343a1eda0",
+        "manifest": {
+          "candidates_discovered": 125,
+          "closed_before_t0_filtered": 18,
+          "open_at_t0_total": 107,
+          "exact_count": 6,
+          "reconstructed_count": 101,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 12,
+        "tier_b_only_count": 1,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_2": {
+        "file": "remotion-dev_remotion_t_eval_2.json",
+        "sha256": "bdc9c02abd6c2f775ad0be2720958dc8e2c6ba3b8ed0ac5087de399903dee84a",
+        "manifest": {
+          "candidates_discovered": 142,
+          "closed_before_t0_filtered": 2,
+          "open_at_t0_total": 140,
+          "exact_count": 11,
+          "reconstructed_count": 129,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 12,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_3": {
+        "file": "remotion-dev_remotion_t_eval_3.json",
+        "sha256": "6daa038d9b6b183105e21a70732a4bb74ff648b28874b0795075c47e109414f1",
+        "manifest": {
+          "candidates_discovered": 185,
+          "closed_before_t0_filtered": 38,
+          "open_at_t0_total": 147,
+          "exact_count": 23,
+          "reconstructed_count": 124,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 19,
+        "tier_b_only_count": 1,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_4": {
+        "file": "remotion-dev_remotion_t_eval_4.json",
+        "sha256": "b8366b403020994d5fbdf299104bac614051093e510b2197e22d988973648f2a",
+        "manifest": {
+          "candidates_discovered": 201,
+          "closed_before_t0_filtered": 1,
+          "open_at_t0_total": 200,
+          "exact_count": 61,
+          "reconstructed_count": 139,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 15,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_5": {
+        "file": "remotion-dev_remotion_t_eval_5.json",
+        "sha256": "0bd20c1a3b758b8fc3e00639fed0c65580ae8ec8cc650078644daf7a4d1ecb82",
+        "manifest": {
+          "candidates_discovered": 197,
+          "closed_before_t0_filtered": 27,
+          "open_at_t0_total": 170,
+          "exact_count": 67,
+          "reconstructed_count": 103,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 21,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_6": {
+        "file": "remotion-dev_remotion_t_eval_6.json",
+        "sha256": "85adf205d3a3a9d7520e5956c087484a01562050f8dd1c97bf9fc19d75d25f01",
+        "manifest": {
+          "candidates_discovered": 195,
+          "closed_before_t0_filtered": 23,
+          "open_at_t0_total": 172,
+          "exact_count": 106,
+          "reconstructed_count": 66,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 28,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      }
+    },
+    "eslint/eslint": {
+      "T_eval_1": {
+        "file": "eslint_eslint_t_eval_1.json",
+        "sha256": "59011d1cb3d88e9551e01290e84ae390913760e149853ade64ec88e00dff3d87",
+        "manifest": {
+          "candidates_discovered": 116,
+          "closed_before_t0_filtered": 5,
+          "open_at_t0_total": 111,
+          "exact_count": 59,
+          "reconstructed_count": 50,
+          "tainted_excluded_count": 2
+        },
+        "tier_a_clean_count": 32,
+        "tier_b_only_count": 6,
+        "tier_a_tainted_count": 1
+      },
+      "T_eval_2": {
+        "file": "eslint_eslint_t_eval_2.json",
+        "sha256": "568d2c20f4fc64bc294fb0f282fe478614563005580d995cde7599e075949000",
+        "manifest": {
+          "candidates_discovered": 124,
+          "closed_before_t0_filtered": 3,
+          "open_at_t0_total": 121,
+          "exact_count": 68,
+          "reconstructed_count": 52,
+          "tainted_excluded_count": 1
+        },
+        "tier_a_clean_count": 27,
+        "tier_b_only_count": 5,
+        "tier_a_tainted_count": 1
+      },
+      "T_eval_3": {
+        "file": "eslint_eslint_t_eval_3.json",
+        "sha256": "7ed0d795795bc2dc86ceca074e5773a0a667e34e690dbc8175732c2f801ac198",
+        "manifest": {
+          "candidates_discovered": 109,
+          "closed_before_t0_filtered": 4,
+          "open_at_t0_total": 105,
+          "exact_count": 78,
+          "reconstructed_count": 27,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 17,
+        "tier_b_only_count": 2,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_4": {
+        "file": "eslint_eslint_t_eval_4.json",
+        "sha256": "1cf46d9ae0672474a77762d847f650cd2ca2f93699dc7c54f6198ef53d477faa",
+        "manifest": {
+          "candidates_discovered": 130,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 130,
+          "exact_count": 81,
+          "reconstructed_count": 48,
+          "tainted_excluded_count": 1
+        },
+        "tier_a_clean_count": 23,
+        "tier_b_only_count": 3,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_5": {
+        "file": "eslint_eslint_t_eval_5.json",
+        "sha256": "ab40eb93525feb964aa944a7eebbb6914ca878a94030dd084457e31a00eee46c",
+        "manifest": {
+          "candidates_discovered": 129,
+          "closed_before_t0_filtered": 2,
+          "open_at_t0_total": 127,
+          "exact_count": 83,
+          "reconstructed_count": 42,
+          "tainted_excluded_count": 2
+        },
+        "tier_a_clean_count": 25,
+        "tier_b_only_count": 5,
+        "tier_a_tainted_count": 2
+      },
+      "T_eval_6": {
+        "file": "eslint_eslint_t_eval_6.json",
+        "sha256": "dd3b43654bcf1f5fe849eb7565fdf4564a930a5029786794b5fa9e12ad98b30f",
+        "manifest": {
+          "candidates_discovered": 122,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 122,
+          "exact_count": 89,
+          "reconstructed_count": 32,
+          "tainted_excluded_count": 1
+        },
+        "tier_a_clean_count": 23,
+        "tier_b_only_count": 4,
+        "tier_a_tainted_count": 0
+      }
+    },
+    "caddyserver/caddy": {
+      "T_eval_1": {
+        "file": "caddyserver_caddy_t_eval_1.json",
+        "sha256": "c80c7ff7dcf63396bed5e8b95e75a3b42dae83e8c7e23f025462c73ae082ef38",
+        "manifest": {
+          "candidates_discovered": 240,
+          "closed_before_t0_filtered": 4,
+          "open_at_t0_total": 236,
+          "exact_count": 174,
+          "reconstructed_count": 60,
+          "tainted_excluded_count": 2
+        },
+        "tier_a_clean_count": 15,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_2": {
+        "file": "caddyserver_caddy_t_eval_2.json",
+        "sha256": "7679b849d1d3a965889f234a809c4547d704ca0d7ce63acb0bacc17c128ad84e",
+        "manifest": {
+          "candidates_discovered": 243,
+          "closed_before_t0_filtered": 6,
+          "open_at_t0_total": 237,
+          "exact_count": 182,
+          "reconstructed_count": 55,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 10,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_3": {
+        "file": "caddyserver_caddy_t_eval_3.json",
+        "sha256": "3d65995553f8fff681e660834a69b115e63ec9e9d4b2216a07dfdad1043c59fd",
+        "manifest": {
+          "candidates_discovered": 266,
+          "closed_before_t0_filtered": 4,
+          "open_at_t0_total": 262,
+          "exact_count": 187,
+          "reconstructed_count": 74,
+          "tainted_excluded_count": 1
+        },
+        "tier_a_clean_count": 20,
+        "tier_b_only_count": 1,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_4": {
+        "file": "caddyserver_caddy_t_eval_4.json",
+        "sha256": "0ad106950c7ea05dfaae2ade74608b9f294e8d2408df991d83aa2c376706d7e2",
+        "manifest": {
+          "candidates_discovered": 266,
+          "closed_before_t0_filtered": 2,
+          "open_at_t0_total": 264,
+          "exact_count": 190,
+          "reconstructed_count": 73,
+          "tainted_excluded_count": 1
+        },
+        "tier_a_clean_count": 42,
+        "tier_b_only_count": 1,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_5": {
+        "file": "caddyserver_caddy_t_eval_5.json",
+        "sha256": "bf6a9f2879f0e8992cf4f40643e69afd8a1f2533a68d85a849566d4f07e9ac1f",
+        "manifest": {
+          "candidates_discovered": 277,
+          "closed_before_t0_filtered": 2,
+          "open_at_t0_total": 275,
+          "exact_count": 198,
+          "reconstructed_count": 76,
+          "tainted_excluded_count": 1
+        },
+        "tier_a_clean_count": 53,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 1
+      },
+      "T_eval_6": {
+        "file": "caddyserver_caddy_t_eval_6.json",
+        "sha256": "fc7f617ca828a099cb86df458f6928102bb8f0827115952401a4c1984015f47c",
+        "manifest": {
+          "candidates_discovered": 283,
+          "closed_before_t0_filtered": 9,
+          "open_at_t0_total": 274,
+          "exact_count": 229,
+          "reconstructed_count": 45,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 44,
+        "tier_b_only_count": 1,
+        "tier_a_tainted_count": 0
+      }
+    },
+    "junegunn/fzf": {
+      "T_eval_1": {
+        "file": "junegunn_fzf_t_eval_1.json",
+        "sha256": "ebb452fbcbd7aa6eccb6e350c5ea1fbf5dc66c84665c3f420687c60d2e09d3c2",
+        "manifest": {
+          "candidates_discovered": 318,
+          "closed_before_t0_filtered": 1,
+          "open_at_t0_total": 317,
+          "exact_count": 305,
+          "reconstructed_count": 11,
+          "tainted_excluded_count": 1
+        },
+        "tier_a_clean_count": 4,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 1
+      },
+      "T_eval_2": {
+        "file": "junegunn_fzf_t_eval_2.json",
+        "sha256": "130f5404d1206debb6d65f9d71c0d909c1f7d8b746466e6e4bb3ea0bb8eb4a98",
+        "manifest": {
+          "candidates_discovered": 330,
+          "closed_before_t0_filtered": 5,
+          "open_at_t0_total": 325,
+          "exact_count": 316,
+          "reconstructed_count": 9,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 4,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_3": {
+        "file": "junegunn_fzf_t_eval_3.json",
+        "sha256": "1746ce60016b823b3f5b931f53bf4e0e22906669561f5e511d7df8a415fc8a4e",
+        "manifest": {
+          "candidates_discovered": 325,
+          "closed_before_t0_filtered": 1,
+          "open_at_t0_total": 324,
+          "exact_count": 318,
+          "reconstructed_count": 6,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 5,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_4": {
+        "file": "junegunn_fzf_t_eval_4.json",
+        "sha256": "148b1e78acdd0b761ad294d338899c981100d8be3f8f53f20af723b2cfd06dfd",
+        "manifest": {
+          "candidates_discovered": 326,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 326,
+          "exact_count": 324,
+          "reconstructed_count": 2,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 1,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_5": {
+        "file": "junegunn_fzf_t_eval_5.json",
+        "sha256": "84f9dd14f3a02b0cc931aa14e4cca63528ed2c9c8bdf278678bfcaae41dab4a8",
+        "manifest": {
+          "candidates_discovered": 328,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 328,
+          "exact_count": 326,
+          "reconstructed_count": 2,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 0,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_6": {
+        "file": "junegunn_fzf_t_eval_6.json",
+        "sha256": "ff5caae4b7280539d21cc6a679c1154b21a3839aa9a51a583a73dd8d884b7e64",
+        "manifest": {
+          "candidates_discovered": 335,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 335,
+          "exact_count": 330,
+          "reconstructed_count": 5,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 2,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      }
+    },
+    "ratatui/ratatui": {
+      "T_eval_1": {
+        "file": "ratatui_ratatui_t_eval_1.json",
+        "sha256": "1c448475bd8cfe54dd8f625dc76c40d82be637e6bbcacb5922c50742f0efc20a",
+        "manifest": {
+          "candidates_discovered": 182,
+          "closed_before_t0_filtered": 1,
+          "open_at_t0_total": 181,
+          "exact_count": 141,
+          "reconstructed_count": 40,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 4,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_2": {
+        "file": "ratatui_ratatui_t_eval_2.json",
+        "sha256": "8842dc0768e2291e82413a566735698c46e0b603c593e9fb2c8373ed3e2ee954",
+        "manifest": {
+          "candidates_discovered": 185,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 185,
+          "exact_count": 144,
+          "reconstructed_count": 41,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 8,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_3": {
+        "file": "ratatui_ratatui_t_eval_3.json",
+        "sha256": "3c3dee2d350fcd97b26cac290abeda3f20852d1075f1335182a8d06665f921a1",
+        "manifest": {
+          "candidates_discovered": 195,
+          "closed_before_t0_filtered": 7,
+          "open_at_t0_total": 188,
+          "exact_count": 146,
+          "reconstructed_count": 42,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 9,
+        "tier_b_only_count": 1,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_4": {
+        "file": "ratatui_ratatui_t_eval_4.json",
+        "sha256": "732f11ba8d6e69d88a08247298af148466a705c9c222c6635592149a4db359ab",
+        "manifest": {
+          "candidates_discovered": 215,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 215,
+          "exact_count": 146,
+          "reconstructed_count": 69,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 33,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_5": {
+        "file": "ratatui_ratatui_t_eval_5.json",
+        "sha256": "324a96e3e868df186cf8e042c08d7afb97b54657381f2db56eec8625aa1559ec",
+        "manifest": {
+          "candidates_discovered": 209,
+          "closed_before_t0_filtered": 6,
+          "open_at_t0_total": 203,
+          "exact_count": 148,
+          "reconstructed_count": 55,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 18,
+        "tier_b_only_count": 0,
+        "tier_a_tainted_count": 0
+      },
+      "T_eval_6": {
+        "file": "ratatui_ratatui_t_eval_6.json",
+        "sha256": "a9c68d5ddb6a9b6941530de93b56ad3ca3497e416d358cf89c460b807aa12306",
+        "manifest": {
+          "candidates_discovered": 203,
+          "closed_before_t0_filtered": 0,
+          "open_at_t0_total": 203,
+          "exact_count": 153,
+          "reconstructed_count": 50,
+          "tainted_excluded_count": 0
+        },
+        "tier_a_clean_count": 30,
+        "tier_b_only_count": 1,
+        "tier_a_tainted_count": 0
+      }
+    }
+  }
+}

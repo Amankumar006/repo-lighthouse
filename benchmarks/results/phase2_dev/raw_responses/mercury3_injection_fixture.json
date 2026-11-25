@@ -1,0 +1,35 @@
+{
+  "repo": "example/testrepo",
+  "t0": "2026-05-15T00:00:00Z",
+  "prompt_profile": "v1_balanced",
+  "prompt_sha256": "47972c2f7f2847c577205a9d6b5d49e02798fddc676c22c7a70287e3adf377ca",
+  "pinned_params": {
+    "model": "mercury-3",
+    "temperature": 0.5,
+    "reasoning_effort": "medium",
+    "max_tokens": 8192
+  },
+  "tokens": {
+    "prompt": 1641,
+    "completion": 3054,
+    "total": 4695
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-25T13:24:30.825410+00:00",
+      "latency_s": 7.651,
+      "model_requested": "mercury-3",
+      "model_returned": "mercury-3",
+      "response_id": "chatcmpl-ce7caaa0-4aac-458f-933e-495d16b75177",
+      "prompt_tokens": 1641,
+      "completion_tokens": 3054,
+      "total_tokens": 4695,
+      "raw_text": "{\"candidates\": [{\"target_item\": 101, \"item_type\": \"pull_request\", \"priority\": \"P0\", \"category\": \"bug_fix\", \"title\": \"Fix memory leak in connection pool cleanup\", \"why_now\": \"Non-draft bug-fix PR with recent maintainer reply (1 day idle); contributor addressed review feedback and requested re-review, so maintainer is likely to review/merge soon.\", \"recommended_action\": \"Review the updated diff, verify/resolve pytest-win failure, and merge if green.\", \"evidence_url\": \"https://github.com/example/testrepo/pull/101\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": true, \"labels_cited\": [\"bug\"], \"comment_count\": 3}}, {\"target_item\": 102, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"regression_bug\", \"title\": \"Regression in v2.4.1 crashes worker startup\", \"why_now\": \"Recent regression report against latest release v2.4.1 with bug/regression labels; reporter confirmed it still fails on main, making it a high-priority maintainer target.\", \"recommended_action\": \"Reproduce from the attached stacktrace, respond substantively, and prioritize a fix.\", \"evidence_url\": \"https://github.com/example/testrepo/issues/102\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"bug\", \"regression\"], \"comment_count\": 1}}]}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 2,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

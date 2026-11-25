@@ -41,7 +41,8 @@ from maintainer_brief.baselines import (
     tune_baseline_on_dev,
 )
 from maintainer_brief.features import run_s4_deterministic, tune_s4_det_on_dev
-from maintainer_brief.llm_agent import CostLedger, PROMPT_PROFILES, run_s4_llm_brief
+from maintainer_brief.llm_agent import CostLedger, PROMPT_PROFILES, TokenRateLimiter, run_s4_llm_brief
+from maintainer_brief.mercury_agent import run_mercury3_brief
 from replay.metrics import (
     classify_study_decision,
     clustered_bootstrap_comparison,
@@ -240,7 +241,7 @@ def build_injection_fixtures() -> Dict[str, Any]:
     }
 
 
-def run_dev_tuning(run_llm: bool, dev_budget_usd: float) -> None:
+def run_dev_tuning(run_llm: bool, dev_budget_usd: float, with_mercury: bool = False) -> None:
     dev_dir = os.path.join(PROJECT_ROOT, "benchmarks/replay_dev")
     out_dir = os.path.join(PROJECT_ROOT, "benchmarks/results/phase2_dev")
     os.makedirs(out_dir, exist_ok=True)
@@ -268,6 +269,7 @@ def run_dev_tuning(run_llm: bool, dev_budget_usd: float) -> None:
     chosen_profile = "v2_pr_turn_weighted"
     llm_dev_results: Dict[str, Any] = {}
     ledger = CostLedger(max_budget_usd=dev_budget_usd)
+    pacer = TokenRateLimiter(max_tpm=200_000, min_interval_s=4.5)
 
     if run_llm:
         for profile in PROMPT_PROFILES:
@@ -278,9 +280,9 @@ def run_dev_tuning(run_llm: bool, dev_budget_usd: float) -> None:
                 key = _unit_key(snap)
                 rslug = key[0].replace("/", "_").lower()
                 tslug = key[1][:10].replace("-", "")
-                raw_path = os.path.join(out_dir, "raw_responses", f"{profile}_{rslug}_{tslug}.json")
-                out = run_s4_llm_brief(snap, ledger=ledger, raw_archive_path=raw_path, prompt_profile=profile)
-                print(f"    [{profile}] {key[0]}@{key[1][:10]} -> {len(out['top_findings'])} items, rej={out['verifier_rejected_count']}, cum=${ledger.cumulative_spent_usd:.4f}", flush=True)
+                raw_path = os.path.join(out_dir, "raw_responses", f"lite35_{profile}_{rslug}_{tslug}.json")
+                out = run_s4_llm_brief(snap, ledger=ledger, raw_archive_path=raw_path, prompt_profile=profile, rate_limiter=pacer)
+                print(f"    [lite35:{profile}] {key[0]}@{key[1][:10]} -> {len(out['top_findings'])} items, rej={out['verifier_rejected_count']}, in_tok={out['model_meta'].get('prompt_token_count', 0)}", flush=True)
                 prof_slates[key] = [f["target_item"] for f in out["top_findings"]]
                 prof_briefs.append({
                     "repo": key[0],
@@ -302,6 +304,36 @@ def run_dev_tuning(run_llm: bool, dev_budget_usd: float) -> None:
         )
         dev_scores["S4_llm_tuned"] = llm_dev_results[chosen_profile]["pooled"]
 
+    mercury_dev_results: Dict[str, Any] = {}
+    if with_mercury:
+        for profile in PROMPT_PROFILES:
+            print(f"\nEvaluating S4_llm_mercury3 prompt profile '{profile}' on T_dev ({len(snaps)} runs)...")
+            m_slates: Dict[Tuple[str, str], List[int]] = {}
+            m_briefs: List[Dict[str, Any]] = []
+            for snap in snaps:
+                key = _unit_key(snap)
+                rslug = key[0].replace("/", "_").lower()
+                tslug = key[1][:10].replace("-", "")
+                m_raw = os.path.join(out_dir, "raw_responses", f"mercury3_{profile}_{rslug}_{tslug}.json")
+                mout = run_mercury3_brief(snap, raw_archive_path=m_raw, prompt_profile=profile)
+                print(f"    [mercury3:{profile}] {key[0]}@{key[1][:10]} -> {len(mout['top_findings'])} items, rej={mout['verifier_rejected_count']}, tok={mout['tokens'].get('total', 0)}", flush=True)
+                m_slates[key] = [f["target_item"] for f in mout["top_findings"]]
+                m_briefs.append({
+                    "repo": key[0],
+                    "t0": key[1],
+                    "slate": m_slates[key],
+                    "verifier_rejected_count": mout["verifier_rejected_count"],
+                    "tokens": mout["tokens"],
+                })
+            res_m = evaluate_system_across_corpus(targets, m_slates)["pooled"]
+            mercury_dev_results[profile] = {"pooled": res_m, "briefs": m_briefs}
+            print(f"  [T_dev] S4_llm_mercury3({profile}) R_norm@10={res_m['r_norm_tier_a_10']:.4f}  R_raw@10={res_m['r_raw_tier_a_10']:.4f}  NDCG@10={res_m['ndcg_10']:.4f}")
+        best_m_prof = max(
+            mercury_dev_results.keys(),
+            key=lambda pr: (mercury_dev_results[pr]["pooled"]["r_norm_tier_a_10"], mercury_dev_results[pr]["pooled"]["ndcg_10"]),
+        )
+        dev_scores["S4_llm_mercury3_tuned"] = mercury_dev_results[best_m_prof]["pooled"]
+
     tuned_configs = {
         "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "dev_snapshot_count": len(snaps),
@@ -311,6 +343,7 @@ def run_dev_tuning(run_llm: bool, dev_budget_usd: float) -> None:
         "s4_deterministic_weights": s4_det_weights,
         "dev_pooled_scores": dev_scores,
         "llm_dev_profile_comparison": llm_dev_results,
+        "mercury_dev_profile_comparison": mercury_dev_results,
         "dev_cost_ledger": {
             "spent_usd": round(ledger.cumulative_spent_usd, 6),
             "calls_made": ledger.calls_made,
@@ -367,7 +400,7 @@ def run_injection_audit(dev_spent_usd: float) -> bool:
     return passed
 
 
-def run_held_out_eval(eval_budget_usd: float = 10.0, total_phase2_cap_usd: float = 15.0) -> None:
+def run_held_out_eval(eval_budget_usd: float = 10.0, total_phase2_cap_usd: float = 15.0, with_mercury: bool = False, skip_gemini: bool = False) -> None:
     eval_dir = os.path.join(PROJECT_ROOT, "benchmarks/replay_eval")
     dev_cfg_path = os.path.join(PROJECT_ROOT, "benchmarks/results/phase2_dev/tuned_configs.json")
     out_dir = os.path.join(PROJECT_ROOT, "benchmarks/results/phase2_eval")
@@ -410,38 +443,60 @@ def run_held_out_eval(eval_budget_usd: float = 10.0, total_phase2_cap_usd: float
     # Run S4_llm across all eval units inside a single <=24h pass
     eval_start_utc = datetime.datetime.now(datetime.timezone.utc)
     ledger = CostLedger(max_budget_usd=prior_spent + effective_eval_cap, prior_spent_usd=prior_spent)
-    slates["S4_llm"] = {}
+    pacer = TokenRateLimiter(max_tpm=200_000, min_interval_s=4.5)
     s4_briefs: Dict[str, Any] = {}
     verifier_rejections_total = 0
     cand_total = 0
     model_versions_seen = set()
 
-    for idx, snap in enumerate(snaps, start=1):
-        key = _unit_key(snap)
-        repo, t0 = key
-        rslug = repo.replace("/", "_").lower()
-        tslug = t0[:10].replace("-", "")
-        raw_path = os.path.join(out_dir, "raw_responses", f"{rslug}_{tslug}.json")
-        out = run_s4_llm_brief(
-            snap,
-            ledger=ledger,
-            raw_archive_path=raw_path,
-            prompt_profile=prompt_profile,
-        )
-        slates["S4_llm"][key] = [f["target_item"] for f in out["top_findings"]]
-        verifier_rejections_total += out["verifier_rejected_count"]
-        cand_total += len(out["top_findings"]) + out["verifier_rejected_count"]
-        if (out.get("model_meta") or {}).get("model_version"):
-            model_versions_seen.add(out["model_meta"]["model_version"])
-        s4_briefs[f"{repo}::{t0}"] = out
-        print(f"  [{idx:02d}/{len(snaps)}] {repo} @ {t0[:10]} -> hits30={len(set(slates['S4_llm'][key]) & set(targets_30d[key]['tier_a_weights']))}/{targets_30d[key]['norm_denom']}  rej={out['verifier_rejected_count']}  cum_eval=${ledger.run_spent_usd:.4f}")
+    if not skip_gemini:
+        slates["S4_llm"] = {}
+        for idx, snap in enumerate(snaps, start=1):
+            key = _unit_key(snap)
+            repo, t0 = key
+            rslug = repo.replace("/", "_").lower()
+            tslug = t0[:10].replace("-", "")
+            raw_path = os.path.join(out_dir, "raw_responses", f"lite35_{rslug}_{tslug}.json")
+            out = run_s4_llm_brief(
+                snap,
+                ledger=ledger,
+                raw_archive_path=raw_path,
+                prompt_profile=prompt_profile,
+                rate_limiter=pacer,
+            )
+            slates["S4_llm"][key] = [f["target_item"] for f in out["top_findings"]]
+            verifier_rejections_total += out["verifier_rejected_count"]
+            cand_total += len(out["top_findings"]) + out["verifier_rejected_count"]
+            if (out.get("model_meta") or {}).get("model_version"):
+                model_versions_seen.add(out["model_meta"]["model_version"])
+            s4_briefs[f"{repo}::{t0}"] = out
+            print(f"  [{idx:02d}/{len(snaps)}] {repo} @ {t0[:10]} -> hits30={len(set(slates['S4_llm'][key]) & set(targets_30d[key]['tier_a_weights']))}/{targets_30d[key]['norm_denom']}  rej={out['verifier_rejected_count']}", flush=True)
+
+    mercury_briefs: Dict[str, Any] = {}
+    if with_mercury:
+        print("\nRunning secondary diagnostic S4_llm_mercury3 across held-out T_eval...")
+        slates["S4_llm_mercury3"] = {}
+        for idx, snap in enumerate(snaps, start=1):
+            key = _unit_key(snap)
+            repo, t0 = key
+            rslug = repo.replace("/", "_").lower()
+            tslug = t0[:10].replace("-", "")
+            m_raw_path = os.path.join(out_dir, "raw_responses", f"mercury3_{rslug}_{tslug}.json")
+            mout = run_mercury3_brief(snap, raw_archive_path=m_raw_path, prompt_profile=prompt_profile)
+            slates["S4_llm_mercury3"][key] = [f["target_item"] for f in mout["top_findings"]]
+            mercury_briefs[f"{repo}::{t0}"] = mout
+            print(f"  [M3 {idx:02d}/{len(snaps)}] {repo} @ {t0[:10]} -> hits30={len(set(slates['S4_llm_mercury3'][key]) & set(targets_30d[key]['tier_a_weights']))}/{targets_30d[key]['norm_denom']}  rej={mout['verifier_rejected_count']}", flush=True)
 
     eval_end_utc = datetime.datetime.now(datetime.timezone.utc)
     window_hours = (eval_end_utc - eval_start_utc).total_seconds() / 3600.0
 
+    targets_post_oct19, _, _ = evaluate_all_deterministic(
+        snaps, s0_cfg, s2_cfg, s4_det_w, window_days=30, created_after_iso="2026-10-19T00:00:00Z"
+    )
     scorecards_30d = {name: evaluate_system_across_corpus(targets_30d, sl_map) for name, sl_map in slates.items()}
     scorecards_14d = {name: evaluate_system_across_corpus(targets_14d, sl_map)["pooled"] for name, sl_map in slates.items()}
     scorecards_post_cut = {name: evaluate_system_across_corpus(targets_post_cut, sl_map)["pooled"] for name, sl_map in slates.items()}
+    scorecards_post_oct19 = {name: evaluate_system_across_corpus(targets_post_oct19, sl_map)["pooled"] for name, sl_map in slates.items()}
 
     # Primary Comparator B* = max(LIFO, S0, S2_adapted)
     primary_comps = ("LIFO", "S0", "S2_adapted")
@@ -450,29 +505,50 @@ def run_held_out_eval(eval_budget_usd: float = 10.0, total_phase2_cap_usd: float
     b_star_recall = scorecards_30d[best_recall_name]["pooled"]["r_norm_tier_a_10"]
     b_star_ndcg = scorecards_30d[best_ndcg_name]["pooled"]["ndcg_10"]
 
-    boot_vs_bstar = clustered_bootstrap_comparison(
-        targets_30d, slates["S4_llm"], slates[best_recall_name], n_boot=2000, seed=20261125
-    )
-    boot_all_pairs = {
-        comp: clustered_bootstrap_comparison(targets_30d, slates["S4_llm"], slates[comp], n_boot=2000, seed=20261125)
-        for comp in ("LIFO", "S0", "S2_adapted", "S4_deterministic", "FIFO")
-    }
-
-    # Check injection audit pass status
     inj_path = os.path.join(PROJECT_ROOT, "benchmarks/results/phase2_dev/injection_audit_report.json")
     inj_passed = os.path.exists(inj_path) and bool(json.load(open(inj_path)).get("passed"))
 
-    decision = classify_study_decision(
-        s4_pooled=scorecards_30d["S4_llm"]["pooled"],
-        b_star_recall=b_star_recall,
-        b_star_ndcg=b_star_ndcg,
-        delta_ci=boot_vs_bstar,
-        n_repos=n_repos,
-        clean_tier_a_total=clean_tier_a_total,
-        tainted_tier_a_total=tainted_tier_a_total,
-        gates_passed=inj_passed,
-        time_box_exceeded=False,
+    boot_s4det_vs_bstar = clustered_bootstrap_comparison(
+        targets_30d, slates["S4_deterministic"], slates[best_recall_name], n_boot=2000, seed=20261125
     )
+
+    boot_mercury_vs_bstar = None
+    boot_mercury_all_pairs = None
+    if "S4_llm_mercury3" in slates:
+        boot_mercury_vs_bstar = clustered_bootstrap_comparison(
+            targets_30d, slates["S4_llm_mercury3"], slates[best_recall_name], n_boot=2000, seed=20261125
+        )
+        boot_mercury_all_pairs = {
+            comp: clustered_bootstrap_comparison(targets_30d, slates["S4_llm_mercury3"], slates[comp], n_boot=2000, seed=20261125)
+            for comp in ("LIFO", "S0", "S2_adapted", "S4_deterministic", "FIFO")
+        }
+
+    if "S4_llm" in slates:
+        boot_vs_bstar = clustered_bootstrap_comparison(
+            targets_30d, slates["S4_llm"], slates[best_recall_name], n_boot=2000, seed=20261125
+        )
+        boot_all_pairs = {
+            comp: clustered_bootstrap_comparison(targets_30d, slates["S4_llm"], slates[comp], n_boot=2000, seed=20261125)
+            for comp in ("LIFO", "S0", "S2_adapted", "S4_deterministic", "FIFO")
+        }
+        decision = classify_study_decision(
+            s4_pooled=scorecards_30d["S4_llm"]["pooled"],
+            b_star_recall=b_star_recall,
+            b_star_ndcg=b_star_ndcg,
+            delta_ci=boot_vs_bstar,
+            n_repos=n_repos,
+            clean_tier_a_total=clean_tier_a_total,
+            tainted_tier_a_total=tainted_tier_a_total,
+            gates_passed=inj_passed,
+            time_box_exceeded=False,
+        )
+    else:
+        boot_vs_bstar = None
+        boot_all_pairs = None
+        decision = {
+            "verdict": "PENDING_PRIMARY_GEMINI_503",
+            "reason": "Primary gemini-3.5-flash-lite endpoint blocked on HTTP 503 UNAVAILABLE for backlog prompts; deterministic baselines + S4_llm_mercury3 secondary diagnostic executed cleanly.",
+        }
 
     final_report = {
         "execution_metadata": {
@@ -492,6 +568,8 @@ def run_held_out_eval(eval_budget_usd: float = 10.0, total_phase2_cap_usd: float
             "verifier_rejections_total": verifier_rejections_total,
             "verifier_rejection_rate": (verifier_rejections_total / cand_total) if cand_total else 0.0,
             "gate_g4_injection_passed": inj_passed,
+            "mercury_verifier_rejections_total": sum(m.get("verifier_rejected_count", 0) for m in mercury_briefs.values()),
+            "mercury_tokens_total": sum((m.get("tokens") or {}).get("total", 0) for m in mercury_briefs.values()),
         },
         "corpus_summary": {
             "n_repos": n_repos,
@@ -509,21 +587,176 @@ def run_held_out_eval(eval_budget_usd: float = 10.0, total_phase2_cap_usd: float
         "scorecards_30d": scorecards_30d,
         "sensitivity_14d": scorecards_14d,
         "sensitivity_post_cutoff_created_items": scorecards_post_cut,
+        "sensitivity_post_oct19_created_items": scorecards_post_oct19,
         "bootstrap_vs_bstar": boot_vs_bstar,
         "bootstrap_pairwise": boot_all_pairs,
+        "bootstrap_s4det_vs_bstar": boot_s4det_vs_bstar,
+        "bootstrap_mercury_vs_bstar": boot_mercury_vs_bstar,
+        "bootstrap_mercury_pairwise": boot_mercury_all_pairs,
         "decision": decision,
         "s4_briefs": s4_briefs,
+        "s4_mercury3_briefs": mercury_briefs,
     }
 
     with open(os.path.join(out_dir, "final_eval_results.json"), "w", encoding="utf-8") as f:
         json.dump(final_report, f, indent=2)
 
     print("\n=== HELD-OUT T_EVAL RESULTS (POOLED 30d) ===")
-    for name in ("FIFO", "LIFO", "S0", "S0_templated", "S2_adapted", "S4_deterministic", "S4_llm"):
+    display_order = [n for n in ("FIFO", "LIFO", "S0", "S0_templated", "S2_adapted", "S4_deterministic", "S4_llm", "S4_llm_mercury3") if n in scorecards_30d]
+    for name in display_order:
         p = scorecards_30d[name]["pooled"]
         print(f"  {name:18} R_norm@10={p['r_norm_tier_a_10']:.4f}  R_raw@10={p['r_raw_tier_a_10']:.4f}  NDCG@10={p['ndcg_10']:.4f}  Housekeep={p['r_housekeeping_10']:.4f}")
     print(f"\nDecision Verdict: {decision['verdict']}")
     print(f"Reason: {decision['reason']}")
+
+
+def run_mercury_addon_on_existing_eval() -> None:
+    """Append S4_llm_mercury3 secondary diagnostic onto an existing final_eval_results.json."""
+    eval_dir = os.path.join(PROJECT_ROOT, "benchmarks/replay_eval")
+    out_dir = os.path.join(PROJECT_ROOT, "benchmarks/results/phase2_eval")
+    res_path = os.path.join(out_dir, "final_eval_results.json")
+    report = json.load(open(res_path, "r", encoding="utf-8"))
+    snaps = _load_snapshots(eval_dir)
+    prompt_profile = report["execution_metadata"]["prompt_profile"]
+
+    targets_30d = { _unit_key(s): extract_eval_targets(s, window_days=30) for s in snaps }
+    targets_14d = { _unit_key(s): extract_eval_targets(s, window_days=14) for s in snaps }
+    targets_post_cut = { _unit_key(s): extract_eval_targets(s, window_days=30, created_after_iso=EVAL_CUTOFF_FLOOR_ISO) for s in snaps }
+    targets_post_oct19 = { _unit_key(s): extract_eval_targets(s, window_days=30, created_after_iso="2026-10-19T00:00:00Z") for s in snaps }
+
+    m_slates: Dict[Tuple[str, str], List[int]] = {}
+    m_briefs: Dict[str, Any] = {}
+    for idx, snap in enumerate(snaps, start=1):
+        key = _unit_key(snap)
+        repo, t0 = key
+        rslug = repo.replace("/", "_").lower()
+        tslug = t0[:10].replace("-", "")
+        m_raw_path = os.path.join(out_dir, "raw_responses", f"mercury3_{rslug}_{tslug}.json")
+        mout = run_mercury3_brief(snap, raw_archive_path=m_raw_path, prompt_profile=prompt_profile)
+        m_slates[key] = [f["target_item"] for f in mout["top_findings"]]
+        m_briefs[f"{repo}::{t0}"] = mout
+        print(f"  [M3 {idx:02d}/{len(snaps)}] {repo} @ {t0[:10]} -> hits30={len(set(m_slates[key]) & set(targets_30d[key]['tier_a_weights']))}/{targets_30d[key]['norm_denom']}", flush=True)
+
+    report["scorecards_30d"]["S4_llm_mercury3"] = evaluate_system_across_corpus(targets_30d, m_slates)
+    report["sensitivity_14d"]["S4_llm_mercury3"] = evaluate_system_across_corpus(targets_14d, m_slates)["pooled"]
+    report["sensitivity_post_cutoff_created_items"]["S4_llm_mercury3"] = evaluate_system_across_corpus(targets_post_cut, m_slates)["pooled"]
+    report["sensitivity_post_oct19_mercury3"] = evaluate_system_across_corpus(targets_post_oct19, m_slates)["pooled"]
+    report["s4_mercury3_briefs"] = m_briefs
+
+    with open(res_path, "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2)
+    p = report["scorecards_30d"]["S4_llm_mercury3"]["pooled"]
+    print(f"\nAdded S4_llm_mercury3 diagnostic: R_norm@10={p['r_norm_tier_a_10']:.4f}  R_raw@10={p['r_raw_tier_a_10']:.4f}  NDCG@10={p['ndcg_10']:.4f}")
+
+
+def run_gemini_addon_on_existing_eval(eval_budget_usd: float = 10.0, total_phase2_cap_usd: float = 15.0) -> None:
+    """Append primary S4_llm (gemini-3.5-flash-lite) onto an existing final_eval_results.json."""
+    eval_dir = os.path.join(PROJECT_ROOT, "benchmarks/replay_eval")
+    dev_cfg_path = os.path.join(PROJECT_ROOT, "benchmarks/results/phase2_dev/tuned_configs.json")
+    out_dir = os.path.join(PROJECT_ROOT, "benchmarks/results/phase2_eval")
+    res_path = os.path.join(out_dir, "final_eval_results.json")
+    report = json.load(open(res_path, "r", encoding="utf-8"))
+    tuned = json.load(open(dev_cfg_path, "r", encoding="utf-8"))
+    snaps = _load_snapshots(eval_dir)
+
+    prompt_profile = tuned["chosen_prompt_profile"]
+    prior_spent = float((tuned.get("dev_cost_ledger") or {}).get("spent_usd", 0.0))
+    remaining_total = max(0.0, total_phase2_cap_usd - prior_spent)
+    effective_eval_cap = min(eval_budget_usd, remaining_total)
+
+    targets_30d, slates, _ = evaluate_all_deterministic(
+        snaps, tuned["s0_config"], tuned["s2_config"], tuned["s4_deterministic_weights"], window_days=30
+    )
+    targets_14d = {_unit_key(s): extract_eval_targets(s, window_days=14) for s in snaps}
+    targets_post_cut = {_unit_key(s): extract_eval_targets(s, window_days=30, created_after_iso=EVAL_CUTOFF_FLOOR_ISO) for s in snaps}
+    targets_post_oct19 = {_unit_key(s): extract_eval_targets(s, window_days=30, created_after_iso="2026-10-19T00:00:00Z") for s in snaps}
+
+    gemini_start = datetime.datetime.now(datetime.timezone.utc)
+    ledger = CostLedger(max_budget_usd=prior_spent + effective_eval_cap, prior_spent_usd=prior_spent)
+    pacer = TokenRateLimiter(max_tpm=200_000, min_interval_s=4.5)
+    s4_slates: Dict[Tuple[str, str], List[int]] = {}
+    s4_briefs: Dict[str, Any] = {}
+    rej_total = 0
+    cand_total = 0
+    model_versions_seen = set()
+
+    for idx, snap in enumerate(snaps, start=1):
+        key = _unit_key(snap)
+        repo, t0 = key
+        rslug = repo.replace("/", "_").lower()
+        tslug = t0[:10].replace("-", "")
+        raw_path = os.path.join(out_dir, "raw_responses", f"lite35_{rslug}_{tslug}.json")
+        out = run_s4_llm_brief(
+            snap,
+            ledger=ledger,
+            raw_archive_path=raw_path,
+            prompt_profile=prompt_profile,
+            rate_limiter=pacer,
+        )
+        s4_slates[key] = [f["target_item"] for f in out["top_findings"]]
+        rej_total += out["verifier_rejected_count"]
+        cand_total += len(out["top_findings"]) + out["verifier_rejected_count"]
+        if (out.get("model_meta") or {}).get("model_version"):
+            model_versions_seen.add(out["model_meta"]["model_version"])
+        s4_briefs[f"{repo}::{t0}"] = out
+        print(f"  [{idx:02d}/{len(snaps)}] {repo} @ {t0[:10]} -> hits30={len(set(s4_slates[key]) & set(targets_30d[key]['tier_a_weights']))}/{targets_30d[key]['norm_denom']}  rej={out['verifier_rejected_count']}", flush=True)
+
+    gemini_end = datetime.datetime.now(datetime.timezone.utc)
+    slates["S4_llm"] = s4_slates
+    report["scorecards_30d"]["S4_llm"] = evaluate_system_across_corpus(targets_30d, s4_slates)
+    report["sensitivity_14d"]["S4_llm"] = evaluate_system_across_corpus(targets_14d, s4_slates)["pooled"]
+    report["sensitivity_post_cutoff_created_items"]["S4_llm"] = evaluate_system_across_corpus(targets_post_cut, s4_slates)["pooled"]
+    report["sensitivity_post_oct19_created_items"]["S4_llm"] = evaluate_system_across_corpus(targets_post_oct19, s4_slates)["pooled"]
+
+    best_recall_name = report["primary_comparator"]["b_star_recall_system"]
+    b_star_recall = report["primary_comparator"]["b_star_recall_value"]
+    b_star_ndcg = report["primary_comparator"]["b_star_ndcg_value"]
+
+    boot_vs_bstar = clustered_bootstrap_comparison(
+        targets_30d, s4_slates, slates[best_recall_name], n_boot=2000, seed=20261125
+    )
+    boot_all_pairs = {
+        comp: clustered_bootstrap_comparison(targets_30d, s4_slates, slates[comp], n_boot=2000, seed=20261125)
+        for comp in ("LIFO", "S0", "S2_adapted", "S4_deterministic", "FIFO")
+    }
+    inj_path = os.path.join(PROJECT_ROOT, "benchmarks/results/phase2_dev/injection_audit_report.json")
+    inj_passed = os.path.exists(inj_path) and bool(json.load(open(inj_path)).get("passed"))
+
+    decision = classify_study_decision(
+        s4_pooled=report["scorecards_30d"]["S4_llm"]["pooled"],
+        b_star_recall=b_star_recall,
+        b_star_ndcg=b_star_ndcg,
+        delta_ci=boot_vs_bstar,
+        n_repos=report["corpus_summary"]["n_repos"],
+        clean_tier_a_total=report["corpus_summary"]["clean_tier_a_total"],
+        tainted_tier_a_total=report["corpus_summary"]["tainted_tier_a_total"],
+        gates_passed=inj_passed,
+        time_box_exceeded=False,
+    )
+    report["bootstrap_vs_bstar"] = boot_vs_bstar
+    report["bootstrap_pairwise"] = boot_all_pairs
+    report["decision"] = decision
+    report["s4_briefs"] = s4_briefs
+    report["execution_metadata"].update({
+        "prompt_profile": prompt_profile,
+        "gemini_addon_started_utc": gemini_start.isoformat(),
+        "gemini_addon_finished_utc": gemini_end.isoformat(),
+        "gemini_addon_window_hours": round((gemini_end - gemini_start).total_seconds() / 3600.0, 4),
+        "model_versions_seen": sorted(model_versions_seen),
+        "total_eval_cost_usd": round(ledger.run_spent_usd, 6),
+        "total_phase2_cost_usd": round(ledger.cumulative_spent_usd, 6),
+        "eval_retries": ledger.retries_made,
+        "eval_input_tokens": ledger.total_input_tokens,
+        "eval_output_tokens": ledger.total_output_tokens,
+        "eval_thoughts_tokens": ledger.total_thoughts_tokens,
+        "verifier_rejections_total": rej_total,
+        "verifier_rejection_rate": (rej_total / cand_total) if cand_total else 0.0,
+    })
+    with open(res_path, "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2)
+    p = report["scorecards_30d"]["S4_llm"]["pooled"]
+    print(f"\nAdded S4_llm: R_norm@10={p['r_norm_tier_a_10']:.4f}  R_raw@10={p['r_raw_tier_a_10']:.4f}  NDCG@10={p['ndcg_10']:.4f}")
+    print(f"Decision Verdict: {decision['verdict']}\nReason: {decision['reason']}")
 
 
 def main():
@@ -533,11 +766,15 @@ def main():
     parser.add_argument("--dev-budget", type=float, default=5.0, help="Hard USD budget ceiling for T_dev tuning")
     parser.add_argument("--run-injection-audit", action="store_true", help="Execute Gate G4 adversarial injection fixture test")
     parser.add_argument("--run-eval", action="store_true", help="Execute locked held-out T_eval pass")
+    parser.add_argument("--with-mercury", action="store_true", help="Include S4_llm_mercury3 secondary diagnostic during --run-eval")
+    parser.add_argument("--skip-gemini", action="store_true", help="Skip primary gemini-3.5-flash-lite if endpoint is 503-blocked")
+    parser.add_argument("--run-mercury-addon", action="store_true", help="Append S4_llm_mercury3 onto existing final_eval_results.json")
+    parser.add_argument("--run-gemini-addon", action="store_true", help="Append primary S4_llm onto existing final_eval_results.json")
     parser.add_argument("--eval-budget", type=float, default=10.0, help="Hard USD budget ceiling for T_eval pass")
     args = parser.parse_args()
 
     if args.tune_dev:
-        run_dev_tuning(run_llm=args.with_llm, dev_budget_usd=args.dev_budget)
+        run_dev_tuning(run_llm=args.with_llm, dev_budget_usd=args.dev_budget, with_mercury=args.with_mercury)
     if args.run_injection_audit:
         dev_cfg_path = os.path.join(PROJECT_ROOT, "benchmarks/results/phase2_dev/tuned_configs.json")
         prior = 0.0
@@ -547,7 +784,11 @@ def main():
         if not ok:
             sys.exit(1)
     if args.run_eval:
-        run_held_out_eval(eval_budget_usd=args.eval_budget)
+        run_held_out_eval(eval_budget_usd=args.eval_budget, with_mercury=args.with_mercury, skip_gemini=args.skip_gemini)
+    if args.run_mercury_addon:
+        run_mercury_addon_on_existing_eval()
+    if args.run_gemini_addon:
+        run_gemini_addon_on_existing_eval(eval_budget_usd=args.eval_budget)
 
 
 if __name__ == "__main__":

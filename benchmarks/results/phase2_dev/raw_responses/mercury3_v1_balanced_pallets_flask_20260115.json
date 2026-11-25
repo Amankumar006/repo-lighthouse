@@ -1,0 +1,42 @@
+{
+  "repo": "pallets/flask",
+  "t0": "2026-01-15T00:00:00Z",
+  "prompt_profile": "v1_balanced",
+  "prompt_sha256": "9eafd6ecfe8909b26c2a1e1697b5e3d0658619bd335c566d2502d7b10ff5ff69",
+  "pinned_params": {
+    "model": "mercury-3",
+    "temperature": 0.5,
+    "reasoning_effort": "medium",
+    "max_tokens": 32768
+  },
+  "tokens": {
+    "prompt": 9100,
+    "completion": 45049,
+    "total": 54149
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-25T13:37:17.846532+00:00",
+      "latency_s": 35.548,
+      "status": "error",
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-25T13:37:41.684372+00:00",
+      "latency_s": 21.834,
+      "model_requested": "mercury-3",
+      "model_returned": "mercury-3",
+      "response_id": "chatcmpl-552c5d6f-5735-4428-b3da-130495fbb329",
+      "prompt_tokens": 4581,
+      "completion_tokens": 13041,
+      "total_tokens": 17622,
+      "raw_text": "{\"candidates\": [{\"target_item\": 5881, \"item_type\": \"issue\", \"priority\": \"P0\", \"category\": \"docs\", \"title\": \"asgiref fails with gevent patching\", \"why_now\": \"Maintainer davidism commented on 2026-01-07 proposing a new documentation page for gevent usage; issue is the most recently updated item and has active technical discussion with a contributor.\", \"recommended_action\": \"Draft and merge the proposed gevent documentation page, then close this issue as completed.\", \"evidence_url\": \"https://github.com/pallets/flask/issues/5881\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"docs\"], \"comment_count\": 13}}, {\"target_item\": 5804, \"item_type\": \"issue\", \"priority\": \"P0\", \"category\": \"regression\", \"title\": \"3.1.2 regression: `stream_with_context` triggers `teardown_request()` calls before response generation\", \"why_now\": \"Maintainer davidism confirmed on 2025-12-17 that this 3.1.2 regression is expected to be resolved in Flask 3.2.0; core regression issues with maintainer confirmation are prime for fix/closure.\", \"recommended_action\": \"Implement or merge the stream_with_context fix and close the issue as completed when 3.2.0 is released.\", \"evidence_url\": \"https://github.com/pallets/flask/issues/5804\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 8}}, {\"target_item\": 5827, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"docs\", \"title\": \"docs: clarify 415 vs 400 errors for request.json\", \"why_now\": \"PR directly fixes open docs issue #5825, maintainer davidism has already engaged (author thanked him on 2025-12-03), and the author marked it ready for review.\", \"recommended_action\": \"Review and merge the documentation clarification; close #5825.\", \"evidence_url\": \"https://github.com/pallets/flask/pull/5827\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 5}}, {\"target_item\": 5825, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"docs\", \"title\": \"Document 415 on the receiving json section\", \"why_now\": \"Open docs issue with a ready PR (#5827) linked; if that PR is merged this issue will be closed as completed.\", \"recommended_action\": \"Merge #5827 and close this issue as completed.\", \"evidence_url\": \"https://github.com/pallets/flask/issues/5825\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"docs\"], \"comment_count\": 4}}, {\"target_item\": 5865, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"build_tooling\", \"title\": \"Increase required flit_core version to 3.11\", \"why_now\": \"Small, clean packaging fix addressing a build error introduced by Flask 3.1.1's SPDX license metadata; no open questions or conflicts in the thread.\", \"recommended_action\": \"Review and merge the flit_core version bump.\", \"evidence_url\": \"https://github.com/pallets/flask/pull/5865\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}, {\"target_item\": 5808, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"type_annotation\", \"title\": \"fix annotation for select_jinja_autoescape\", \"why_now\": \"Minimal, correct type-annotation fix with no failing CI; contributor has asked twice for maintainer attention, so it is a low-effort merge candidate.\", \"recommended_action\": \"Review and merge the annotation fix.\", \"evidence_url\": \"https://github.com/pallets/flask/pull/5808\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 2}}, {\"target_item\": 5816, \"item_type\": \"issue\", \"priority\": \"P2\", \"category\": \"deprecation\", \"title\": \"deprecate `should_ignore_error`\", \"why_now\": \"Maintainer-authored deprecation task; davidism has already stated it is not for new contributors, suggesting maintainer intends to handle it themselves.\", \"recommended_action\": \"Implement the deprecation in a maintainer PR and close this issue.\", \"evidence_url\": \"https://github.com/pallets/flask/issues/5816\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 4}}, {\"target_item\": 5844, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"tooling\", \"title\": \"pre-commit: Add codespell\", \"why_now\": \"Low-risk developer-tooling PR that adds codespell and fixes typos; maintainers often accept such hygiene changes if CI is clean.\", \"recommended_action\": \"Review and merge if the pre-commit configuration is acceptable.\", \"evidence_url\": \"https://github.com/pallets/flask/pull/5844\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}, {\"target_item\": 5845, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"docs\", \"title\": \"docs: Add explanation of reloader types and terminal output\", \"why_now\": \"Documentation-only PR addressing a common beginner confusion, but it has had no maintainer engagement and may require review before acceptance.\", \"recommended_action\": \"Review the reloader docs for accuracy and merge or request changes.\", \"evidence_url\": \"https://github.com/pallets/flask/pull/5845\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}, {\"target_item\": 5835, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"docs_deployment\", \"title\": \"Add Seenode deployment instructions to documentation\", \"why_now\": \"Deployment-provider documentation PR; it is the oldest open item and may receive a maintainer decision, though acceptance is less certain.\", \"recommended_action\": \"Evaluate whether to include the provider and merge or close accordingly.\", \"evidence_url\": \"https://github.com/pallets/flask/pull/5835\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}]}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

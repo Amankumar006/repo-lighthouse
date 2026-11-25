@@ -310,3 +310,27 @@ Prior to ratifying Amendment 4, the following steps occurred strictly under froz
   - `max_output_tokens`: `8192`
   - `search_grounding`: `False`
   - Explicit outer retry logging (`http_options` SDK internal retries set to `attempts=1` so all retries, wait backoff, and costs are logged transparently in `raw_responses/` up to `max_retries=3` with byte-identical prompts).
+
+---
+
+### Amendment 5: Primary Free-Tier Switch (`gemini-3.5-flash-lite`) & Secondary Unverified-Cutoff Diagnostic (`mercury-3`)
+**Date Registered:** November 25, 2026 (`2026-11-25T18:33:00+05:30` / `2026-11-25T13:03:00Z`)  
+**Status:** RATIFIED & LOCKED (Prior to Any `gemini-3.5-flash-lite` Tuning, `mercury-3` Run, `T_eval` Collection, or `T_eval` Execution)  
+**Author:** Aman Kumar
+
+#### 1. Disclosure of Pre-Existing Artifacts & Zero `T_eval` Exposure
+Prior to ratifying Amendment 5 (committed baseline `8d5c807`):
+1. Under Amendment 4 (`gemini-3.6-flash`), Gate G4 adversarial injection audit passed (`6/6`, `$0.012748`), and `14` of `19` non-empty `T_dev` snapshots completed for `v1_balanced` (`$1.408834`; `R_norm@10 = 0.5812` vs `S2_adapted = 0.5983` and `S4_deterministic = 0.6154` on that 14-snapshot slice, with `1` mechanical rejection on `Delgan/loguru #1418`).
+2. Call 15 (`ratatui@2026-02-15`) hit `429 RESOURCE_EXHAUSTED` on Google AI Studio Free Tier's `20` RPD limit for `gemini-3.6-flash`, making a single `<= 24h` UTC `60`-call `T_eval` pass impossible without paid billing or switching to a higher-RPD free-tier model.
+3. **Zero `T_eval` snapshots have been collected and zero `T_eval` runs have been executed prior to this Amendment.**
+
+#### 2. Ratified Primary Model (`gemini-3.5-flash-lite`) & Pacing Controls
+* **Primary Decision Model:** `S4_llm` switches the pinned primary model from `"gemini-3.6-flash"` to **`"gemini-3.5-flash-lite"`** (`$0.00` Free Tier, documented `500` RPD / `15` RPM / `250k` TPM):
+  - `model`: **`"gemini-3.5-flash-lite"`** (published knowledge cutoff: **March 2026**, preserving the $\ge 45$-day post-cutoff safety margin for all `T_eval_1..6` windows starting `2026-05-15`)
+  - `temperature`: `0.0`, `thinking_level`: `"MEDIUM"`, `max_output_tokens`: `8192`, `search_grounding`: `False`
+  - **Sliding-Window TPM Pacing:** Enforces a sliding 60-second input budget (`<= 210,000` tokens/min) across consecutive calls so `60` `T_eval` runs complete smoothly inside one $\le 24\text{h}$ UTC pass without Free Tier `250k TPM` saturation.
+  - All Amendment 3 decision thresholds (`R_norm, Tier A@10 >= +0.05` over $B^*$, `CI95_lower > 0.00`, `Delta_NDCG >= 0.00`, safety gates `G1–G4`) govern **`gemini-3.5-flash-lite` vs $B^*$**.
+
+#### 3. Secondary Diagnostic Model (`mercury-3` — Strictly Non-Gating)
+* **Secondary Comparison (`S4_llm_mercury3`):** Run Inception Labs **`mercury-3`** (`https://api.inceptionlabs.ai/v1/chat/completions`, `reasoning_effort="medium"`, `temperature=0.5`, `1M` context, Free Tier `100M` token grant, `1M TPM`) on the identical `T_eval` shared digests strictly as a **descriptive secondary diagnostic** alongside `S4_deterministic`, `S0_templated`, and `FIFO`.
+* **Mandatory Memorization Disclosure:** Because `mercury-3` was released **October 19, 2026** with **no published pre-cutoff training date**, `T_eval_1..6` (`May 15 – Nov 16, 2026`) overlaps its pre-release timeline. Consequently, `S4_llm_mercury3` **cannot establish anti-memorization validity** and **is excluded from triggering `CLEAR WIN (GO)`**. Any post-cutoff `item_created_post_cutoff` sensitivity (`created_at > 2026-10-19`) is reported separately if powered.

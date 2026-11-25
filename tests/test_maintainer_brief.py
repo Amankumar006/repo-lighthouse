@@ -19,6 +19,7 @@ for d in (SRC_DIR, SCRIPTS_DIR):
 from maintainer_brief.baselines import run_fifo, run_lifo, run_s0, run_s0_templated, run_s2_adapted
 from maintainer_brief.features import run_s4_deterministic
 from maintainer_brief.llm_agent import CostLedger, run_s4_llm_brief
+from maintainer_brief.mercury_agent import run_mercury3_brief
 from maintainer_brief.verifier import verify_brief_findings
 from replay.metrics import (
     classify_study_decision,
@@ -175,7 +176,9 @@ def test_baselines_and_s4_llm_mock_ledger():
     out = run_s4_llm_brief(snap, ledger=ledger, call_fn=fake_call)
     assert [f["target_item"] for f in out["top_findings"]] == [1]
     assert ledger.calls_made == 1
-    assert ledger.cumulative_spent_usd > 0
+    assert ledger.cumulative_spent_usd >= 0
+    assert ledger.total_input_tokens == 1000
+    assert ledger.total_thoughts_tokens == 300
 
     # Cost cap enforcement halts loudly
     exhausted = CostLedger(max_budget_usd=0.001, prior_spent_usd=0.001)
@@ -192,3 +195,18 @@ def test_baselines_and_s4_llm_mock_ledger():
     empty_out = run_s4_llm_brief(empty_snap, ledger=ledger, call_fn=fake_call)
     assert empty_out["top_findings"] == []
     assert empty_out["empty_clean_backlog"] is True
+
+    # Mercury 3 secondary wrapper test
+    def fake_mercury(req_body):
+        assert req_body["model"] == "mercury-3"
+        assert req_body["reasoning_effort"] == "medium"
+        return {
+            "id": "m3-1",
+            "model": "mercury-3",
+            "choices": [{"message": {"content": '{"candidates": [{"target_item": 2, "item_type": "issue", "priority": "P1", "category": "bug", "title": "Bug", "why_now": "Labeled bug", "recommended_action": "Triage", "evidence_url": "https://github.com/o/r/issues/2", "cited_facts": {"is_draft": false, "failing_ci": false, "labels_cited": ["bug"], "comment_count": 1}}]}'}}],
+            "usage": {"prompt_tokens": 500, "completion_tokens": 100, "total_tokens": 600},
+        }
+
+    m_out = run_mercury3_brief(snap, call_fn=fake_mercury)
+    assert m_out["system"] == "S4_llm_mercury3"
+    assert [f["target_item"] for f in m_out["top_findings"]] == [2]

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-25T05:11:08.744437+00:00",
+  "generated_at_utc": "2026-11-25T13:53:50.570820+00:00",
   "dev_snapshot_count": 20,
   "chosen_prompt_profile": "v2_pr_turn_weighted",
   "s0_config": {
@@ -97,9 +97,907 @@
       "ndcg_10": 0.6187611105284034,
       "r_housekeeping_10": 0.3684210526315789,
       "active_ndcg_units": 19.0
+    },
+    "S4_llm_mercury3_tuned": {
+      "total_hits_a": 100.0,
+      "total_norm_denom": 156.0,
+      "total_raw_denom": 310.0,
+      "r_norm_tier_a_10": 0.6410256410256411,
+      "r_raw_tier_a_10": 0.3225806451612903,
+      "ndcg_10": 0.6192165126567022,
+      "r_housekeeping_10": 0.3157894736842105,
+      "active_ndcg_units": 19.0
     }
   },
   "llm_dev_profile_comparison": {},
+  "mercury_dev_profile_comparison": {
+    "v1_balanced": {
+      "pooled": {
+        "total_hits_a": 96.0,
+        "total_norm_denom": 156.0,
+        "total_raw_denom": 310.0,
+        "r_norm_tier_a_10": 0.6153846153846154,
+        "r_raw_tier_a_10": 0.3096774193548387,
+        "ndcg_10": 0.6076384899083773,
+        "r_housekeeping_10": 0.15789473684210525,
+        "active_ndcg_units": 19.0
+      },
+      "briefs": [
+        {
+          "repo": "caddyserver/caddy",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            7437,
+            7435,
+            7413,
+            7375,
+            6941,
+            7324,
+            7335,
+            7256,
+            7290,
+            7410
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 99519,
+            "completion": 19727,
+            "total": 119246
+          }
+        },
+        {
+          "repo": "caddyserver/caddy",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            7478,
+            7457,
+            7479,
+            7477,
+            7474,
+            7459,
+            7481,
+            6971,
+            7406,
+            7442
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 106608,
+            "completion": 17058,
+            "total": 123666
+          }
+        },
+        {
+          "repo": "Delgan/loguru",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            1427,
+            1419,
+            1413,
+            1398,
+            1429,
+            633,
+            1417,
+            1414,
+            1384,
+            1207
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 192964,
+            "completion": 51701,
+            "total": 244665
+          }
+        },
+        {
+          "repo": "Delgan/loguru",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            1436,
+            1435,
+            1431,
+            1419,
+            1375,
+            1413,
+            1398,
+            1434,
+            1433,
+            1430
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 96852,
+            "completion": 24026,
+            "total": 120878
+          }
+        },
+        {
+          "repo": "eslint/eslint",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            20432,
+            20423,
+            20434,
+            20431,
+            19643,
+            20425,
+            16555,
+            20419,
+            20355,
+            20410
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 43200,
+            "completion": 18977,
+            "total": 62177
+          }
+        },
+        {
+          "repo": "eslint/eslint",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            20504,
+            20495,
+            20478,
+            20464,
+            20326,
+            19118,
+            20431,
+            20497,
+            20450,
+            19643
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 43511,
+            "completion": 15227,
+            "total": 58738
+          }
+        },
+        {
+          "repo": "fastapi/typer",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            1006,
+            1410,
+            1477,
+            1405,
+            828,
+            1487,
+            1474,
+            459,
+            1475,
+            1476
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 45410,
+            "completion": 14650,
+            "total": 60060
+          }
+        },
+        {
+          "repo": "fastapi/typer",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            459,
+            1526,
+            1410,
+            1006,
+            224,
+            1422,
+            1487,
+            1540,
+            1490,
+            1156
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 45199,
+            "completion": 17694,
+            "total": 62893
+          }
+        },
+        {
+          "repo": "honojs/hono",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            4627,
+            4611,
+            4599,
+            4424,
+            4626,
+            4615,
+            4625,
+            4590,
+            4631,
+            4630
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 162934,
+            "completion": 47753,
+            "total": 210687
+          }
+        },
+        {
+          "repo": "honojs/hono",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            4658,
+            4717,
+            4599,
+            4707,
+            4636,
+            3407,
+            4649,
+            4645,
+            4719,
+            4389
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 81126,
+            "completion": 13407,
+            "total": 94533
+          }
+        },
+        {
+          "repo": "junegunn/fzf",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            4627,
+            4652,
+            4605,
+            4630,
+            4656,
+            4646,
+            4647,
+            4651,
+            4659,
+            4577
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 74331,
+            "completion": 21913,
+            "total": 96244
+          }
+        },
+        {
+          "repo": "junegunn/fzf",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            4672,
+            4679,
+            4661,
+            4592,
+            4630,
+            4677,
+            4656,
+            4651,
+            4647,
+            4258
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 74432,
+            "completion": 18451,
+            "total": 92883
+          }
+        },
+        {
+          "repo": "pallets/flask",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            5881,
+            5804,
+            5827,
+            5825,
+            5865,
+            5808,
+            5816,
+            5844,
+            5845,
+            5835
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 9100,
+            "completion": 45049,
+            "total": 54149
+          }
+        },
+        {
+          "repo": "pallets/flask",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 0,
+            "completion": 0,
+            "total": 0
+          }
+        },
+        {
+          "repo": "ratatui/ratatui",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            2211,
+            2265,
+            2349,
+            1605,
+            2348,
+            2086,
+            2341,
+            2340,
+            2318,
+            2311
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 73345,
+            "completion": 16106,
+            "total": 89451
+          }
+        },
+        {
+          "repo": "ratatui/ratatui",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            2355,
+            2356,
+            2371,
+            2086,
+            2369,
+            2395,
+            2279,
+            2211,
+            2265,
+            1767
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 77632,
+            "completion": 28572,
+            "total": 106204
+          }
+        },
+        {
+          "repo": "remotion-dev/remotion",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            6292,
+            6288,
+            6287,
+            6285,
+            6279,
+            6176,
+            6125,
+            6108,
+            6271,
+            6182
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 23093,
+            "completion": 17300,
+            "total": 40393
+          }
+        },
+        {
+          "repo": "remotion-dev/remotion",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            6507,
+            6498,
+            6516,
+            6452,
+            6493,
+            6515,
+            6510,
+            6321,
+            6322,
+            6508
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 23059,
+            "completion": 21193,
+            "total": 44252
+          }
+        },
+        {
+          "repo": "Textualize/rich",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            3925,
+            3882,
+            3823,
+            3924,
+            3918,
+            3915,
+            3916,
+            3909,
+            3900,
+            3898
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 83952,
+            "completion": 21956,
+            "total": 105908
+          }
+        },
+        {
+          "repo": "Textualize/rich",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            3973,
+            3971,
+            3958,
+            3299,
+            3956,
+            3911,
+            3916,
+            3928,
+            3965,
+            3907
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 146656,
+            "completion": 51725,
+            "total": 198381
+          }
+        }
+      ]
+    },
+    "v2_pr_turn_weighted": {
+      "pooled": {
+        "total_hits_a": 100.0,
+        "total_norm_denom": 156.0,
+        "total_raw_denom": 310.0,
+        "r_norm_tier_a_10": 0.6410256410256411,
+        "r_raw_tier_a_10": 0.3225806451612903,
+        "ndcg_10": 0.6192165126567022,
+        "r_housekeeping_10": 0.3157894736842105,
+        "active_ndcg_units": 19.0
+      },
+      "briefs": [
+        {
+          "repo": "caddyserver/caddy",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            7437,
+            7435,
+            7294,
+            5660,
+            7413,
+            7226,
+            6944,
+            7147,
+            7399,
+            7386
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 199891,
+            "completion": 54602,
+            "total": 254493
+          }
+        },
+        {
+          "repo": "caddyserver/caddy",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            7478,
+            7479,
+            7474,
+            7481,
+            7457,
+            7364,
+            7459,
+            7477,
+            7484,
+            7294
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 104601,
+            "completion": 19033,
+            "total": 123634
+          }
+        },
+        {
+          "repo": "Delgan/loguru",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            1427,
+            1419,
+            1398,
+            1413,
+            1429,
+            1417,
+            633,
+            1207,
+            1405,
+            1384
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 95411,
+            "completion": 21432,
+            "total": 116843
+          }
+        },
+        {
+          "repo": "Delgan/loguru",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            1436,
+            1435,
+            1431,
+            1413,
+            1419,
+            1375,
+            1398,
+            1349,
+            1207,
+            1417
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 96095,
+            "completion": 22885,
+            "total": 118980
+          }
+        },
+        {
+          "repo": "eslint/eslint",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            20432,
+            19643,
+            19563,
+            20431,
+            20423,
+            20355,
+            20425,
+            16555,
+            20419,
+            20411
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 44010,
+            "completion": 21759,
+            "total": 65769
+          }
+        },
+        {
+          "repo": "eslint/eslint",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            20504,
+            20495,
+            20478,
+            20464,
+            20431,
+            19952,
+            20503,
+            19118,
+            20326,
+            20497
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 42672,
+            "completion": 24600,
+            "total": 67272
+          }
+        },
+        {
+          "repo": "fastapi/typer",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            1477,
+            1410,
+            1405,
+            1006,
+            828,
+            1487,
+            1264,
+            1474,
+            1467,
+            459
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 46418,
+            "completion": 12703,
+            "total": 59121
+          }
+        },
+        {
+          "repo": "fastapi/typer",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            1006,
+            224,
+            1526,
+            459,
+            1410,
+            1540,
+            1487,
+            1490,
+            1521,
+            1537
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 45659,
+            "completion": 19871,
+            "total": 65530
+          }
+        },
+        {
+          "repo": "honojs/hono",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            4627,
+            4631,
+            4630,
+            4599,
+            4611,
+            4632,
+            4590,
+            4626,
+            4186,
+            4556
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 163529,
+            "completion": 48286,
+            "total": 211815
+          }
+        },
+        {
+          "repo": "honojs/hono",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            4707,
+            4658,
+            4717,
+            4599,
+            4636,
+            4645,
+            4603,
+            4294,
+            3407,
+            4389
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 82054,
+            "completion": 11407,
+            "total": 93461
+          }
+        },
+        {
+          "repo": "junegunn/fzf",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            4627,
+            4652,
+            4605,
+            4630,
+            4656,
+            4460,
+            4646,
+            4647,
+            4651,
+            4659
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 74716,
+            "completion": 24871,
+            "total": 99587
+          }
+        },
+        {
+          "repo": "junegunn/fzf",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            4679,
+            4672,
+            4677,
+            4671,
+            4661,
+            4630,
+            4659,
+            4651,
+            4647,
+            4660
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 76160,
+            "completion": 13363,
+            "total": 89523
+          }
+        },
+        {
+          "repo": "pallets/flask",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            5881,
+            5827,
+            5804,
+            5808,
+            5865,
+            5825,
+            5816,
+            5844,
+            5845,
+            5835
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 4584,
+            "completion": 13124,
+            "total": 17708
+          }
+        },
+        {
+          "repo": "pallets/flask",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 0,
+            "completion": 0,
+            "total": 0
+          }
+        },
+        {
+          "repo": "ratatui/ratatui",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            2211,
+            2265,
+            2348,
+            2349,
+            2340,
+            2341,
+            1605,
+            1964,
+            2086,
+            2278
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 74824,
+            "completion": 16236,
+            "total": 91060
+          }
+        },
+        {
+          "repo": "ratatui/ratatui",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            2395,
+            2356,
+            2369,
+            2371,
+            2355,
+            2211,
+            2265,
+            2341,
+            2397,
+            2307
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 78551,
+            "completion": 23247,
+            "total": 101798
+          }
+        },
+        {
+          "repo": "remotion-dev/remotion",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            6292,
+            6288,
+            6285,
+            6287,
+            6279,
+            6125,
+            6176,
+            6108,
+            5913,
+            6271
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 23690,
+            "completion": 10915,
+            "total": 34605
+          }
+        },
+        {
+          "repo": "remotion-dev/remotion",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            6507,
+            6516,
+            6498,
+            6321,
+            6322,
+            6515,
+            6510,
+            6493,
+            6512,
+            6508
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 23561,
+            "completion": 14181,
+            "total": 37742
+          }
+        },
+        {
+          "repo": "Textualize/rich",
+          "t0": "2026-01-15T00:00:00Z",
+          "slate": [
+            3924,
+            3925,
+            3918,
+            3882,
+            3845,
+            3823,
+            3927,
+            3916,
+            3915,
+            3914
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 83330,
+            "completion": 26961,
+            "total": 110291
+          }
+        },
+        {
+          "repo": "Textualize/rich",
+          "t0": "2026-02-15T00:00:00Z",
+          "slate": [
+            3973,
+            3971,
+            3958,
+            3965,
+            3967,
+            3956,
+            3957,
+            3966,
+            3960,
+            3299
+          ],
+          "verifier_rejected_count": 0,
+          "tokens": {
+            "prompt": 74009,
+            "completion": 18758,
+            "total": 92767
+          }
+        }
+      ]
+    }
+  },
   "dev_cost_ledger": {
     "spent_usd": 0.0,
     "calls_made": 0,

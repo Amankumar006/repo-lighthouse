@@ -1,11 +1,12 @@
 """
-S4_llm Maintainer Brief Agent pinned strictly to Protocol Amendments 3 & 4:
-- Model: gemini-3.6-flash (March 2026 knowledge cutoff, Amendment 4 availability switch)
+S4_llm Maintainer Brief Agent pinned strictly to Protocol Amendment 5:
+- Primary Model: gemini-3.5-flash-lite (March 2026 cutoff, Free Tier ~500 RPD / 250k TPM)
 - temperature=0.0, thinking_level=MEDIUM, max_output_tokens=8192, search_grounding=False
-- 120k input token cap (deterministic fallback shrink if needed)
-- Explicit cost ledger, byte-identical transient retries only, full raw payload archival
+- 120k input token cap (deterministic fallback shrink if needed) + sliding 200k TPM pacer
+- Explicit token/cost ledger, byte-identical transient retries only, full raw payload archival
 """
 
+import collections
 import dataclasses
 import datetime
 import hashlib
@@ -13,7 +14,7 @@ import json
 import os
 import re
 import time
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Deque, Dict, List, Optional, Tuple
 
 from google import genai
 from google.genai import types
@@ -24,14 +25,15 @@ from replay.models import MAX_BODY_CHARS_FALLBACK, MAX_COMMENTS_FALLBACK, MAX_PR
 from replay.reconstructor import apply_shared_input_digest, parse_ts
 
 
-PINNED_MODEL = "gemini-3.6-flash"
+PINNED_MODEL = "gemini-3.5-flash-lite"
 PINNED_TEMPERATURE = 0.0
 PINNED_THINKING_LEVEL = "MEDIUM"
 PINNED_MAX_OUTPUT_TOKENS = 8192
 PINNED_SEARCH_GROUNDING = False
 
-INPUT_PRICE_PER_M = 0.75
-OUTPUT_PRICE_PER_M = 3.75  # Applies to candidates + thinking tokens per Amendment 3/4
+# Free Tier per Amendment 5 ($0.00 actual spend; token counts tracked in full)
+INPUT_PRICE_PER_M = 0.0
+OUTPUT_PRICE_PER_M = 0.0
 
 
 DEFAULT_SYSTEM_INSTRUCTION = """You are a senior open-source repository triage analyst predicting maintainer triage activity.
@@ -66,7 +68,7 @@ Return ONLY a valid JSON object matching this exact schema:
         "is_draft": <bool>,
         "failing_ci": <bool>,
         "labels_cited": ["<exact label>", ...],
-        "comment_count": <int matching total_comment_count_at_t0>
+        "comment_count": <int EXACTLY equal to field cc (total_comment_count_at_t0), NOT len(th)>
       }
     }
   ]
@@ -148,6 +150,34 @@ def _build_config() -> types.GenerateContentConfig:
     )
 
 
+class TokenRateLimiter:
+    """Sliding 62-second TPM & RPM pacer to prevent Free Tier 250k TPM / 15 RPM bursts."""
+
+    def __init__(self, max_tpm: int = 200_000, min_interval_s: float = 4.5, window_s: float = 62.0):
+        self.max_tpm = max_tpm
+        self.min_interval_s = min_interval_s
+        self.window_s = window_s
+        self._events: Deque[Tuple[float, int]] = collections.deque()
+        self._last_call_ts: float = 0.0
+
+    def wait_if_needed(self, est_tokens: int) -> None:
+        now = time.monotonic()
+        if self._last_call_ts > 0 and (now - self._last_call_ts) < self.min_interval_s:
+            time.sleep(self.min_interval_s - (now - self._last_call_ts))
+
+        while True:
+            now = time.monotonic()
+            while self._events and (now - self._events[0][0]) >= self.window_s:
+                self._events.popleft()
+            used = sum(tok for _, tok in self._events)
+            if not self._events or used + est_tokens <= self.max_tpm:
+                self._events.append((now, est_tokens))
+                self._last_call_ts = now
+                return
+            sleep_for = max(1.0, self.window_s - (now - self._events[0][0]) + 0.5)
+            time.sleep(sleep_for)
+
+
 def run_s4_llm_brief(
     snapshot_payload: Dict[str, Any],
     ledger: CostLedger,
@@ -155,11 +185,12 @@ def run_s4_llm_brief(
     prompt_profile: str = "v1_balanced",
     client: Optional[genai.Client] = None,
     call_fn: Optional[Callable[[str, types.GenerateContentConfig], Any]] = None,
+    rate_limiter: Optional[TokenRateLimiter] = None,
     max_retries: int = 3,
     k: int = 10,
 ) -> Dict[str, Any]:
     """
-    Execute pinned `gemini-3.6-flash` Maintainer Brief on one historical snapshot,
+    Execute pinned `gemini-3.5-flash-lite` Maintainer Brief on one historical snapshot,
     verifying every candidate strictly against `clean_open_items`.
     """
     ledger.assert_under_cap()
@@ -237,8 +268,11 @@ def run_s4_llm_brief(
     total_call_cost = 0.0
     final_meta: Dict[str, Any] = {}
 
+    est_req_tokens = max(1000, (len(DEFAULT_SYSTEM_INSTRUCTION) + len(user_payload_str)) // 3)
     for attempt in range(max_retries + 1):
         ledger.assert_under_cap()
+        if call_fn is None and rate_limiter is not None:
+            rate_limiter.wait_if_needed(est_req_tokens)
         t_start = time.monotonic()
         try:
             if call_fn is not None:
@@ -295,7 +329,13 @@ def run_s4_llm_brief(
                 "error": last_err,
             })
             if attempt < max_retries:
-                time.sleep(2.0 * (2 ** attempt))
+                # Fail immediately on multi-hour daily quota exhaustion rather than stalling
+                if "PerDay" in last_err or ("FreeTier" in last_err and "retry in" in last_err and "h" in last_err.split("retry in")[-1][:8]):
+                    break
+                if any(tok in last_err for tok in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE", "502", "504")):
+                    time.sleep(min(62.0, 12.0 * (2 ** attempt)))
+                else:
+                    time.sleep(2.0 * (2 ** attempt))
                 continue
             if raw_archive_path:
                 os.makedirs(os.path.dirname(os.path.abspath(raw_archive_path)), exist_ok=True)

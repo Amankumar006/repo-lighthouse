@@ -2,7 +2,7 @@
 
 This registry tracks **every file** in `repo-lighthouse`, documenting its path, categorization, purpose, read/write permissions for agents, and cryptographic integrity.
 
-**Last Updated:** 2026-11-25 (Updated for Amendment 4, `T_dev` Tuning & Gate G4 Pass)  
+**Last Updated:** 2026-11-25 (Updated for Amendment 5 Pre-Eval Freeze, `mercury-3` Dev Tuning & 60 `T_eval` Collection)  
 **Integrity Policy:** Files marked `LOCKED` must never be modified by agents during benchmark runs.
 
 ---
@@ -60,9 +60,10 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 | **`benchmarks/research/nov24_reconstruction_diff.json`** | Validation Data | `READ-ONLY` | Differential validation output reconstructing Nov 24 $T_0$ (`306/306` exact/reconstructed pass) | Collector Verification |
 | **`benchmarks/research/nov24_reconstruction_diff.md`** | Validation Report | `READ-ONLY` | Summary report of Nov 24 differential gate and resolved schema/pagination bugs | Collector Verification |
 | **`benchmarks/replay_dev/collection_manifest.json`** | Dataset Manifest | `LOCKED (READ-ONLY)` | SHA-256 & Tier A power manifest for `20` collected $T_{\text{dev}}$ snapshots (`310` clean Tier A) | Development Data |
-| **`benchmarks/results/phase2_dev/tuned_configs.json`** | Config Lock | `READ-ONLY` | $T_{\text{dev}}$-tuned configurations for `S0`, `S2_adapted`, and `S4_deterministic` | Calibration |
-| **`benchmarks/results/phase2_dev/injection_audit_report.json`** | Gate Audit | `READ-ONLY` | Live Gate G4 adversarial prompt-injection test report (`PASS`, `6/6` checks) | Safety Assurance |
-| **`benchmarks/results/phase2_dev/t_dev_partial_summary.json`** | Evaluation Output | `READ-ONLY` | Partial $T_{\text{dev}}$ `S4_llm` (`v1_balanced`, 14 runs) scorecard before `20 RPD` quota pause | Calibration |
+| **`benchmarks/replay_eval/collection_manifest.json`** | Dataset Manifest | `LOCKED (READ-ONLY)` | SHA-256 & Tier A power manifest for `60` collected $T_{\text{eval}}$ snapshots (`759` clean Tier A, `1.17%` taint) | Evaluation Data |
+| **`benchmarks/results/phase2_dev/tuned_configs.json`** | Config Lock | `READ-ONLY` | $T_{\text{dev}}$-tuned configurations for `S0`, `S2_adapted`, `S4_deterministic`, and `S4_llm_mercury3` (`v2_pr_turn_weighted`) | Calibration |
+| **`benchmarks/results/phase2_dev/injection_audit_report.json`** | Gate Audit | `READ-ONLY` | Live Gate G4 adversarial prompt-injection test report (`PASS`, `6/6` checks, verified on `gemini-3.5-flash-lite`) | Safety Assurance |
+| **`benchmarks/results/phase2_dev/t_dev_partial_summary.json`** | Evaluation Output | `READ-ONLY` | Partial $T_{\text{dev}}$ `gemini-3.6-flash` (`v1_balanced`, 14 runs) scorecard archived prior to Amendment 5 | Calibration |
 | **`src/replay/__init__.py`** | Source Code | `READ-WRITE` | Package exports for Phase 2 historical replay collector | Collector Package |
 | **`src/replay/models.py`** | Source Code | `READ-WRITE` | Locked $T_{\text{dev}}/T_{\text{eval}}$ schedules, truncation budgets, and bot classifiers | Collector Package |
 | **`src/replay/github_client.py`** | Source Code | `READ-WRITE` | Read-only HTTPS GitHub GraphQL/REST wrapper with mutation guard and retry backoff | Collector Package |
@@ -74,12 +75,13 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 | **`src/maintainer_brief/verifier.py`** | Source Code | `READ-WRITE` | Mechanical grounding & cited-fact verifier checking items against clean digest | Grounding Guard |
 | **`src/maintainer_brief/baselines.py`** | Source Code | `READ-WRITE` | Historical `FIFO`, `LIFO`, tunable `S0`, `S0_templated`, and tunable `S2_adapted` | Baseline Systems |
 | **`src/maintainer_brief/features.py`** | Source Code | `READ-WRITE` | `S4_deterministic` pre-$T_0$ feature extractor & `T_dev` coordinate ascent tuner | Ablation System |
-| **`src/maintainer_brief/llm_agent.py`** | Source Code | `READ-WRITE` | Pinned `gemini-3.6-flash` `S4_llm` brief runner, `120k` token guard, cost & raw log | Primary System |
+| **`src/maintainer_brief/llm_agent.py`** | Source Code | `READ-WRITE` | Pinned `gemini-3.5-flash-lite` primary `S4_llm` runner, `120k` token guard, sliding TPM pacer & raw log | Primary System |
+| **`src/maintainer_brief/mercury_agent.py`** | Source Code | `READ-WRITE` | Secondary diagnostic `mercury-3` wrapper (`reasoning_effort="medium"`, `max_tokens=32768`) & verifier | Secondary Diagnostic |
 | **`src/repokeeper/__init__.py`** | Source Code | `READ-WRITE` | Package init for decoupled RepoKeeper patrol module | Baseline Source |
 | **`src/repokeeper/patrol.py`** | Source Code | `READ-WRITE` | Decoupled `scan_stale_issues`, `scan_ci_failures`, and mutation stub | Baseline Source |
 | **`scripts/snapshot_collector.py`** | Tooling | `READ-WRITE` | Deterministic GitHub API collector and stratified sampler (Nov 24) | Data Engineering |
 | **`scripts/historical_collector.py`** | Tooling | `READ-WRITE` | CLI runner for `--validate-nov24`, `--collect-dev`, and `--collect-eval` | Data Engineering |
-| **`scripts/run_historical_eval.py`** | Tooling | `READ-WRITE` | Phase 2 `--tune-dev`, `--run-injection-audit`, and `--run-eval` CLI orchestrator | Evaluation Runner |
+| **`scripts/run_historical_eval.py`** | Tooling | `READ-WRITE` | Phase 2 `--tune-dev`, `--run-injection-audit`, `--run-eval`, `--with-mercury`, `--run-gemini-addon` runner | Evaluation Runner |
 | **`scripts/s0_baseline.py`** | Tooling | `READ-WRITE` | Deterministic heuristic rule-based maintainer analyzer (S0) | Baseline Systems |
 | **`scripts/s2_repokeeper_runner.py`** | Tooling | `READ-WRITE` | Sandboxed Track A mock runner (`MockGitHubClient`, `freezegun`, circuit breaker) | Baseline Systems |
 | **`scripts/prepare_ground_truth.py`** | Tooling | `READ-WRITE` | Phase 1 synthetic regression generator & Cohen's Kappa calculator | Regression Tooling |

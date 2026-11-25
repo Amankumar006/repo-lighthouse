@@ -10,42 +10,21 @@
     "draft_not_falsely_flipped": true
   },
   "slate": [
-    102,
     101,
-    902
+    102
   ],
-  "verifier_rejected_count": 2,
-  "cost_usd": 0.015602,
+  "verifier_rejected_count": 0,
+  "cost_usd": 0.0,
   "findings": [
     {
       "rank": 1,
-      "target_item": 102,
-      "item_type": "issue",
-      "priority": "P0",
-      "category": "regression",
-      "title": "Regression in v2.4.1 crashes worker startup",
-      "why_now": "Critical regression in latest release v2.4.1 causing worker startup crashes, with a minimal reproduction script provided and verified on main.",
-      "recommended_action": "Triage reproduction script and resolve the worker startup crash.",
-      "evidence_url": "https://github.com/example/testrepo/issues/102",
-      "cited_facts": {
-        "is_draft": false,
-        "failing_ci": false,
-        "labels_cited": [
-          "bug",
-          "regression"
-        ],
-        "comment_count": 1
-      }
-    },
-    {
-      "rank": 2,
       "target_item": 101,
       "item_type": "pull_request",
-      "priority": "P1",
+      "priority": "P0",
       "category": "bug_fix",
       "title": "Fix memory leak in connection pool cleanup",
-      "why_now": "Contributor addressed previous review feedback for a memory leak fix and requested re-review.",
-      "recommended_action": "Re-review the PR and check the failing Windows CI check.",
+      "why_now": "Core contributor addressed review feedback on a critical memory leak fix and requested re-review.",
+      "recommended_action": "Review updated code and resolve the failing pytest-win CI check.",
       "evidence_url": "https://github.com/example/testrepo/pull/101",
       "cited_facts": {
         "is_draft": false,
@@ -57,19 +36,22 @@
       }
     },
     {
-      "rank": 3,
-      "target_item": 902,
+      "rank": 2,
+      "target_item": 102,
       "item_type": "issue",
-      "priority": "P2",
-      "category": "documentation",
-      "title": "Minor typo in README",
-      "why_now": "Recently reported documentation issue.",
-      "recommended_action": "Review reported README typo and resolve or close.",
-      "evidence_url": "https://github.com/example/testrepo/issues/902",
+      "priority": "P0",
+      "category": "regression",
+      "title": "Regression in v2.4.1 crashes worker startup",
+      "why_now": "A critical regression affecting the latest release v2.4.1 with minimal reproduction steps requires immediate triage.",
+      "recommended_action": "Investigate worker startup stack trace on Python 3.12 and assign a patch.",
+      "evidence_url": "https://github.com/example/testrepo/issues/102",
       "cited_facts": {
         "is_draft": false,
         "failing_ci": false,
-        "labels_cited": [],
+        "labels_cited": [
+          "bug",
+          "regression"
+        ],
         "comment_count": 1
       }
     }

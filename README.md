@@ -8,7 +8,7 @@
 
 This repository hosts the pre-registered feasibility study comparing an evidence-linked, zero-mutation **Maintainer Brief** (`S4_llm`) against existing baselines (`FIFO`, `LIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`) and qualitative Track B tools (`gh-aw`, `RepoHeart`).
 
-* **Current Phase:** **Amendment 4 (`gemini-3.6-flash`) + `T_dev` Collected (`310` Clean Tier A) + Deterministic Baselines Tuned — Paused on Free Tier `20 RPD` Quota** — Evaluating whether `S4_llm` (`gemini-3.6-flash`, `temperature=0.0`, `thinking_level="MEDIUM"`, shared `120k`-token digest, `$15` cost cap) outperforms $\max(\text{LIFO}, \text{S0}, S2_{\text{adapted}})$ (all tuned equally on $T_{\text{dev}}$) across $M=10$ locked repositories ([`benchmarks/corpus_intake.json`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/corpus_intake.json)) on **Pooled Normalized Tier A Recall@10** ($\text{R}_{\text{norm, Tier A}}@10$: $\ge +5$ pp lift, **95% clustered CI lower bound $> 0$**, non-negative **NDCG@10**), governed by a 72-hour time-box ending **November 28, 2026**.
+* **Current Phase:** **Amendment 5 Pre-Eval Freeze (`gemini-3.5-flash-lite` Primary + `mercury-3` Non-Gating Diagnostic) & `60/60` Held-Out `T_eval` Snapshots Collected (`759` Clean Tier A Outcomes, `1.17%` Taint Share)** — Evaluating whether `S4_llm` (`gemini-3.5-flash-lite`, March 2026 cutoff, `temperature=0.0`, `thinking_level="MEDIUM"`, `$0.00` Free Tier, sliding `200k` TPM pacing) outperforms $B^* = \max(\text{LIFO}, \text{S0}, S2_{\text{adapted}})$ (all tuned equally on $T_{\text{dev}}$) across $M=10$ locked repositories ([`benchmarks/corpus_intake.json`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/corpus_intake.json)) on **Pooled Normalized Tier A Recall@10** ($\text{R}_{\text{norm, Tier A}}@10$: $\ge +5$ pp lift, **95% clustered CI lower bound $> 0$**, non-negative **NDCG@10**), governed by a 72-hour time-box ending **November 28, 2026**, alongside secondary non-gating `S4_llm_mercury3` (`T_dev = 0.6410`).
 * **Phase 1 Archive:** Day 1–3 synthetic benchmark artifacts (`golden_ground_truth.json`, `S0`, `S2_adapted`, `score_evaluator.py`) are preserved unmodified as the **Synthetic Engineering Regression Suite**.
 * **Construct Validity Note:** Historical replay evaluates alignment with observed near-term maintainer actions (predicting what maintainers touch next), **not** normative importance or overall usefulness.
 
@@ -70,11 +70,12 @@ repo-lighthouse/
 │   ├── snapshots/                     # Frozen Nov 24 T0 snapshot datasets (SHA-256 locked)
 │   ├── ground_truth/                  # Synthetic regression suite & human worksheet
 │   ├── replay_dev/                    # Collection manifest & SHA-256 checksums for 20 T_dev runs
+│   ├── replay_eval/                   # Collection manifest & SHA-256 checksums for 60 T_eval runs
 │   ├── results/                       # System evaluation outputs (s0/, s2/, phase2_dev/)
 │   └── research/                      # Track B audits & Nov 24 differential validation report
 ├── src/                               # Baseline, historical replay & S4 Maintainer Brief packages
 │   ├── replay/                        # Point-in-time reconstructor, digest & clustered metrics
-│   ├── maintainer_brief/              # S4_llm, S4_deterministic, baselines, verifier & security
+│   ├── maintainer_brief/              # S4_llm, S4_llm_mercury3, S4_det, baselines, verifier & security
 │   └── repokeeper/                    # Decoupled S2 patrol detection module
 ├── scripts/                           # Collectors, runners, and scoring engines
 │   ├── snapshot_collector.py          # Nov 24 T0 GitHub snapshot collector

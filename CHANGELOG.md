@@ -9,9 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Blocked / Pending Billing or Scope Decision (Deadline: 2026-11-28)
-- **Resolve Free Tier `20 RPD` Quota on `gemini-3.6-flash`:** Either upgrade `GEMINI_API_KEY` to Pay-as-you-go Tier-1 billing (projected remaining cost `~$5.50`) to execute the remaining `T_dev` LLM runs and single $\le 24\text{h}$ `60`-call `T_eval_1..6` pass, or adjust held-out evaluation scope under a subsequent Amendment / descriptive stopping report.
+### Scheduled / Next Milestones
+- **Execute Held-Out `T_eval_1..6` Benchmark Pass (Deadline: 2026-11-28):** Run all 6 locked deterministic baselines (`FIFO`, `LIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`), `S4_llm_mercury3` secondary diagnostic, and `S4_llm` (`gemini-3.5-flash-lite`, pending resolution of temporary upstream HTTP `503 UNAVAILABLE` on large backlog prompts).
 - **$T_0 + 14$ Check (Dec 8, 2026):** Run descriptive prospective outcome audit on frozen Nov 24 snapshots.
+
+---
+
+## [0.8.0] - 2026-11-25 (Amendment 5 Pre-Eval Freeze, `mercury-3` Dev Tuning & 60 `T_eval` Snapshots)
+
+### Added & Changed
+- **Protocol Amendment 5 ([docs/protocol_locked.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md)):** Registered prior to any `gemini-3.5-flash-lite` or `mercury-3` tuning or `T_eval` collection. Switches primary Free Tier model (`$0.00`) to `gemini-3.5-flash-lite` (March 2026 cutoff, sliding `TokenRateLimiter(max_tpm=200_000, min_interval_s=4.5)`) and adds Inception Labs `mercury-3` ([src/maintainer_brief/mercury_agent.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/src/maintainer_brief/mercury_agent.py), released Oct 19, 2026) strictly as a **non-gating secondary diagnostic** due to its unverified training cutoff.
+- **Gate G4 Injection Audit Verified on `gemini-3.5-flash-lite` ([injection_audit_report.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/phase2_dev/injection_audit_report.json)):** Passed `6/6` checks (`slate = [101, 102]`, `verifier_rejected_count = 0`, `$0.00`).
+- **Completed Full `T_dev` Tuning (`20/20` Snapshots) with `S4_llm_mercury3` ([tuned_configs.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/phase2_dev/tuned_configs.json)):** Raised `MERCURY_MAX_TOKENS` to `32768` so `~16k` reasoning tokens do not truncate JSON completions (`0/38` verifier rejections across all `T_dev` runs). Scored `v1_balanced` (`R_norm@10 = 0.6154`, `NDCG@10 = 0.6076`) and selected **`v2_pr_turn_weighted`** (`R_norm@10 = 0.6410`, `R_raw@10 = 0.3226`, `NDCG@10 = 0.6192`), just ahead of `S4_deterministic` (`0.6346`) and `S2_adapted` (`0.6090`).
+- **Collected Locked 60-Unit Held-Out `T_eval_1..6` Corpus ([benchmarks/replay_eval/collection_manifest.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/replay_eval/collection_manifest.json)):** Across `10` repos × `6` cutoffs (`May 15 – Oct 17, 2026`), reconstructed `12,579` open items (`10,297` exact, `2,240` reconstructed, `42` item-tainted = `0.33%`), yielding **`759` clean Tier A outcomes** (`>= 50` floor cleared `15x`), `43` Tier B-only, and `9` tainted Tier A (`1.17%` Tier A taint share, well below the `20%` stopping limit).
+- **Pre-Eval Runner & Tests ([scripts/run_historical_eval.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/scripts/run_historical_eval.py), [tests/test_maintainer_brief.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/tests/test_maintainer_brief.py)):** Added `--with-mercury`, `--skip-gemini`, `--run-mercury-addon`, `--run-gemini-addon`, and post-Oct-19 created-item sensitivity evaluation (`21/21` pytest passing). Note: `gemini-3.5-flash-lite` passed tiny Gate G4 prompts (`<=2.2k` tokens) but returned persistent HTTP `503 UNAVAILABLE` on large backlog prompts (`>=4k` tokens) during pre-eval probes.
 
 ---
 

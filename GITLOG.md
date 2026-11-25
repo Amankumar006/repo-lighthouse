@@ -6,6 +6,17 @@ This document tracks all version-controlled milestones, commit history, and bran
 
 ## 📌 Commit History Log
 
+### Commit `8d5c807` (Amendment 4, `T_dev` Tuning, Gate G4 Audit Pass & Quota Pause)
+* **Commit:** `8d5c807`
+* **Date:** 2026-11-25 11:24:00 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `feat(phase2)`
+* **Subject:** ratify Amendment 4 (gemini-3.6-flash), tune baselines on T_dev, pass G4 audit, archive partial dev LLM runs pre-quota
+* **Files Added/Modified:**
+  - `docs/protocol_locked.md` (Amendment 4), `src/maintainer_brief/*`, `scripts/run_historical_eval.py`, `tests/test_maintainer_brief.py`.
+  - `src/replay/{collector,github_client,metrics,reconstructor}.py` + `tests/test_historical_collector.py` (`306/306` Nov 24 diff verified with push/CI taint fixes).
+  - `benchmarks/replay_dev/collection_manifest.json`, `benchmarks/results/phase2_dev/{tuned_configs,injection_audit_report,t_dev_partial_summary}.json`, and `benchmarks/results/phase2_dev/raw_responses/*`.
+
 ### Commit `b0b8890` (Point-in-Time Historical Reconstructor & Nov 24 Diff Gate Pass)
 * **Commit:** `b0b8890`
 * **Date:** 2026-11-25 10:13:20 +0530
