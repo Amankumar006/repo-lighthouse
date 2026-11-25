@@ -286,3 +286,27 @@ To preserve full scientific transparency regarding protocol timing, the exact se
 #### 9. Permanent Protocol Text Freeze & Mandatory Nov 24 Differential Check
 * **Protocol Freeze Rule:** Upon committing this revision and starting historical collector work, the text of `docs/protocol_locked.md` (§§1–9, Amendments 1–3) is **permanently frozen**. Any subsequent methodological change MUST be appended strictly as a **dated, numbered Amendment (`Amendment 4+`)** disclosing what collector/model outputs already exist—never by silently editing §§1–9 or Amendments 1–3.
 * **Collector Acceptance Gate (Nov 24 Differential Validation):** Before collecting `T_dev` or `T_eval`, the historical collector MUST first reconstruct `Delgan/loguru`, `fastapi/typer`, and `pallets/flask` at `2026-11-24T08:31:11Z` and diff every reconstructed open item, label, title, and check-run against the frozen Day 1 snapshots (`benchmarks/snapshots/*_t0.json`) to catch reconstruction bugs against a known-correct baseline.
+
+---
+
+### Amendment 4: Operational Model Pin Switch (`gemini-3.8-flash` $\to$ `gemini-3.6-flash`) Following Persistent HTTP 503 Outage
+**Date Registered:** November 25, 2026 (`2026-11-25T11:09:00+05:30` / `2026-11-25T05:39:00Z`)  
+**Status:** RATIFIED & LOCKED (Prior to Any `S4_llm` Tuning Run, Any `T_eval` Snapshot Collection, or Any `T_eval` Execution)  
+**Author:** Aman Kumar
+
+#### 1. Disclosure of Pre-Existing Artifacts & Zero `T_eval` Exposure
+Prior to ratifying Amendment 4, the following steps occurred strictly under frozen Amendment 3:
+1. Committed verified historical collector at `b0b8890` (`Nov 24 diff gate: 306/306 PASS` across `Delgan/loguru`, `fastapi/typer`, and `pallets/flask`) and fixed rebased force-push SHA resolution, post-`T0` close-workflow CI filtering, and `userContentEdits` pagination (`17/17` unit tests, Nov 24 diff re-verified `306/306 PASS`).
+2. Collected the `20` `T_dev` snapshots (`2026-01-15` & `2026-02-15`: `3,937` open items, `17` tainted = `0.43%`, `310` clean Tier A outcomes vs `4` tainted = `1.27%` Tier A taint share).
+3. Tuned `S0`, `S2_adapted`, and `S4_deterministic` strictly on `T_dev` (`R_norm@10`: `FIFO=0.0769`, `LIFO=0.5641`, `S0=0.5962`, `S2_adapted=0.6090`, `S4_deterministic=0.6346`).
+4. **Zero `T_dev` `S4_llm` responses were received, zero `T_eval` snapshots were collected, and zero `T_eval` evaluations were executed prior to this Amendment.**
+
+#### 2. Observed Availability Blocker & Equivalent Model Pin
+* **Outage Evidence:** Between `10:32 IST` and `10:45 IST` on November 25, 2026, five consecutive API probes to `gemini-3.8-flash` (both with `ThinkingLevel.MEDIUM` + JSON schema and bare text prompts) and one probe to `gemini-3.7-flash` failed with `google.genai.errors.ServerError: 503 UNAVAILABLE` (`"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."`). Meanwhile, `gemini-3.6-flash` returned `200 OK` immediately.
+* **Amended Model Pin:** Effective immediately within the 72-hour Phase 2 time-box, `S4_llm` updates **solely** the pinned model string from `"gemini-3.8-flash"` to **`"gemini-3.6-flash"`**. All anti-memorization, inference, budget, and evaluation controls from Amendment 3 remain **identical**:
+  - `model`: **`"gemini-3.6-flash"`** (published knowledge cutoff: **March 2026**, preserving the exact same $\ge 45$-day post-cutoff safety margin for `T_eval_1..6` starting `2026-05-15`; pricing: `$0.75` / 1M input, `$3.75` / 1M output incl. thinking)
+  - `temperature`: `0.0`
+  - `thinking_level`: `"MEDIUM"`
+  - `max_output_tokens`: `8192`
+  - `search_grounding`: `False`
+  - Explicit outer retry logging (`http_options` SDK internal retries set to `attempts=1` so all retries, wait backoff, and costs are logged transparently in `raw_responses/` up to `max_retries=3` with byte-identical prompts).

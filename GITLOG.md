@@ -6,6 +6,17 @@ This document tracks all version-controlled milestones, commit history, and bran
 
 ## 📌 Commit History Log
 
+### Commit `b0b8890` (Point-in-Time Historical Reconstructor & Nov 24 Diff Gate Pass)
+* **Commit:** `b0b8890`
+* **Date:** 2026-11-25 10:13:20 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `feat(collector)`
+* **Subject:** implement point-in-time historical reconstructor and pass Nov 24 diff gate (306/306)
+* **Files Added/Modified:**
+  - `src/replay/*`, `scripts/historical_collector.py`, `tests/test_historical_collector.py`.
+  - `benchmarks/research/nov24_reconstruction_diff.{json,md}` (`Delgan/loguru` `255/255`, `fastapi/typer` `47/47`, `pallets/flask` `4/4`).
+  - Updated tracking docs and `.agents/manifest.json`.
+
 ### Commit `913b096` (Permanent Pre-Collector Protocol Freeze & Normalized Recall@10 Lock)
 * **Commit:** `913b096`
 * **Date:** 2026-11-25 10:00:35 +0530

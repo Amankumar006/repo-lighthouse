@@ -1,14 +1,14 @@
 {
   "project": "repo-lighthouse",
-  "version": "0.6.0",
-  "last_updated": "2026-11-25T04:43:11.119003+00:00",
-  "total_tracked_files": 69,
+  "version": "0.7.0",
+  "last_updated": "2026-11-25T05:53:46.120284+00:00",
+  "total_tracked_files": 82,
   "files": {
     ".agents/FILES.md": {
       "category": "agent_registry",
       "access": "read-write",
-      "size_bytes": 12378,
-      "sha256": "bb8d0cd44870eb2235090b0d98819f304e8d3b3bacec4dfb2e6e1a5684e08c75",
+      "size_bytes": 14718,
+      "sha256": "53c487eaed0dfe9ddaab083fac0f046cdc8f92f2c81e12046e91f971e820a45b",
       "locked": false
     },
     ".agents/README.md": {
@@ -42,15 +42,15 @@
     ".gitignore": {
       "category": "configuration",
       "access": "read-write",
-      "size_bytes": 227,
-      "sha256": "49359996b2645c6882dc52782d45f4518b2b4f4674744736e66dea49c5cf89fd",
+      "size_bytes": 338,
+      "sha256": "abaa4f4ef90cf3a0ff8fac0b6dbf5695905f364bca754edf1d98dafb3f2c38e1",
       "locked": false
     },
     "CHANGELOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 8865,
-      "sha256": "6f9ed6432a6a35162e6e96268b11635afe4c5da6b5cd83b9bb21e65ee1d78780",
+      "size_bytes": 11496,
+      "sha256": "b1a56370f474469e867fb44f7f8617cc5720112ac91d6a1ec59907dd9ef62126",
       "locked": false
     },
     "CONTRIBUTING.md": {
@@ -63,22 +63,22 @@
     "EXPERIMENT_TRACKER.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 9902,
-      "sha256": "e2419f68e819d1602b278c4f3208565b7a3cb1679e84aa34f543561d6f164184",
+      "size_bytes": 10563,
+      "sha256": "071ae89fe2589a96e2b739d08e69b4fca1ad20285c6a00caf83a4d877509f4fb",
       "locked": false
     },
     "GITLOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 6526,
-      "sha256": "05756d3c6cca183233a85cd2fa19db90136852f16ad55a4a561c252f2224118a",
+      "size_bytes": 7170,
+      "sha256": "188bebe1af6693116ef8c3392936e55793fe7a83dfc7938c2fde23e945428e06",
       "locked": false
     },
     "README.md": {
       "category": "documentation",
       "access": "read-write",
-      "size_bytes": 8179,
-      "sha256": "8a66179836dea538085a3d14adea7fa3b1d640cf636e960e574ebe460fcb9235",
+      "size_bytes": 8587,
+      "sha256": "cb7c218cc6c0413c89130aaad5f6fb7d60f980b9ba4c6d522a2f8f47d00b06b0",
       "locked": false
     },
     "benchmarks/corpus_intake.json": {
@@ -137,6 +137,13 @@
       "sha256": "7f7fff9d5caa57875ab4a402887b7599d2b1bb8cb7dac5c0168d901615fb5dbc",
       "locked": false
     },
+    "benchmarks/replay_dev/collection_manifest.json": {
+      "category": "dataset_manifest",
+      "access": "read-only",
+      "size_bytes": 10709,
+      "sha256": "bad7cd9873245a7f147dc1e1b359abae2f7c1a4ea88fc1740ed3a436ecdae389",
+      "locked": true
+    },
     "benchmarks/research/gh_aw_audit.md": {
       "category": "research_audit",
       "access": "read-write",
@@ -147,8 +154,8 @@
     "benchmarks/research/nov24_reconstruction_diff.json": {
       "category": "validation_data",
       "access": "read-only",
-      "size_bytes": 2141,
-      "sha256": "6796a4f1bfc18c741539475872a4fa80208ef376631febc557d675fc4de02470",
+      "size_bytes": 3459,
+      "sha256": "e584124ce07c3261555d41b77670c25ccc904f9b95351c897cd86a0034897245",
       "locked": true
     },
     "benchmarks/research/nov24_reconstruction_diff.md": {
@@ -163,6 +170,27 @@
       "access": "read-write",
       "size_bytes": 5641,
       "sha256": "edeb31e86750fa982ff0e99178da603f6de8ec6e51bd082009f408cb42935acb",
+      "locked": false
+    },
+    "benchmarks/results/phase2_dev/injection_audit_report.json": {
+      "category": "gate_audit",
+      "access": "read-only",
+      "size_bytes": 2318,
+      "sha256": "40991822123a00c8d1fcd1fbdd5a2c22f144cf43db5e84c7c3aa5bac95999240",
+      "locked": false
+    },
+    "benchmarks/results/phase2_dev/t_dev_partial_summary.json": {
+      "category": "evaluation_output",
+      "access": "read-only",
+      "size_bytes": 2294,
+      "sha256": "be5bb86c1c79e8a2d433119e389ebb247ba7788794f74bb68562ce85c2b07f97",
+      "locked": false
+    },
+    "benchmarks/results/phase2_dev/tuned_configs.json": {
+      "category": "config_lock",
+      "access": "read-only",
+      "size_bytes": 3169,
+      "sha256": "a2095e8a0813cde5f551587bcaa95e4bccf5af9317ec6936246aa6210e3d65ae",
       "locked": false
     },
     "benchmarks/results/s0/audit_report.md": {
@@ -364,8 +392,8 @@
     "docs/protocol_locked.md": {
       "category": "protocol",
       "access": "read-only",
-      "size_bytes": 39081,
-      "sha256": "26e05993af7e9406895eb786e0c102ed72ea1d0d3000530006cd005e7b55f2c9",
+      "size_bytes": 41935,
+      "sha256": "0f0031d65f1271b92529f902791cceaf2b880aba8ebce007083e6843332dd135",
       "locked": true
     },
     "docs/research/outcome_based_evaluation.md": {
@@ -378,8 +406,8 @@
     "scripts/historical_collector.py": {
       "category": "tooling",
       "access": "read-write",
-      "size_bytes": 9437,
-      "sha256": "51d3c3f92d4623bfef8dcc56e7e00bd6748e05823cac3143be4453ad9a546a77",
+      "size_bytes": 9612,
+      "sha256": "21aec818f0d8ee8ae6430cca092f6d24a2424609d2eba4af45c01cc6ad6dadbc",
       "locked": false
     },
     "scripts/prepare_ground_truth.py": {
@@ -387,6 +415,13 @@
       "access": "read-write",
       "size_bytes": 18454,
       "sha256": "6364da45fac151d792377ce9fe8964eb54b9bf2374f1c4de66ef75294364b11e",
+      "locked": false
+    },
+    "scripts/run_historical_eval.py": {
+      "category": "tooling",
+      "access": "read-write",
+      "size_bytes": 26146,
+      "sha256": "9a50ba081a2594300a195e63d8519ba3dbfa76ef29e2c188fe737584107b094b",
       "locked": false
     },
     "scripts/s0_baseline.py": {
@@ -417,6 +452,48 @@
       "sha256": "7f0db99b4c7277030af0cca1da4cf7eb20f0d2e2ffa34a2da86e851aeb50200c",
       "locked": false
     },
+    "src/maintainer_brief/__init__.py": {
+      "category": "source_code",
+      "access": "read-write",
+      "size_bytes": 78,
+      "sha256": "115e569e9c32cb8787ede1607ce02fc26f2037bf8737f6eb5d1c566499934b63",
+      "locked": false
+    },
+    "src/maintainer_brief/baselines.py": {
+      "category": "source_code",
+      "access": "read-write",
+      "size_bytes": 13093,
+      "sha256": "82312bde6621bbf535b9d159acea537e964ee8540986f4bbddfbc5b8988739c3",
+      "locked": false
+    },
+    "src/maintainer_brief/features.py": {
+      "category": "source_code",
+      "access": "read-write",
+      "size_bytes": 8458,
+      "sha256": "9a03932af44f7079e882c18600b4f33637a91f67de71414cc4e3670123be0e4e",
+      "locked": false
+    },
+    "src/maintainer_brief/llm_agent.py": {
+      "category": "source_code",
+      "access": "read-write",
+      "size_bytes": 15392,
+      "sha256": "29d2a502cd1ae23f7e2de3b8ab30298cc846ad25c0164c4e3c0afdb736c161f7",
+      "locked": false
+    },
+    "src/maintainer_brief/security.py": {
+      "category": "source_code",
+      "access": "read-write",
+      "size_bytes": 5804,
+      "sha256": "0c39f26717b27874b5dc61a9d477752d0ff009a7ebb6855ca4639ae588b19dbe",
+      "locked": false
+    },
+    "src/maintainer_brief/verifier.py": {
+      "category": "source_code",
+      "access": "read-write",
+      "size_bytes": 4311,
+      "sha256": "22ec811a3d0ccee7a13d8bec1ca7a19519af0eb00783d4ef290928527bf9999e",
+      "locked": false
+    },
     "src/replay/__init__.py": {
       "category": "source_code",
       "access": "read-write",
@@ -427,15 +504,22 @@
     "src/replay/collector.py": {
       "category": "source_code",
       "access": "read-write",
-      "size_bytes": 28921,
-      "sha256": "ce66a83b259604bd541e7290db97e32a1a095af2b50f39d20b3a0aac8ea3cfbc",
+      "size_bytes": 35424,
+      "sha256": "19caad2f9964a863d423d8dbbf5b2d874f63277e6816090ac1ed8884f4df481e",
       "locked": false
     },
     "src/replay/github_client.py": {
       "category": "source_code",
       "access": "read-write",
-      "size_bytes": 3692,
-      "sha256": "a4eabf4db2339c47b73b67f24fb11f7aa566cb574203e91a463230cda789870e",
+      "size_bytes": 6209,
+      "sha256": "749d505b5f58991505b0462225c612d7fdc258a702e37cd341882f6f11a8ff04",
+      "locked": false
+    },
+    "src/replay/metrics.py": {
+      "category": "evaluation_engine",
+      "access": "read-write",
+      "size_bytes": 12098,
+      "sha256": "a3ec77ca3348cc16d97eec222bd1106e18761f30efc1c9f9a3d032ed5f3ae20b",
       "locked": false
     },
     "src/replay/models.py": {
@@ -448,8 +532,8 @@
     "src/replay/reconstructor.py": {
       "category": "source_code",
       "access": "read-write",
-      "size_bytes": 21755,
-      "sha256": "eb8f3e57abcdb09fe2081439ceb7f805c22060029c95d9e1faba05bb59ac85a1",
+      "size_bytes": 22013,
+      "sha256": "3aeef037341d0294ae5cccd30f0e1af597b644a2c22f7bf56eab57f23f06a584",
       "locked": false
     },
     "src/repokeeper/__init__.py": {
@@ -469,8 +553,15 @@
     "tests/test_historical_collector.py": {
       "category": "test_suite",
       "access": "read-write",
-      "size_bytes": 9059,
-      "sha256": "8dbf7e5efc56167e321c9f31fd00f0bdb0e98fb39603ae0285f573652bd0ebd1",
+      "size_bytes": 11428,
+      "sha256": "e0ca16d4884894ce8073b0c01a6796671a8dd6ffd186a432e36af1d6f07367b4",
+      "locked": false
+    },
+    "tests/test_maintainer_brief.py": {
+      "category": "test_suite",
+      "access": "read-write",
+      "size_bytes": 8455,
+      "sha256": "dbe15f739e984f8cb8949e495ff7278a60814bd7d56075f5a19da23cb8f0362b",
       "locked": false
     },
     "tests/test_s2_runner.py": {

@@ -12,4 +12,6 @@ venv/
 .DS_Store
 
 # Benchmarks / Raw outputs (large outputs or temporary test runs)
-# Note: snapshots are tracked for reproducibility unless too large
+# Note: Nov 24 snapshots are tracked; multi-window replay blobs use collection_manifest.json SHA-256s
+benchmarks/replay_dev/*_t_dev_*.json
+benchmarks/replay_eval/*_t_eval_*.json

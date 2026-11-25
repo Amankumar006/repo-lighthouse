@@ -1,0 +1,79 @@
+{
+  "repo": "Delgan/loguru",
+  "t0": "2026-01-15T00:00:00Z",
+  "prompt_profile": "v1_balanced",
+  "prompt_sha256": "ae278316a5dda7fc435165c51bc96018f13e2069a7500daf2d9557332e76a8d3",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.6-flash",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.112426,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-25T05:44:08.931996+00:00",
+      "latency_s": 0.494,
+      "status": "error",
+      "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.6-flash, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 51.024451844s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '51s'}]}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-25T05:44:11.507254+00:00",
+      "latency_s": 0.575,
+      "status": "error",
+      "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.6-flash, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 48.511733366s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '48s'}]}}"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-25T05:44:16.217078+00:00",
+      "latency_s": 0.705,
+      "status": "error",
+      "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.6-flash, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 43.762584773s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '43s'}]}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-25T05:44:51.444496+00:00",
+      "latency_s": 27.222,
+      "model_requested": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "response_id": "uXUGa9L8Cdal694P-8Pf2Ak",
+      "prompt_token_count": 110042,
+      "candidates_token_count": 2579,
+      "thoughts_token_count": 5393,
+      "cost_usd": 0.112426,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 1413,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"feature_pr\",\n      \"title\": \"Add `template` to record\",\n      \"why_now\": \"Maintainer Delgan reviewed this PR on 2025-11-30 suggesting scope adjustments for args/kwargs, and author sentrivana replied on 2025-12-02, leaving it prime for maintainer follow-up.\",\n      \"recommended_action\": \"Review sentrivana's updates and merge or provide final feedback for v0.8.0 release.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1413\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 1429,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"documentation_fix\",\n      \"title\": \"Trivial grammar fix\",\n      \"why_now\": \"Created on 2026-01-14 right before T0 with active author comments and no failing CI checks, making it an immediate candidate for simple maintainer review.\",\n      \"recommended_action\": \"Review and merge the grammar fix PR once test adjustments are resolved.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1429\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 1417,\n      \"item_type\": \"issue\",\n      \"priority\": \"P0\",\n      \"category\": \"security_triage\",\n      \"title\": \"FYI: Another malicious clone in Github & PyPI\",\n      \"why_now\": \"Maintainer Delgan pinned this security issue until resolution; follow-up comment on 2025-12-10 noted a new malicious package requiring maintainer action or closure.\",\n      \"recommended_action\": \"Confirm resolution of reported impersonator packages and close the pinned security issue.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/1417\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"security\"\n        ],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 1420,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"feature_discussion\",\n      \"title\": \"Reference to logging_mp\",\n      \"why_now\": \"Maintainer Delgan requested clarification on feature utility on 2025-12-20, and author lucasjinreal responded on 2025-12-21 explaining the requested rich logging style.\",\n      \"recommended_action\": \"Provide maintainer feedback on whether the requested rich logging style aligns with Loguru's roadmap.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/1420\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"enhancement\"\n        ],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 1418,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"api_enhancement\",\n      \"title\": \"make get_ctime() public to be easier to write rotation function\",\n      \"why_now\": \"Maintainer Delgan responded on 2025-12-20 explaining existing #1174 capabilities and design preferences, awaiting final user response or issue closure.\",\n      \"recommended_action\": \"Close issue or provide final recommendation on handling log creation time.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/1418\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"enhancement\"\n        ],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 1398,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"feature_pr\",\n      \"title\": \"Support Template Strings for log messages (#1397)\",\n      \"why_now\": \"PR implementing Python 3.14 template string support received recent user bumps on 2025-12-08 and 2026-01-12, signaling high user demand for maintainer review.\",\n      \"recommended_action\": \"Review the Python 3.14 template string implementation and provide feedback or merge plan.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1398\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 1427,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_report\",\n      \"title\": \"With `enqueue=True`, log messages appear in the wrong Jupyter notebook cell\",\n      \"why_now\": \"Fresh bug report created on 2026-01-05 detailing unexpected Jupyter notebook cell output behavior with `enqueue=True`, ready for initial triage.\",\n      \"recommended_action\": \"Investigate stdout/stderr stream redirection under Jupyter notebook environments when `enqueue=True` is enabled.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/1427\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1419,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_report\",\n      \"title\": \"`enqueue=True` causes unbounded memory growth with slow sinks (missing backpressure)\",\n      \"why_now\": \"Detailed bug report with minimal reproduction filed on 2025-12-06, directly intersecting with maintainer's active work on refactoring the `enqueue` queue machinery.\",\n      \"recommended_action\": \"Assess queue backpressure implementation options in conjunction with the `enqueue` refactoring branch.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/1419\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 633,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"feature_request\",\n      \"title\": \"Include InterceptHandler in the library itself\",\n      \"why_now\": \"User sliedes bumped this long-standing feature request on 2025-12-30 following up on maintainer Delgan's earlier design thoughts.\",\n      \"recommended_action\": \"Reply to community feedback regarding exposing standard logging intercept utilities in `loguru.contrib`.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/633\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"feature\"\n        ],\n        \"comment_count\": 17\n      }\n    },\n    {\n      \"target_item\": 1405,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"bug_discussion\",\n      \"title\": \"Traceback not displayed when using `RichHandler` with Loguru\",\n      \"why_now\": \"Author thisisarko provided a detailed follow-up response on 2025-11-23 to maintainer Delgan's comments about background thread logging.\",\n      \"recommended_action\": \"Provide maintainer guidance on single-process background logging vs multiprocessing queue behavior.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/1405\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"question\"\n        ],\n        \"comment_count\": 6\n      }\n    },\n    {\n      \"target_item\": 1424,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"dependency_update\",\n      \"title\": \"Bump actions/checkout from 5 to 6\",\n      \"why_now\": \"Dependabot PR opened on 2026-01-01 with passing CI checks, ready for routine maintenance merge.\",\n      \"recommended_action\": \"Merge Dependabot action version bump.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1424\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1421,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"dependency_update\",\n      \"title\": \"Bump github/codeql-action from 3 to 4\",\n      \"why_now\": \"Dependabot PR opened on 2026-01-01 with passing CI checks, ready for routine maintenance merge.\",\n      \"recommended_action\": \"Merge Dependabot CodeQL action version bump.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1421\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 1,
+  "verifier_rejections": [
+    {
+      "candidate": {
+        "target_item": 1418,
+        "item_type": "issue",
+        "priority": "P1",
+        "category": "api_enhancement",
+        "title": "make get_ctime() public to be easier to write rotation function",
+        "why_now": "Maintainer Delgan responded on 2025-12-20 explaining existing #1174 capabilities and design preferences, awaiting final user response or issue closure.",
+        "recommended_action": "Close issue or provide final recommendation on handling log creation time.",
+        "evidence_url": "https://github.com/Delgan/loguru/issues/1418",
+        "cited_facts": {
+          "is_draft": false,
+          "failing_ci": false,
+          "labels_cited": [
+            "enhancement"
+          ],
+          "comment_count": 2
+        }
+      },
+      "reasons": [
+        "cited_comment_count_mismatch"
+      ]
+    }
+  ]
+}

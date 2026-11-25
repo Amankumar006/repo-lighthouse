@@ -111,9 +111,20 @@ def test_pr_head_sha_force_push_and_deleted_comment_taint():
             "beforeCommit": {"oid": "abc1234567890"},
         }
     ]
-    sha, muts, tainted = resolve_pr_head_sha_at_t0("newsha999", [], tl_fp, T0)
+    # Rebased/force-pushed commit always has committedDate < fp_ts and pushedDate=None
+    rebased_commits = [
+        {"oid": "def999999", "committedDate": "2026-05-18T09:45:00Z", "pushedDate": None},
+    ]
+    sha, muts, tainted = resolve_pr_head_sha_at_t0("newsha999", rebased_commits, tl_fp, T0)
     assert not tainted
     assert sha == "abc1234567890"
+
+    # Separate intervening push WITH pushedDate in (t0, fp_ts) MUST taint
+    intervening_commits = [
+        {"oid": "mid111111", "committedDate": "2026-05-17T08:00:00Z", "pushedDate": "2026-05-17T09:00:00Z"},
+    ]
+    _, _, tainted_mid = resolve_pr_head_sha_at_t0("newsha999", intervening_commits, tl_fp, T0)
+    assert tainted_mid
 
     _, _, thread_tainted = filter_comments_and_reviews_at_t0([], [], [{"__typename": "CommentDeletedEvent"}], T0)
     assert thread_tainted
@@ -220,3 +231,36 @@ def test_search_numbers_splits_on_high_issue_count():
     res = _search_numbers(fc, "repo:o/r is:open", T0)
     assert [x["number"] for x in res] == [1, 2]
     assert len(fc.queries) == 3
+
+
+def test_pr_check_runs_filter_post_t0_close_hooks_and_censor_in_progress():
+    from replay.collector import _fetch_pr_checks_at_t0
+    from replay.github_client import ReadOnlyGitHubClient, ReadOnlyViolationError
+
+    c = ReadOnlyGitHubClient(token="dummy")
+    with pytest.raises(ReadOnlyViolationError):
+        c.get_rest("POST repos/o/r/issues")
+    with pytest.raises(ReadOnlyViolationError):
+        c.graphql("mutation { addComment(input:{}) { clientMutationId } }")
+
+    cache = {
+        ("o/r", "sha1"): [
+            # Pre-T0 completed check
+            {"name": "pytest", "status": "completed", "conclusion": "success", "started_at": "2026-05-14T10:00:00Z", "completed_at": "2026-05-14T10:05:00Z"},
+            # In-flight at T0 (started <= T0, completed > T0) -> must censor conclusion!
+            {"name": "build", "status": "completed", "conclusion": "failure", "started_at": "2026-05-14T23:59:00Z", "completed_at": "2026-05-15T00:03:00Z"},
+            # Post-T0 workflow (e.g., latest-changes triggered on PR close) -> excluded, NOT tainted!
+            {"name": "latest-changes", "status": "completed", "conclusion": "skipped", "started_at": "2026-06-01T12:00:00Z", "completed_at": "2026-06-01T12:00:01Z"},
+        ],
+        ("o/r", "deleted_sha"): None,
+    }
+    checks, tainted = _fetch_pr_checks_at_t0(c, "o/r", "sha1", T0, is_live_post_t0=True, check_cache=cache)
+    assert not tainted
+    by_name = {x["name"]: x for x in checks}
+    assert set(by_name.keys()) == {"pytest", "build"}
+    assert by_name["pytest"]["conclusion"] == "success"
+    assert by_name["build"]["status"] == "in_progress"
+    assert by_name["build"]["conclusion"] is None
+
+    _, tainted_404 = _fetch_pr_checks_at_t0(c, "o/r", "deleted_sha", T0, is_live_post_t0=True, check_cache=cache)
+    assert tainted_404

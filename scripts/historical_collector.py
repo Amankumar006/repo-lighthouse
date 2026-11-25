@@ -146,6 +146,7 @@ def collect_cutoffs(client: ReadOnlyGitHubClient, cutoffs: Dict[str, str], out_d
 
     os.makedirs(out_dir, exist_ok=True)
     summary: Dict[str, Any] = {"cutoffs": cutoffs, "repos": {}}
+    check_cache: Dict[Any, Any] = {}
 
     for repo in corpus:
         repo_slug = repo.replace("/", "_").lower()
@@ -153,7 +154,14 @@ def collect_cutoffs(client: ReadOnlyGitHubClient, cutoffs: Dict[str, str], out_d
         for label, t0_iso in cutoffs.items():
             print(f"Collecting {repo} @ {label} ({t0_iso})...")
             payload = reconstruct_snapshot_at_t0(
-                client, repo, t0_iso, fetch_checks=True, include_outcomes=True, outcome_window_days=30, apply_digest=True
+                client,
+                repo,
+                t0_iso,
+                fetch_checks=True,
+                include_outcomes=True,
+                outcome_window_days=30,
+                apply_digest=True,
+                check_cache=check_cache,
             )
             fname = f"{repo_slug}_{label.lower()}.json"
             fpath = os.path.join(out_dir, fname)

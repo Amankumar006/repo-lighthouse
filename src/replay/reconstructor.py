@@ -225,10 +225,16 @@ def filter_comments_and_reviews_at_t0(
         ca = cm.get("createdAt") or cm.get("created_at")
         if not ca or parse_ts(ca) > t0:
             continue
-        edits = (cm.get("userContentEdits") or {}).get("nodes", []) if isinstance(cm.get("userContentEdits"), dict) else cm.get("edits", [])
+        edits_conn = cm.get("userContentEdits")
+        if isinstance(edits_conn, dict):
+            edits = edits_conn.get("nodes", [])
+            edits_truncated = bool((edits_conn.get("pageInfo") or {}).get("hasNextPage"))
+        else:
+            edits = cm.get("edits", [])
+            edits_truncated = False
         body = cm.get("body") or ""
-        if edits:
-            body, _, tainted = recover_body_at_t0(body, ca, edits, False, t0)
+        if edits or edits_truncated:
+            body, _, tainted = recover_body_at_t0(body, ca, edits, edits_truncated, t0)
             if tainted:
                 return [], [], True
         author_obj = cm.get("author") if isinstance(cm.get("author"), dict) else {"login": cm.get("author")}
@@ -292,14 +298,14 @@ def resolve_pr_head_sha_at_t0(
         before_oid = before.get("oid")
         if not before_oid:
             return None, [], True
-        # Ensure no regular commit was pushed between T0 and that first post-T0 force-push
+        # Only reject when pushedDate proves a separate push happened strictly between T0 and fp_ts.
+        # Do NOT use local committedDate here: force-pushed/rebased commits inherit committedDate < fp_ts.
         fp_ts = parse_ts(first_fp["createdAt"])
         commits_between = [
             c for c in commits
-            if c.get("committedDate") and t0 < parse_ts(c["committedDate"]) < fp_ts
+            if c.get("pushedDate") and t0 < parse_ts(c["pushedDate"]) < fp_ts
         ]
         if commits_between:
-            # Ambiguous history between T0 and force push
             return None, [], True
         return before_oid, [f"inverted_post_t0_force_push_to_{before_oid[:7]}"], False
 

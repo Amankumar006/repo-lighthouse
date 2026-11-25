@@ -3,9 +3,11 @@ Orchestrates point-in-time historical snapshot reconstruction and outcome extrac
 from GitHub GraphQL and REST APIs.
 """
 
+from concurrent.futures import ThreadPoolExecutor
 import datetime
 import hashlib
 import json
+import threading
 from typing import Any, Dict, List, Optional, Tuple
 
 from replay.github_client import ReadOnlyGitHubClient
@@ -115,10 +117,10 @@ def _fetch_item_batch(
                     number title body state createdAt updatedAt closedAt url
                     author {{ login __typename }} authorAssociation
                     labels(first: 25) {{ nodes {{ name }} }}
-                    userContentEdits(first: 20) {{ pageInfo {{ hasNextPage }} nodes {{ createdAt editedAt deletedAt diff }} }}
+                    userContentEdits(first: 20) {{ pageInfo {{ hasNextPage endCursor }} nodes {{ createdAt editedAt deletedAt diff }} }}
                     comments(first: 100) {{
                       pageInfo {{ hasNextPage endCursor }}
-                      nodes {{ databaseId createdAt body authorAssociation author {{ login __typename }} userContentEdits(first: 10) {{ nodes {{ createdAt editedAt deletedAt diff }} }} }}
+                      nodes {{ id databaseId createdAt body authorAssociation author {{ login __typename }} userContentEdits(first: 10) {{ pageInfo {{ hasNextPage endCursor }} nodes {{ createdAt editedAt deletedAt diff }} }} }}
                     }}
                     timelineItems(first: 100, itemTypes: [CLOSED_EVENT, REOPENED_EVENT, RENAMED_TITLE_EVENT, LABELED_EVENT, UNLABELED_EVENT, MARKED_AS_DUPLICATE_EVENT, COMMENT_DELETED_EVENT]) {{
                       pageInfo {{ hasNextPage endCursor }}
@@ -140,10 +142,10 @@ def _fetch_item_batch(
                     author {{ login __typename }} authorAssociation
                     mergedBy {{ login __typename }}
                     labels(first: 25) {{ nodes {{ name }} }}
-                    userContentEdits(first: 20) {{ pageInfo {{ hasNextPage }} nodes {{ createdAt editedAt deletedAt diff }} }}
+                    userContentEdits(first: 20) {{ pageInfo {{ hasNextPage endCursor }} nodes {{ createdAt editedAt deletedAt diff }} }}
                     comments(first: 100) {{
                       pageInfo {{ hasNextPage endCursor }}
-                      nodes {{ databaseId createdAt body authorAssociation author {{ login __typename }} userContentEdits(first: 10) {{ nodes {{ createdAt editedAt deletedAt diff }} }} }}
+                      nodes {{ id databaseId createdAt body authorAssociation author {{ login __typename }} userContentEdits(first: 10) {{ pageInfo {{ hasNextPage endCursor }} nodes {{ createdAt editedAt deletedAt diff }} }} }}
                     }}
                     reviews(first: 50) {{
                       pageInfo {{ hasNextPage endCursor }}
@@ -271,7 +273,7 @@ def _paginate_extra_comments_and_reviews(
     cm_conn = node.get("comments") or {}
     cm_pi = cm_conn.get("pageInfo") or {}
     cursor = cm_pi.get("endCursor") if cm_pi.get("hasNextPage") else None
-    edits_frag = "userContentEdits(first: 10) { nodes { createdAt editedAt deletedAt diff } }" if include_edits else ""
+    edits_frag = "id userContentEdits(first: 10) { pageInfo { hasNextPage endCursor } nodes { createdAt editedAt deletedAt diff } }" if include_edits else ""
     while cursor:
         q = f"""
         query($owner: String!, $name: String!, $num: Int!, $cursor: String) {{
@@ -292,6 +294,57 @@ def _paginate_extra_comments_and_reviews(
         cm_conn.setdefault("nodes", []).extend(extra.get("nodes") or [])
         epi = extra.get("pageInfo") or {}
         cursor = epi.get("endCursor") if epi.get("hasNextPage") else None
+
+    if include_edits:
+        uce = node.get("userContentEdits") or {}
+        uce_pi = uce.get("pageInfo") or {}
+        uce_cur = uce_pi.get("endCursor") if uce_pi.get("hasNextPage") else None
+        while uce_cur:
+            q = f"""
+            query($owner: String!, $name: String!, $num: Int!, $cursor: String) {{
+              repository(owner: $owner, name: $name) {{
+                issueOrPullRequest(number: $num) {{
+                  ... on {type_name} {{
+                    userContentEdits(first: 50, after: $cursor) {{
+                      pageInfo {{ hasNextPage endCursor }}
+                      nodes {{ createdAt editedAt deletedAt diff }}
+                    }}
+                  }}
+                }}
+              }}
+            }}
+            """
+            res = client.graphql(q, {"owner": owner, "name": name, "num": number, "cursor": uce_cur})
+            extra_u = ((res.get("repository") or {}).get("issueOrPullRequest") or {}).get("userContentEdits") or {}
+            uce.setdefault("nodes", []).extend(extra_u.get("nodes") or [])
+            upi = extra_u.get("pageInfo") or {}
+            uce_pi["hasNextPage"] = bool(upi.get("hasNextPage"))
+            uce_cur = upi.get("endCursor") if upi.get("hasNextPage") else None
+
+        for cm in cm_conn.get("nodes") or []:
+            cm_uce = cm.get("userContentEdits") or {}
+            cm_pi2 = cm_uce.get("pageInfo") or {}
+            cm_id = cm.get("id")
+            cm_cur = cm_pi2.get("endCursor") if (cm_pi2.get("hasNextPage") and cm_id) else None
+            while cm_cur:
+                q = """
+                query($id: ID!, $cursor: String) {
+                  node(id: $id) {
+                    ... on IssueComment {
+                      userContentEdits(first: 50, after: $cursor) {
+                        pageInfo { hasNextPage endCursor }
+                        nodes { createdAt editedAt deletedAt diff }
+                      }
+                    }
+                  }
+                }
+                """
+                res = client.graphql(q, {"id": cm_id, "cursor": cm_cur})
+                extra_cu = (res.get("node") or {}).get("userContentEdits") or {}
+                cm_uce.setdefault("nodes", []).extend(extra_cu.get("nodes") or [])
+                cupi = extra_cu.get("pageInfo") or {}
+                cm_pi2["hasNextPage"] = bool(cupi.get("hasNextPage"))
+                cm_cur = cupi.get("endCursor") if cupi.get("hasNextPage") else None
 
     if type_name == "PullRequest":
         rv_conn = node.get("reviews") or {}
@@ -360,42 +413,94 @@ def get_repo_context_at_t0(client: ReadOnlyGitHubClient, repo: str, t0: datetime
     }
 
 
+def _fetch_raw_check_runs_cached(
+    client: ReadOnlyGitHubClient,
+    repo: str,
+    head_sha: str,
+    check_cache: Optional[Dict[Tuple[str, str], Optional[List[Dict[str, Any]]]]] = None,
+    cache_lock: Optional[threading.Lock] = None,
+) -> Optional[List[Dict[str, Any]]]:
+    """Fetch full raw check-runs list for `(repo, head_sha)`, using cache & pagination."""
+    cache_key = (repo, head_sha)
+    if check_cache is not None:
+        if cache_lock:
+            with cache_lock:
+                if cache_key in check_cache:
+                    return check_cache[cache_key]
+        elif cache_key in check_cache:
+            return check_cache[cache_key]
+
+    all_runs: List[Dict[str, Any]] = []
+    page = 1
+    while True:
+        res = client.get_rest(f"repos/{repo}/commits/{head_sha}/check-runs?per_page=100&page={page}")
+        if res is None:
+            raw_val: Optional[List[Dict[str, Any]]] = None
+            break
+        batch = res.get("check_runs") or []
+        all_runs.extend(batch)
+        total = int(res.get("total_count") or len(all_runs))
+        if len(all_runs) >= total or not batch:
+            raw_val = all_runs
+            break
+        page += 1
+
+    if check_cache is not None:
+        if cache_lock:
+            with cache_lock:
+                check_cache[cache_key] = raw_val
+        else:
+            check_cache[cache_key] = raw_val
+    return raw_val
+
+
 def _fetch_pr_checks_at_t0(
     client: ReadOnlyGitHubClient,
     repo: str,
     head_sha: str,
     t0: datetime.datetime,
     is_live_post_t0: bool,
+    check_cache: Optional[Dict[Tuple[str, str], Optional[List[Dict[str, Any]]]]] = None,
+    cache_lock: Optional[threading.Lock] = None,
 ) -> Tuple[List[Dict[str, Any]], bool]:
     """
-    Fetch check runs for `head_sha`. Returns (check_runs, is_tainted).
-    Detects deleted/GC'd fork SHAs (404) or same-SHA check-runs overwritten after T0.
+    Fetch check runs for `head_sha` active at <= T0. Returns (check_runs, is_tainted).
+    Filters strictly to `started_at <= T0` (ignoring post-T0 close/merge workflows such as
+    `latest-changes` or `labeler` appended after T0) and censors conclusions of runs that
+    completed after T0. Marks `is_tainted=True` only on 404/deleted commit SHAs.
     """
-    res = client.get_rest(f"repos/{repo}/commits/{head_sha}/check-runs?per_page=100")
-    if res is None:
+    runs = _fetch_raw_check_runs_cached(client, repo, head_sha, check_cache=check_cache, cache_lock=cache_lock)
+    if runs is None:
         return [], True
 
-    runs = res.get("check_runs") or []
-    simplified: List[Dict[str, Any]] = []
-    tainted = False
+    by_name: Dict[str, Dict[str, Any]] = {}
+    unnamed: List[Dict[str, Any]] = []
     for cr in runs:
         started = cr.get("started_at")
         completed = cr.get("completed_at")
-        # Detect check run started/re-run strictly after T0 on same SHA (overwrites T0 status)
-        if is_live_post_t0 and started and parse_ts(started) > t0:
-            tainted = True
-        elif is_live_post_t0 and completed and parse_ts(completed) > t0:
-            # Check if started <= T0 and merely finished after, or re-run after T0
-            if not started or parse_ts(started) > t0:
-                tainted = True
-        simplified.append({
+        ref_ts = started or completed
+        if ref_ts and parse_ts(ref_ts) > t0:
+            # Post-T0 check run (e.g. PR close/label workflow or re-run appended later)
+            continue
+
+        in_progress_at_t0 = completed is not None and parse_ts(completed) > t0
+        entry = {
             "name": cr.get("name"),
-            "status": cr.get("status"),
-            "conclusion": cr.get("conclusion"),
+            "status": "in_progress" if in_progress_at_t0 else cr.get("status"),
+            "conclusion": None if in_progress_at_t0 else cr.get("conclusion"),
             "started_at": started,
-            "completed_at": completed,
-        })
-    return simplified, tainted
+            "completed_at": None if in_progress_at_t0 else completed,
+        }
+        cname = cr.get("name")
+        if cname:
+            prev = by_name.get(cname)
+            if prev is None or (started and (not prev.get("started_at") or parse_ts(started) >= parse_ts(prev["started_at"]))):
+                by_name[cname] = entry
+        else:
+            unnamed.append(entry)
+
+    simplified = list(by_name.values()) + unnamed
+    return simplified, False
 
 
 def reconstruct_snapshot_at_t0(
@@ -406,6 +511,7 @@ def reconstruct_snapshot_at_t0(
     include_outcomes: bool = False,
     outcome_window_days: int = 30,
     apply_digest: bool = True,
+    check_cache: Optional[Dict[Tuple[str, str], Optional[List[Dict[str, Any]]]]] = None,
 ) -> Dict[str, Any]:
     """
     Reconstruct full point-in-time snapshot at T0 (and optional outcome window).
@@ -429,6 +535,41 @@ def reconstruct_snapshot_at_t0(
             _paginate_extra_timeline_if_needed(client, repo, num, node)
             _paginate_extra_comments_and_reviews(client, repo, num, node, include_edits=True)
         details.update(mod_details)
+
+    if check_cache is None:
+        check_cache = {}
+    cache_lock = threading.Lock()
+
+    if fetch_checks:
+        shas_to_warm: List[str] = []
+        seen_shas = set()
+        for num in sorted(details.keys()):
+            node = details[num]
+            if node.get("__typename") != "PullRequest":
+                continue
+            was_mod = num in modified_nums
+            if was_mod:
+                tl_nodes = (node.get("timelineItems") or {}).get("nodes", [])
+                st, _ = replay_lifecycle_state_at_t0(node["createdAt"], tl_nodes, t0)
+                if st != "open":
+                    continue
+                commit_nodes = [c["commit"] for c in (node.get("commits") or {}).get("nodes", []) if c and c.get("commit")]
+                sha_t0, _, sha_tainted = resolve_pr_head_sha_at_t0(node.get("headRefOid", ""), commit_nodes, tl_nodes, t0)
+                if sha_tainted or not sha_t0:
+                    continue
+            else:
+                if node.get("state") != "OPEN":
+                    continue
+                sha_t0 = node.get("headRefOid")
+            if sha_t0 and (repo, sha_t0) not in check_cache and sha_t0 not in seen_shas:
+                seen_shas.add(sha_t0)
+                shas_to_warm.append(sha_t0)
+        if shas_to_warm:
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                list(pool.map(
+                    lambda sha: _fetch_raw_check_runs_cached(client, repo, sha, check_cache=check_cache, cache_lock=cache_lock),
+                    shas_to_warm,
+                ))
 
     clean_open_items: List[Dict[str, Any]] = []
     tainted_items: List[Dict[str, Any]] = []
@@ -518,7 +659,13 @@ def reconstruct_snapshot_at_t0(
                     tainted_reasons.append("unresolvable_pr_head_sha")
             if fetch_checks and head_sha_t0 and not tainted_reasons:
                 pr_checks_t0, checks_tainted = _fetch_pr_checks_at_t0(
-                    client, repo, head_sha_t0, t0, is_live_post_t0=was_modified_post_t0
+                    client,
+                    repo,
+                    head_sha_t0,
+                    t0,
+                    is_live_post_t0=was_modified_post_t0,
+                    check_cache=check_cache,
+                    cache_lock=cache_lock,
                 )
                 if checks_tainted:
                     tainted_reasons.append("post_t0_check_rerun_overwrite_or_404")

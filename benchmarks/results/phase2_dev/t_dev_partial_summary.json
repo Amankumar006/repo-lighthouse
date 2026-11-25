@@ -1,0 +1,76 @@
+{
+  "status": "paused_on_free_tier_20_rpd_quota",
+  "completed_s4_llm_calls": 14,
+  "failed_quota_calls": 1,
+  "short_circuited_empty_snapshots": [
+    "pallets/flask@2026-02-15T00:00:00Z"
+  ],
+  "cost_usd": 1.408834,
+  "tokens": {
+    "input": 1060828,
+    "candidates": 34482,
+    "thoughts": 67221
+  },
+  "pooled_scores_on_14_snapshots": {
+    "FIFO": {
+      "total_hits_a": 11.0,
+      "total_norm_denom": 117.0,
+      "total_raw_denom": 208.0,
+      "r_norm_tier_a_10": 0.09401709401709402,
+      "r_raw_tier_a_10": 0.052884615384615384,
+      "ndcg_10": 0.08742410419920879,
+      "r_housekeeping_10": 0.0,
+      "active_ndcg_units": 14.0
+    },
+    "LIFO": {
+      "total_hits_a": 62.0,
+      "total_norm_denom": 117.0,
+      "total_raw_denom": 208.0,
+      "r_norm_tier_a_10": 0.5299145299145299,
+      "r_raw_tier_a_10": 0.2980769230769231,
+      "ndcg_10": 0.5348101091206302,
+      "r_housekeeping_10": 0.3157894736842105,
+      "active_ndcg_units": 14.0
+    },
+    "S0": {
+      "total_hits_a": 67.0,
+      "total_norm_denom": 117.0,
+      "total_raw_denom": 208.0,
+      "r_norm_tier_a_10": 0.5726495726495726,
+      "r_raw_tier_a_10": 0.32211538461538464,
+      "ndcg_10": 0.5845882259777302,
+      "r_housekeeping_10": 0.3684210526315789,
+      "active_ndcg_units": 14.0
+    },
+    "S2_adapted": {
+      "total_hits_a": 70.0,
+      "total_norm_denom": 117.0,
+      "total_raw_denom": 208.0,
+      "r_norm_tier_a_10": 0.5982905982905983,
+      "r_raw_tier_a_10": 0.33653846153846156,
+      "ndcg_10": 0.6052596889970555,
+      "r_housekeeping_10": 0.3157894736842105,
+      "active_ndcg_units": 14.0
+    },
+    "S4_deterministic": {
+      "total_hits_a": 72.0,
+      "total_norm_denom": 117.0,
+      "total_raw_denom": 208.0,
+      "r_norm_tier_a_10": 0.6153846153846154,
+      "r_raw_tier_a_10": 0.34615384615384615,
+      "ndcg_10": 0.6304329002038545,
+      "r_housekeeping_10": 0.3684210526315789,
+      "active_ndcg_units": 14.0
+    },
+    "S4_llm_v1_partial": {
+      "total_hits_a": 68.0,
+      "total_norm_denom": 117.0,
+      "total_raw_denom": 208.0,
+      "r_norm_tier_a_10": 0.5811965811965812,
+      "r_raw_tier_a_10": 0.3269230769230769,
+      "ndcg_10": 0.5776902008689108,
+      "r_housekeeping_10": 0.2631578947368421,
+      "active_ndcg_units": 14.0
+    }
+  }
+}

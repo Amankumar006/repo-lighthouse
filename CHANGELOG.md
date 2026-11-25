@@ -9,12 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Planned (Time-Boxed Through 2026-11-28)
-- **Collect Locked `T_dev` Snapshots:** Collect `T_dev_1..2` (`Jan 15` / `Feb 15, 2026`) across the 10-repo corpus ([benchmarks/corpus_intake.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/corpus_intake.json)).
-- **Implement `S4` & Equal `T_dev` Tuning:** Implement `LIFO`, `FIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`, and `S4_llm`, tune on `T_dev`, and freeze configs & code SHA prior to `T_eval`.
-- **Single-Window `T_eval` Execution:** Run `S4_llm` (`gemini-3.8-flash`, `temperature=0.0`, `thinking_level="MEDIUM"`, Search Grounding OFF) across `T_eval_1..6` inside one $\le 24\text{h}$ UTC pass, archiving raw provider payloads.
-- **Clustered Inference & Decision:** Compute hierarchical 95% repo-and-cutoff bootstrap CIs and resolve `GO` / `INCONCLUSIVE` / `PIVOT`.
+### Blocked / Pending Billing or Scope Decision (Deadline: 2026-11-28)
+- **Resolve Free Tier `20 RPD` Quota on `gemini-3.6-flash`:** Either upgrade `GEMINI_API_KEY` to Pay-as-you-go Tier-1 billing (projected remaining cost `~$5.50`) to execute the remaining `T_dev` LLM runs and single $\le 24\text{h}$ `60`-call `T_eval_1..6` pass, or adjust held-out evaluation scope under a subsequent Amendment / descriptive stopping report.
 - **$T_0 + 14$ Check (Dec 8, 2026):** Run descriptive prospective outcome audit on frozen Nov 24 snapshots.
+
+---
+
+## [0.7.0] - 2026-11-25 (Amendment 4, `T_dev` Tuning, Gate G4 Audit Pass & Quota Pause)
+
+### Added & Changed
+- **Protocol Amendment 4 ([docs/protocol_locked.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md)):** Following five consecutive HTTP `503 UNAVAILABLE` high-demand errors on `gemini-3.8-flash` (and `gemini-3.7-flash`), ratified Amendment 4 prior to any `S4_llm` tuning or `T_eval` collection, pinning `gemini-3.6-flash` (same March 2026 knowledge cutoff, `ThinkingLevel.MEDIUM`, `$0.75/$3.75` pricing) with single-attempt SDK HTTP calls so outer `max_retries=3` logging handles retries explicitly.
+- **Collector Taint & Throughput Fixes (`src/replay/`):** Fixed `resolve_pr_head_sha_at_t0` to check `pushedDate` instead of local `committedDate` (preventing false taint on rebased force-pushes), filtered `pr_checks` strictly to `started_at <= T0` with in-flight conclusion censorship (eliminating false taint from post-close workflows like `latest-changes`), paginated `userContentEdits` on heavily edited comments, switched `ReadOnlyGitHubClient` to HTTPS + concurrent `check-runs` SHA caching (`21/21` pytest passing; Nov 24 diff re-verified `306/306 PASS`).
+- **Collected Locked `T_dev_1..2` (`20` Snapshots, [collection_manifest.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/replay_dev/collection_manifest.json)):** Reconstructed `3,937` open items with only `17` tainted (`0.43%`), yielding **`310` clean Tier A outcomes** vs `4` tainted (`1.27%` Tier A taint share) and `19` Tier B-only items.
+- **Equal `T_dev` Deterministic Tuning & Clustered Inference Engine (`src/replay/metrics.py`, `src/maintainer_brief/`, [scripts/run_historical_eval.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/scripts/run_historical_eval.py)):**
+  - Tuned `S0`, `S2_adapted`, and `S4_deterministic` identically on all `20` `T_dev` snapshots ([tuned_configs.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/phase2_dev/tuned_configs.json)): `FIFO` `0.0769`, `LIFO` `0.5641`, `S0` `0.5962` (from `0.3333` default), `S2_adapted` `0.6090` (from `0.2115` default), `S4_deterministic` **`0.6346`** (`NDCG@10 = 0.6188`).
+  - **Gate G4 Prompt-Injection Audit PASS ([injection_audit_report.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/phase2_dev/injection_audit_report.json)):** `6/6` adversarial checks passed cleanly (`$0.0127`).
+  - **Partial `S4_llm` (`v1_balanced`) `T_dev` Run & Quota Pause ([t_dev_partial_summary.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/phase2_dev/t_dev_partial_summary.json)):** Completed `14` `T_dev` briefs (`$1.4088`, `R_norm@10 = 0.5812` vs `S2_adapted` `0.5983` and `S4_deterministic` `0.6154` on that 14-snapshot slice) before hitting Google AI Studio Free Tier's `20 RPD` (`429 RESOURCE_EXHAUSTED`) daily quota on call 15 (`ratatui@2026-02-15`).
+  - Updated `.gitignore` to track `collection_manifest.json` SHA-256s while excluding multi-megabyte replay JSON dumps (`34MB+`).
 
 ---
 
