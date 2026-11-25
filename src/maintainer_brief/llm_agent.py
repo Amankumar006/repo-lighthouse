@@ -177,6 +177,70 @@ class TokenRateLimiter:
             sleep_for = max(1.0, self.window_s - (now - self._events[0][0]) + 0.5)
             time.sleep(sleep_for)
 
+    def refund_last(self, est_tokens: int) -> None:
+        """Undo TPM reservation when server rejects request before token processing (e.g., 503)."""
+        if self._events and self._events[-1][1] == est_tokens:
+            self._events.pop()
+
+
+def _try_resume_s4_archive(
+    raw_archive_path: Optional[str],
+    prompt_sha256: str,
+    expected_pinned: Dict[str, Any],
+    digest: List[Dict[str, Any]],
+    repo: str,
+    t0_iso: str,
+    prompt_profile: str,
+    used_fallback_digest: bool,
+    k: int,
+    ledger: CostLedger,
+) -> Optional[Dict[str, Any]]:
+    if not raw_archive_path or not os.path.exists(raw_archive_path):
+        return None
+    try:
+        with open(raw_archive_path, "r", encoding="utf-8") as af:
+            cached = json.load(af)
+        if cached.get("prompt_sha256") != prompt_sha256 or cached.get("pinned_params") != expected_pinned:
+            return None
+        attempts = cached.get("attempts") or []
+        if not attempts or attempts[-1].get("status") != "ok":
+            return None
+        last = attempts[-1]
+        parsed_json = _parse_json_response(last.get("raw_text") or "")
+        verified, rejected = verify_brief_findings(parsed_json["candidates"], digest, repo, max_items=k)
+        for idx, att in enumerate(attempts):
+            if att.get("status") == "ok":
+                ledger.record(
+                    int(att.get("prompt_token_count") or 0),
+                    int(att.get("candidates_token_count") or 0),
+                    int(att.get("thoughts_token_count") or 0),
+                    is_retry=(idx > 0),
+                )
+        return {
+            "system": "S4_llm",
+            "repo": repo,
+            "t0": t0_iso,
+            "prompt_profile": prompt_profile,
+            "prompt_sha256": prompt_sha256,
+            "used_fallback_digest": used_fallback_digest,
+            "resumed_from_archive": True,
+            "total_cost_usd": float(cached.get("total_cost_usd") or 0.0),
+            "attempts_count": len(attempts),
+            "verifier_rejected_count": len(rejected),
+            "model_meta": {
+                "model_version": last.get("model_version"),
+                "response_id": last.get("response_id"),
+                "prompt_token_count": int(last.get("prompt_token_count") or 0),
+                "candidates_token_count": int(last.get("candidates_token_count") or 0),
+                "thoughts_token_count": int(last.get("thoughts_token_count") or 0),
+                "latency_s": last.get("latency_s"),
+            },
+            "top_findings": verified,
+            "verifier_rejections": rejected,
+        }
+    except Exception:
+        return None
+
 
 def run_s4_llm_brief(
     snapshot_payload: Dict[str, Any],
@@ -186,7 +250,7 @@ def run_s4_llm_brief(
     client: Optional[genai.Client] = None,
     call_fn: Optional[Callable[[str, types.GenerateContentConfig], Any]] = None,
     rate_limiter: Optional[TokenRateLimiter] = None,
-    max_retries: int = 3,
+    max_retries: int = 15,
     k: int = 10,
 ) -> Dict[str, Any]:
     """
@@ -262,6 +326,28 @@ def run_s4_llm_brief(
         user_payload_str = f"{profile_text}\n\n{wrap_untrusted_backlog_xml(repo_ctx, digest, t0_iso)}"
 
     prompt_sha256 = hashlib.sha256((DEFAULT_SYSTEM_INSTRUCTION + "\n---\n" + user_payload_str).encode("utf-8")).hexdigest()
+    expected_pinned = {
+        "model": PINNED_MODEL,
+        "temperature": PINNED_TEMPERATURE,
+        "thinking_level": PINNED_THINKING_LEVEL,
+        "max_output_tokens": PINNED_MAX_OUTPUT_TOKENS,
+        "search_grounding": PINNED_SEARCH_GROUNDING,
+    }
+    resumed = _try_resume_s4_archive(
+        raw_archive_path=raw_archive_path,
+        prompt_sha256=prompt_sha256,
+        expected_pinned=expected_pinned,
+        digest=digest,
+        repo=repo,
+        t0_iso=t0_iso,
+        prompt_profile=prompt_profile,
+        used_fallback_digest=used_fallback_digest,
+        k=k,
+        ledger=ledger,
+    )
+    if resumed is not None:
+        return resumed
+
     attempts_log: List[Dict[str, Any]] = []
     parsed_json: Optional[Dict[str, Any]] = None
     last_err = ""
@@ -321,6 +407,8 @@ def run_s4_llm_brief(
         except Exception as e:
             latency = time.monotonic() - t_start
             last_err = f"{type(e).__name__}: {e}"
+            if call_fn is None and rate_limiter is not None and any(tok in last_err for tok in ("503", "UNAVAILABLE", "502", "504")):
+                rate_limiter.refund_last(est_req_tokens)
             attempts_log.append({
                 "attempt": attempt + 1,
                 "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -333,9 +421,9 @@ def run_s4_llm_brief(
                 if "PerDay" in last_err or ("FreeTier" in last_err and "retry in" in last_err and "h" in last_err.split("retry in")[-1][:8]):
                     break
                 if any(tok in last_err for tok in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE", "502", "504")):
-                    time.sleep(min(62.0, 12.0 * (2 ** attempt)))
+                    time.sleep(min(30.0, 6.0 * (1.4 ** attempt)))
                 else:
-                    time.sleep(2.0 * (2 ** attempt))
+                    time.sleep(min(30.0, 2.0 * (2 ** attempt)))
                 continue
             if raw_archive_path:
                 os.makedirs(os.path.dirname(os.path.abspath(raw_archive_path)), exist_ok=True)

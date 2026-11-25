@@ -334,3 +334,21 @@ Prior to ratifying Amendment 5 (committed baseline `8d5c807`):
 #### 3. Secondary Diagnostic Model (`mercury-3` — Strictly Non-Gating)
 * **Secondary Comparison (`S4_llm_mercury3`):** Run Inception Labs **`mercury-3`** (`https://api.inceptionlabs.ai/v1/chat/completions`, `reasoning_effort="medium"`, `temperature=0.5`, `1M` context, Free Tier `100M` token grant, `1M TPM`) on the identical `T_eval` shared digests strictly as a **descriptive secondary diagnostic** alongside `S4_deterministic`, `S0_templated`, and `FIFO`.
 * **Mandatory Memorization Disclosure:** Because `mercury-3` was released **October 19, 2026** with **no published pre-cutoff training date**, `T_eval_1..6` (`May 15 – Nov 16, 2026`) overlaps its pre-release timeline. Consequently, `S4_llm_mercury3` **cannot establish anti-memorization validity** and **is excluded from triggering `CLEAR WIN (GO)`**. Any post-cutoff `item_created_post_cutoff` sensitivity (`created_at > 2026-10-19`) is reported separately if powered.
+
+---
+
+### Amendment 6: Transient-503 Resilience (`gemini-3.5-flash-lite`) & Secondary `mercury-3` Effort Cap Fix
+**Date Registered:** November 25, 2026 (`2026-11-25T20:20:00+05:30` / `2026-11-25T14:50:00Z`)  
+**Status:** RATIFIED & LOCKED  
+**Author:** Aman Kumar
+
+#### 1. Disclosure of Pre-Existing Observations & Zero `S4_llm` `T_eval` Exposure
+Prior to Amendment 6 (`cc166b6`):
+1. **`S4_llm` (`gemini-3.5-flash-lite`):** **Zero `T_eval` runs have been executed** and prompt text (`DEFAULT_SYSTEM_INSTRUCTION`, `PROMPT_PROFILES`) remains byte-identical. On `T_dev` probes (`19:34–20:16 IST`), `gemini-3.5-flash-lite` exhibited ~60–75% probabilistic HTTP `503 UNAVAILABLE` high-demand rejections on individual attempts while succeeding cleanly under identical parameters once a retry got through (`eslint_eslint_t_dev_1.json`, `ThinkingLevel.MEDIUM`, attempt 3, `10` findings).
+2. **Deterministic Baselines & `S4_llm_mercury3` (`mercury-3`):** Under `--run-eval --skip-gemini --with-mercury` at `cc166b6`, aggregate `T_eval` scorecards (`final_eval_results.json`) were never computed or inspected. However, per-unit stdout printed `hits30` on units `01..32` (`caddyserver/caddy` through `junegunn/fzf@2026-06-15`) for `S4_llm_mercury3 (reasoning_effort="medium")` before failing on unit `#33` (`junegunn/fzf@2026-07-16`), where `reasoning_effort="medium"` emitted `31,157` / `62,314` / `124,810` `reasoning_tokens` hitting `finish_reason="length"` across `32768`, `65536`, and `131072` `max_tokens`. Probing that exact failing unit at `reasoning_effort="low"` completed cleanly in `36.7s` (`finish_reason="stop"`, `24,693` reasoning tokens, `12` candidates).
+
+#### 2. Ratified Operational Updates
+1. **Primary `S4_llm` (`gemini-3.5-flash-lite`) Transport Resilience:** Keeping `model="gemini-3.5-flash-lite"`, `temperature=0.0`, `thinking_level="MEDIUM"`, `max_output_tokens=8192`, and `search_grounding=False` **strictly unchanged**:
+   - Raise transient transport/503 retry limit from `max_retries=3` to **`max_retries=15`** (capped backoff `<= 30s`, identical byte-for-byte prompt, refunding TPM budget on HTTP `503` rejections while keeping `min_interval_s=4.5` RPM spacing). Resampling after any schema-valid HTTP `200` response remains strictly prohibited.
+   - Enable deterministic **checkpoint resume** on `raw_archive_path`: a cached response is reused *only* if `prompt_sha256` and all `pinned_params` match byte-for-byte, the last logged attempt succeeded (`status == "ok"`), and the raw output passes `_parse_json_response` + `verify_brief_findings`.
+2. **Secondary Non-Gating `S4_llm_mercury3` (`mercury-3`) Effort Pin Update:** Update `MERCURY_REASONING_EFFORT` from `"medium"` to **`"low"`** and `MERCURY_MAX_TOKENS` from `32768` to **`49152`** to eliminate runaway item-enumeration scratchpads. All prior aborted `"medium"` `T_eval` partial responses (`01..32`) are discarded, and `S4_llm_mercury3` re-executes uniformly across all `20` `T_dev` and `60` `T_eval` units under `"low"` (still strictly non-gating per Amendment 5 §3).

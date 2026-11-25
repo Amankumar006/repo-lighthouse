@@ -2,7 +2,7 @@
 
 This registry tracks **every file** in `repo-lighthouse`, documenting its path, categorization, purpose, read/write permissions for agents, and cryptographic integrity.
 
-**Last Updated:** 2026-11-25 (Updated for Amendment 5 Pre-Eval Freeze, `mercury-3` Dev Tuning & 60 `T_eval` Collection)  
+**Last Updated:** 2026-11-25 (Updated for Amendment 6 Transient-503 Resilience & `mercury-3` Low-Effort Pin)  
 **Integrity Policy:** Files marked `LOCKED` must never be modified by agents during benchmark runs.
 
 ---
@@ -75,8 +75,8 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 | **`src/maintainer_brief/verifier.py`** | Source Code | `READ-WRITE` | Mechanical grounding & cited-fact verifier checking items against clean digest | Grounding Guard |
 | **`src/maintainer_brief/baselines.py`** | Source Code | `READ-WRITE` | Historical `FIFO`, `LIFO`, tunable `S0`, `S0_templated`, and tunable `S2_adapted` | Baseline Systems |
 | **`src/maintainer_brief/features.py`** | Source Code | `READ-WRITE` | `S4_deterministic` pre-$T_0$ feature extractor & `T_dev` coordinate ascent tuner | Ablation System |
-| **`src/maintainer_brief/llm_agent.py`** | Source Code | `READ-WRITE` | Pinned `gemini-3.5-flash-lite` primary `S4_llm` runner, `120k` token guard, sliding TPM pacer & raw log | Primary System |
-| **`src/maintainer_brief/mercury_agent.py`** | Source Code | `READ-WRITE` | Secondary diagnostic `mercury-3` wrapper (`reasoning_effort="medium"`, `max_tokens=32768`) & verifier | Secondary Diagnostic |
+| **`src/maintainer_brief/llm_agent.py`** | Source Code | `READ-WRITE` | Pinned `gemini-3.5-flash-lite` primary `S4_llm` runner, `max_retries=15` 503 resilience & archive resume | Primary System |
+| **`src/maintainer_brief/mercury_agent.py`** | Source Code | `READ-WRITE` | Secondary diagnostic `mercury-3` wrapper (`reasoning_effort="low"`, `max_tokens=49152`) & resume | Secondary Diagnostic |
 | **`src/repokeeper/__init__.py`** | Source Code | `READ-WRITE` | Package init for decoupled RepoKeeper patrol module | Baseline Source |
 | **`src/repokeeper/patrol.py`** | Source Code | `READ-WRITE` | Decoupled `scan_stale_issues`, `scan_ci_failures`, and mutation stub | Baseline Source |
 | **`scripts/snapshot_collector.py`** | Tooling | `READ-WRITE` | Deterministic GitHub API collector and stratified sampler (Nov 24) | Data Engineering |

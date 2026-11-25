@@ -6,6 +6,17 @@ This document tracks all version-controlled milestones, commit history, and bran
 
 ## 📌 Commit History Log
 
+### Commit `cc166b6` (Amendment 5 Pre-Eval Freeze & 60 Held-Out `T_eval` Snapshots)
+* **Commit:** `cc166b6`
+* **Date:** 2026-11-25 19:33:40 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `chore(phase2)`
+* **Subject:** freeze Amendment 5 S4 code, T_dev configs, and 60 T_eval snapshots
+* **Files Added/Modified:**
+  - `docs/protocol_locked.md` (Amendment 5), `src/maintainer_brief/{llm_agent,mercury_agent}.py`, `scripts/run_historical_eval.py`, `tests/test_maintainer_brief.py`.
+  - `benchmarks/replay_eval/collection_manifest.json` (`10` repos × `6` cutoffs, `759` clean Tier A outcomes, `1.17%` taint share), `benchmarks/results/phase2_dev/tuned_configs.json` (`mercury-3` `medium` dev tuning).
+  - Updated tracking docs and `.agents/manifest.json` (`84` files).
+
 ### Commit `8d5c807` (Amendment 4, `T_dev` Tuning, Gate G4 Audit Pass & Quota Pause)
 * **Commit:** `8d5c807`
 * **Date:** 2026-11-25 11:24:00 +0530

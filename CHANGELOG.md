@@ -10,8 +10,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Scheduled / Next Milestones
-- **Execute Held-Out `T_eval_1..6` Benchmark Pass (Deadline: 2026-11-28):** Run all 6 locked deterministic baselines (`FIFO`, `LIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`), `S4_llm_mercury3` secondary diagnostic, and `S4_llm` (`gemini-3.5-flash-lite`, pending resolution of temporary upstream HTTP `503 UNAVAILABLE` on large backlog prompts).
+- **Run Unified Amendment 6 `T_dev` Tuning + Held-Out `T_eval_1..6` Pass (Deadline: 2026-11-28):** Re-tune `S4_llm` (`gemini-3.5-flash-lite`) and `S4_llm_mercury3` (`mercury-3`, `reasoning_effort="low"`) on `T_dev` and execute the locked single $\le 24\text{h}$ held-out `T_eval` evaluation pass.
 - **$T_0 + 14$ Check (Dec 8, 2026):** Run descriptive prospective outcome audit on frozen Nov 24 snapshots.
+
+---
+
+## [0.8.1] - 2026-11-25 (Amendment 6: 503 Transport Resilience & `mercury-3` Low-Effort Cap)
+
+### Added & Changed
+- **Protocol Amendment 6 ([docs/protocol_locked.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md)):** Disclosed `[M3 01..32]` partial `S4_llm_mercury3` (`reasoning_effort="medium"`) run hitting `finish=length` (`31k–124k` reasoning tokens) at `junegunn/fzf@2026-07-16` while confirming zero `S4_llm` (`gemini-3.5-flash-lite`) `T_eval` runs and zero inspected `T_eval` aggregate scorecards.
+- **Transient-503 Resilience & Idempotent Archive Resume ([src/maintainer_brief/llm_agent.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/src/maintainer_brief/llm_agent.py)):** Raised `max_retries=15` (`<=30s` backoff, TPM budget refund on server `503` while maintaining `min_interval_s=4.5`) and added strict `(prompt_sha256, pinned_params, status=="ok")` checkpoint resume.
+- **Secondary `mercury-3` Pin Update ([src/maintainer_brief/mercury_agent.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/src/maintainer_brief/mercury_agent.py)):** Switched `MERCURY_REASONING_EFFORT="low"` and `MERCURY_MAX_TOKENS=49152` after verifying `junegunn/fzf@2026-07-16` completes cleanly in `36.7s` (`finish=stop`, `12` candidates); discarded aborted `"medium"` partial outputs.
 
 ---
 

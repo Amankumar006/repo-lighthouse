@@ -199,7 +199,7 @@ def test_baselines_and_s4_llm_mock_ledger():
     # Mercury 3 secondary wrapper test
     def fake_mercury(req_body):
         assert req_body["model"] == "mercury-3"
-        assert req_body["reasoning_effort"] == "medium"
+        assert req_body["reasoning_effort"] == "low"
         return {
             "id": "m3-1",
             "model": "mercury-3",
@@ -210,3 +210,20 @@ def test_baselines_and_s4_llm_mock_ledger():
     m_out = run_mercury3_brief(snap, call_fn=fake_mercury)
     assert m_out["system"] == "S4_llm_mercury3"
     assert [f["target_item"] for f in m_out["top_findings"]] == [2]
+
+    # Checkpoint resume reuses valid matching archive without re-invoking model API
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        arc = os.path.join(td, "brief.json")
+        run_s4_llm_brief(snap, ledger=CostLedger(0.50), raw_archive_path=arc, call_fn=fake_call)
+        def fail_if_called(*args, **kwargs):
+            raise AssertionError("Should resume from valid archive without API call")
+        resumed = run_s4_llm_brief(snap, ledger=CostLedger(0.50), raw_archive_path=arc, call_fn=fail_if_called)
+        assert resumed["resumed_from_archive"] is True
+        assert [f["target_item"] for f in resumed["top_findings"]] == [1]
+
+        marc = os.path.join(td, "mbrief.json")
+        run_mercury3_brief(snap, raw_archive_path=marc, call_fn=fake_mercury)
+        m_resumed = run_mercury3_brief(snap, raw_archive_path=marc, call_fn=fail_if_called)
+        assert m_resumed["resumed_from_archive"] is True
+        assert [f["target_item"] for f in m_resumed["top_findings"]] == [2]

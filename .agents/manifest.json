@@ -1,14 +1,14 @@
 {
   "project": "repo-lighthouse",
-  "version": "0.8.0",
-  "last_updated": "2026-11-25T14:03:20.021104+00:00",
+  "version": "0.8.1",
+  "last_updated": "2026-11-25T14:49:30.991327+00:00",
   "total_tracked_files": 84,
   "files": {
     ".agents/FILES.md": {
       "category": "agent_registry",
       "access": "read-write",
-      "size_bytes": 15329,
-      "sha256": "d5fc06719a026839d0967c45369386c1027dc7c39bece0f262cd6a1e161877c1",
+      "size_bytes": 15314,
+      "sha256": "f93c11b531c6eed841fcb533102c8f956c6784e54cdf210f8375f0db50ac9b43",
       "locked": false
     },
     ".agents/README.md": {
@@ -49,8 +49,8 @@
     "CHANGELOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 14326,
-      "sha256": "ea178545415e90c25d794c3b886fec0cdbe9fac771da714dbe2eadd7f1e58498",
+      "size_bytes": 15586,
+      "sha256": "205ad78bdf220deae8baba0a21da33f8e8ffec9a7dd9faf28119aa688bfe73b7",
       "locked": false
     },
     "CONTRIBUTING.md": {
@@ -63,22 +63,22 @@
     "EXPERIMENT_TRACKER.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 11568,
-      "sha256": "ce476fc320a57c921037a6c050fa337df37c48ef0c25bf8cb8f627ec03fd5c43",
+      "size_bytes": 11647,
+      "sha256": "5a81cdf66a5875786aaf9bbc5d9449a21477a268559c1b1aa82e7464042be8ed",
       "locked": false
     },
     "GITLOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 8067,
-      "sha256": "77dc41b2d3a61661a7f697e233019b2b6a7c9fa2d1a28b674c1b0b73e15b652d",
+      "size_bytes": 8855,
+      "sha256": "a6a009d99385f4976e042ef21578b5caa34ed3b00133e094ae7bf3832e49325d",
       "locked": false
     },
     "README.md": {
       "category": "documentation",
       "access": "read-write",
-      "size_bytes": 8855,
-      "sha256": "48827acca1be61bc1c12a3d48cfd6e91d61512825336b8463a4ab816f0d42475",
+      "size_bytes": 8899,
+      "sha256": "a1ea203b8f4aae9d70c67922d54cd2e1c4f7930d35866e3ebbae8543b4e7fe3a",
       "locked": false
     },
     "benchmarks/corpus_intake.json": {
@@ -399,8 +399,8 @@
     "docs/protocol_locked.md": {
       "category": "protocol",
       "access": "read-only",
-      "size_bytes": 45153,
-      "sha256": "37d25c5c9f6200fe316a4850a3e0fc52048ee93d07aff80786c5b094cc1726a2",
+      "size_bytes": 48206,
+      "sha256": "491c9a211424f3b22b2eaa09ddcdd5653848639e42d029bcdff6c5e6c091ff34",
       "locked": true
     },
     "docs/research/outcome_based_evaluation.md": {
@@ -483,16 +483,16 @@
     "src/maintainer_brief/llm_agent.py": {
       "category": "source_code",
       "access": "read-write",
-      "size_bytes": 17455,
-      "sha256": "71e558688db43a523697ecbd5e26c08ae71712778c63ce33a055c6f8a8a5bd44",
+      "size_bytes": 20989,
+      "sha256": "963472ad6e14042190392aa13159b583dbcc07aac1f50cc9e4a939333575ee66",
       "locked": false
     },
     "src/maintainer_brief/mercury_agent.py": {
       "category": "source_code",
       "access": "read-write",
       "locked": false,
-      "size_bytes": 8334,
-      "sha256": "903116421a50c3a24e0f662f00946819ede3009fff5645909572110455e65837"
+      "size_bytes": 10922,
+      "sha256": "c2fe687696d7c8f47acbb186f0bef9a3946dd96ee94c2fde430bd56b43efe1f7"
     },
     "src/maintainer_brief/security.py": {
       "category": "source_code",
@@ -574,8 +574,8 @@
     "tests/test_maintainer_brief.py": {
       "category": "test_suite",
       "access": "read-write",
-      "size_bytes": 9518,
-      "sha256": "aa2e23f46a89890fd1afc5ec5d02debc2674ba941bb2e0ca9736072f874cc161",
+      "size_bytes": 10531,
+      "sha256": "996b87f945f9995d5e53f7caba572a5d615ba02c8278c4920db52b0e63f5ad5d",
       "locked": false
     },
     "tests/test_s2_runner.py": {

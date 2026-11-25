@@ -23,8 +23,53 @@ from replay.reconstructor import apply_shared_input_digest, parse_ts
 MERCURY_ENDPOINT = "https://api.inceptionlabs.ai/v1/chat/completions"
 MERCURY_MODEL = "mercury-3"
 MERCURY_TEMPERATURE = 0.5
-MERCURY_REASONING_EFFORT = "medium"
-MERCURY_MAX_TOKENS = 32768  # Covers reasoning_tokens + structured JSON response on mercury-3
+MERCURY_REASONING_EFFORT = "low"
+MERCURY_MAX_TOKENS = 49152  # Headroom for reasoning_tokens + JSON completion under effort=low
+
+
+def _try_resume_mercury_archive(
+    raw_archive_path: Optional[str],
+    prompt_sha256: str,
+    expected_pinned: Dict[str, Any],
+    digest: List[Dict[str, Any]],
+    repo: str,
+    t0_iso: str,
+    prompt_profile: str,
+    k: int,
+) -> Optional[Dict[str, Any]]:
+    if not raw_archive_path or not os.path.exists(raw_archive_path):
+        return None
+    try:
+        with open(raw_archive_path, "r", encoding="utf-8") as af:
+            cached = json.load(af)
+        if cached.get("prompt_sha256") != prompt_sha256 or cached.get("pinned_params") != expected_pinned:
+            return None
+        attempts = cached.get("attempts") or []
+        if not attempts or attempts[-1].get("status") != "ok":
+            return None
+        last = attempts[-1]
+        parsed_json = _parse_json_response(last.get("raw_text") or "")
+        verified, rejected = verify_brief_findings(parsed_json["candidates"], digest, repo, max_items=k)
+        return {
+            "system": "S4_llm_mercury3",
+            "repo": repo,
+            "t0": t0_iso,
+            "prompt_profile": prompt_profile,
+            "prompt_sha256": prompt_sha256,
+            "resumed_from_archive": True,
+            "attempts_count": len(attempts),
+            "verifier_rejected_count": len(rejected),
+            "tokens": cached.get("tokens") or {"prompt": 0, "completion": 0, "total": 0},
+            "model_meta": {
+                "model_returned": last.get("model_returned"),
+                "response_id": last.get("response_id"),
+                "latency_s": last.get("latency_s"),
+            },
+            "top_findings": verified,
+            "verifier_rejections": rejected,
+        }
+    except Exception:
+        return None
 
 
 def run_mercury3_brief(
@@ -33,7 +78,7 @@ def run_mercury3_brief(
     prompt_profile: str = "v1_balanced",
     api_key: Optional[str] = None,
     call_fn: Optional[Callable[[Dict[str, Any]], Dict[str, Any]]] = None,
-    max_retries: int = 3,
+    max_retries: int = 5,
     k: int = 10,
 ) -> Dict[str, Any]:
     """
@@ -77,6 +122,24 @@ def run_mercury3_brief(
         )
         user_payload_str = f"{profile_text}\n\n{wrap_untrusted_backlog_xml(repo_ctx, digest, t0_iso)}"
     prompt_sha256 = hashlib.sha256((DEFAULT_SYSTEM_INSTRUCTION + "\n---\n" + user_payload_str).encode("utf-8")).hexdigest()
+    expected_pinned = {
+        "model": MERCURY_MODEL,
+        "temperature": MERCURY_TEMPERATURE,
+        "reasoning_effort": MERCURY_REASONING_EFFORT,
+        "max_tokens": MERCURY_MAX_TOKENS,
+    }
+    resumed = _try_resume_mercury_archive(
+        raw_archive_path=raw_archive_path,
+        prompt_sha256=prompt_sha256,
+        expected_pinned=expected_pinned,
+        digest=digest,
+        repo=repo,
+        t0_iso=t0_iso,
+        prompt_profile=prompt_profile,
+        k=k,
+    )
+    if resumed is not None:
+        return resumed
 
     req_body = {
         "model": MERCURY_MODEL,
@@ -98,6 +161,8 @@ def run_mercury3_brief(
 
     for attempt in range(max_retries + 1):
         t_start = time.monotonic()
+        raw_text_preview = None
+        finish_reason = None
         try:
             if call_fn is not None:
                 data = call_fn(req_body)
@@ -111,11 +176,14 @@ def run_mercury3_brief(
                     },
                     method="POST",
                 )
-                with urllib.request.urlopen(req, timeout=90) as resp:
+                with urllib.request.urlopen(req, timeout=120) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
 
             latency = time.monotonic() - t_start
-            raw_text = (((data.get("choices") or [{}])[0]).get("message") or {}).get("content") or ""
+            ch = (data.get("choices") or [{}])[0]
+            finish_reason = ch.get("finish_reason")
+            raw_text = (ch.get("message") or {}).get("content") or ""
+            raw_text_preview = raw_text[:1000]
             usage = data.get("usage") or {}
             in_tok = int(usage.get("prompt_tokens") or 0)
             out_tok = int(usage.get("completion_tokens") or 0)
@@ -131,6 +199,7 @@ def run_mercury3_brief(
                 "model_requested": MERCURY_MODEL,
                 "model_returned": data.get("model"),
                 "response_id": data.get("id"),
+                "finish_reason": finish_reason,
                 "prompt_tokens": in_tok,
                 "completion_tokens": out_tok,
                 "total_tokens": tot_tok,
@@ -148,11 +217,13 @@ def run_mercury3_brief(
                 "attempt": attempt + 1,
                 "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "latency_s": round(latency, 3),
+                "finish_reason": finish_reason,
+                "raw_preview": raw_text_preview,
                 "status": "error",
                 "error": last_err,
             })
             if attempt < max_retries:
-                time.sleep(2.0 * (2 ** attempt))
+                time.sleep(min(30.0, 2.0 * (2 ** attempt)))
                 continue
             if raw_archive_path:
                 os.makedirs(os.path.dirname(os.path.abspath(raw_archive_path)), exist_ok=True)
