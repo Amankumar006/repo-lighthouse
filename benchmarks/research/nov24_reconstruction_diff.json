@@ -1,0 +1,74 @@
+{
+  "repos": {
+    "Delgan/loguru": {
+      "t0": "2026-11-24T08:31:11.953669+00:00",
+      "frozen_open_count": 255,
+      "reconstructed_open_count": 255,
+      "manifest": {
+        "candidates_discovered": 255,
+        "closed_before_t0_filtered": 0,
+        "open_at_t0_total": 255,
+        "exact_count": 254,
+        "reconstructed_count": 1,
+        "tainted_excluded_count": 0
+      },
+      "missing_from_recon": [],
+      "extra_in_recon": [],
+      "title_mismatches": [],
+      "label_mismatches": [],
+      "type_mismatches": [],
+      "comment_count_mismatches": [],
+      "check_conclusion_mismatches": [],
+      "head_commit_match": true,
+      "latest_release_match": true,
+      "passed": true
+    },
+    "fastapi/typer": {
+      "t0": "2026-11-24T08:31:11.953669+00:00",
+      "frozen_open_count": 47,
+      "reconstructed_open_count": 47,
+      "manifest": {
+        "candidates_discovered": 47,
+        "closed_before_t0_filtered": 0,
+        "open_at_t0_total": 47,
+        "exact_count": 47,
+        "reconstructed_count": 0,
+        "tainted_excluded_count": 0
+      },
+      "missing_from_recon": [],
+      "extra_in_recon": [],
+      "title_mismatches": [],
+      "label_mismatches": [],
+      "type_mismatches": [],
+      "comment_count_mismatches": [],
+      "check_conclusion_mismatches": [],
+      "head_commit_match": true,
+      "latest_release_match": true,
+      "passed": true
+    },
+    "pallets/flask": {
+      "t0": "2026-11-24T08:31:11.953669+00:00",
+      "frozen_open_count": 4,
+      "reconstructed_open_count": 4,
+      "manifest": {
+        "candidates_discovered": 4,
+        "closed_before_t0_filtered": 0,
+        "open_at_t0_total": 4,
+        "exact_count": 4,
+        "reconstructed_count": 0,
+        "tainted_excluded_count": 0
+      },
+      "missing_from_recon": [],
+      "extra_in_recon": [],
+      "title_mismatches": [],
+      "label_mismatches": [],
+      "type_mismatches": [],
+      "comment_count_mismatches": [],
+      "check_conclusion_mismatches": [],
+      "head_commit_match": true,
+      "latest_release_match": true,
+      "passed": true
+    }
+  },
+  "all_passed": true
+}

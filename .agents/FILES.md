@@ -2,7 +2,7 @@
 
 This registry tracks **every file** in `repo-lighthouse`, documenting its path, categorization, purpose, read/write permissions for agents, and cryptographic integrity.
 
-**Last Updated:** 2026-11-25 (Updated for Ratified Protocol Amendment 3)  
+**Last Updated:** 2026-11-25 (Updated for Historical Collector & Nov 24 Differential Validation)  
 **Integrity Policy:** Files marked `LOCKED` must never be modified by agents during benchmark runs.
 
 ---
@@ -12,7 +12,7 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 | File Path | Category | Status / Access | Description | Primary Component / Role |
 | :--- | :--- | :--- | :--- | :--- |
 | **`README.md`** | Documentation | `READ-WRITE` | Primary project overview, Phase 2 status, and directory index | Project Navigation |
-| **`CHANGELOG.md`** | Tracking | `READ-WRITE` | Keep-a-Changelog release history (`0.1.0`–`0.5.0`) and roadmap | Project Versioning |
+| **`CHANGELOG.md`** | Tracking | `READ-WRITE` | Keep-a-Changelog release history (`0.1.0`–`0.6.0`) and roadmap | Project Versioning |
 | **`GITLOG.md`** | Tracking | `READ-WRITE` | Detailed commit log, conventions, and verified SHA history | Version Control |
 | **`EXPERIMENT_TRACKER.md`** | Tracking | `READ-WRITE` | Feasibility study roadmap, gate matrix, Amendment 3 rule, and Phase 1 archive | Experiment Operations |
 | **`CONTRIBUTING.md`** | Documentation | `READ-WRITE` | Developer setup, reproducibility guide, and safety rules | Developer Operations |
@@ -57,13 +57,22 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 | **`benchmarks/results/s2/audit_report.md`** | Evaluation Output | `READ-ONLY` | $S2_{\text{adapted}}$ implementation & zero-write audit report | Quality Assurance |
 | **`benchmarks/research/gh_aw_audit.md`** | Research Audit | `READ-ONLY` | Inspection of `gh-aw v1.2.2`, trial sandboxing, and `--logical-repo` | Track B Research |
 | **`benchmarks/research/s2_s3_track_b_audit.md`** | Research Audit | `READ-ONLY` | Qualitative assessment of native S2 CLI and S3 RepoHeart barriers | Track B Research |
+| **`benchmarks/research/nov24_reconstruction_diff.json`** | Validation Data | `READ-ONLY` | Differential validation output reconstructing Nov 24 $T_0$ (`306/306` exact/reconstructed pass) | Collector Verification |
+| **`benchmarks/research/nov24_reconstruction_diff.md`** | Validation Report | `READ-ONLY` | Summary report of Nov 24 differential gate and resolved schema/pagination bugs | Collector Verification |
+| **`src/replay/__init__.py`** | Source Code | `READ-WRITE` | Package exports for Phase 2 historical replay collector | Collector Package |
+| **`src/replay/models.py`** | Source Code | `READ-WRITE` | Locked $T_{\text{dev}}/T_{\text{eval}}$ schedules, truncation budgets, and bot classifiers | Collector Package |
+| **`src/replay/github_client.py`** | Source Code | `READ-WRITE` | Read-only GitHub GraphQL/REST wrapper with mutation guard and retry backoff | Collector Package |
+| **`src/replay/reconstructor.py`** | Source Code | `READ-WRITE` | Pure lifecycle/rename/edit/label/draft/SHA reconstructors, Tier A/B outcomes & digest | Collector Package |
+| **`src/replay/collector.py`** | Source Code | `READ-WRITE` | Point-in-time GraphQL/REST snapshot orchestrator with full pagination | Collector Package |
 | **`src/repokeeper/__init__.py`** | Source Code | `READ-WRITE` | Package init for decoupled RepoKeeper patrol module | Baseline Source |
 | **`src/repokeeper/patrol.py`** | Source Code | `READ-WRITE` | Decoupled `scan_stale_issues`, `scan_ci_failures`, and mutation stub | Baseline Source |
 | **`scripts/snapshot_collector.py`** | Tooling | `READ-WRITE` | Deterministic GitHub API collector and stratified sampler (Nov 24) | Data Engineering |
+| **`scripts/historical_collector.py`** | Tooling | `READ-WRITE` | CLI runner for `--validate-nov24`, `--collect-dev`, and `--collect-eval` | Data Engineering |
 | **`scripts/s0_baseline.py`** | Tooling | `READ-WRITE` | Deterministic heuristic rule-based maintainer analyzer (S0) | Baseline Systems |
 | **`scripts/s2_repokeeper_runner.py`** | Tooling | `READ-WRITE` | Sandboxed Track A mock runner (`MockGitHubClient`, `freezegun`, circuit breaker) | Baseline Systems |
 | **`scripts/prepare_ground_truth.py`** | Tooling | `READ-WRITE` | Phase 1 synthetic regression generator & Cohen's Kappa calculator | Regression Tooling |
 | **`scripts/score_evaluator.py`** | Tooling | `READ-WRITE` | Phase 1 regression retrieval & composite scoring engine | Regression Tooling |
+| **`tests/test_historical_collector.py`** | Test Suite | `READ-WRITE` | Unit tests for point-in-time inversion, tainting, outcome tiers, and shared digest | CI Regression |
 | **`tests/test_s2_runner.py`** | Test Suite | `READ-WRITE` | Unit tests for S2 schema parity, circuit breaker, clock freeze, and SHA-256 | CI Regression |
 | **`tests/test_score_evaluator.py`** | Test Suite | `READ-WRITE` | Unit tests for matching rules, zero-division guard, and S0 regression | CI Regression |
 | **`.agents/README.md`** | Agent Registry | `READ-WRITE` | Overview of the `.agents` registry and tracking mechanisms | Agent Operations |

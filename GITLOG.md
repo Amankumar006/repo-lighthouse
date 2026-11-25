@@ -6,6 +6,17 @@ This document tracks all version-controlled milestones, commit history, and bran
 
 ## 📌 Commit History Log
 
+### Commit `913b096` (Permanent Pre-Collector Protocol Freeze & Normalized Recall@10 Lock)
+* **Commit:** `913b096`
+* **Date:** 2026-11-25 10:00:35 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `docs(protocol)`
+* **Subject:** freeze protocol text pre-collector, lock R_norm@10, recompute real Tier A dev power, and set shared budget/cost caps
+* **Files Added/Modified:**
+  - `docs/protocol_locked.md`: Permanently froze §§1–9 + Amendments 1–3 prior to collector code; locked `R_norm, Tier A@10`, shared `120k`-token digest, `$15`/`$10` cost ceilings, identical-prompt retry rules, and Nov 24 differential gate.
+  - `benchmarks/corpus_intake.json`: Updated with recomputed strict Tier A dev counts (`245` clean Tier A, `0` tainted, `149` norm slots) and selection-bias / tie-break disclosures.
+  - `docs/designs/historical_replay_benchmark.md`, `docs/research/outcome_based_evaluation.md`, `EXPERIMENT_TRACKER.md`, `CHANGELOG.md`, `GITLOG.md`, `README.md`, `.agents/manifest.json`.
+
 ### Commit `b0509ad` (Amendment 3 Five Statistical Fixes & 10-Repo Intake Lock)
 * **Commit:** `b0509ad`
 * **Date:** 2026-11-25 04:41:25 +0530

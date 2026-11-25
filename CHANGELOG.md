@@ -10,11 +10,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned (Time-Boxed Through 2026-11-28)
-- **Phase 2 Collector Build:** Implement timeline/edit/force-push historical reconstructor for the locked 10-repository corpus ([benchmarks/corpus_intake.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/corpus_intake.json)).
-- **Equal `T_dev` Tuning & Freeze:** Tune `S0`, `S2_adapted`, `S4_deterministic`, and `S4_llm` identically on `T_dev_1..2` (`Jan 15 – Mar 17, 2026`), freezing all configs & `S4` code SHA prior to `T_eval`.
+- **Collect Locked `T_dev` Snapshots:** Collect `T_dev_1..2` (`Jan 15` / `Feb 15, 2026`) across the 10-repo corpus ([benchmarks/corpus_intake.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/corpus_intake.json)).
+- **Implement `S4` & Equal `T_dev` Tuning:** Implement `LIFO`, `FIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`, and `S4_llm`, tune on `T_dev`, and freeze configs & code SHA prior to `T_eval`.
 - **Single-Window `T_eval` Execution:** Run `S4_llm` (`gemini-3.8-flash`, `temperature=0.0`, `thinking_level="MEDIUM"`, Search Grounding OFF) across `T_eval_1..6` inside one $\le 24\text{h}$ UTC pass, archiving raw provider payloads.
 - **Clustered Inference & Decision:** Compute hierarchical 95% repo-and-cutoff bootstrap CIs and resolve `GO` / `INCONCLUSIVE` / `PIVOT`.
 - **$T_0 + 14$ Check (Dec 8, 2026):** Run descriptive prospective outcome audit on frozen Nov 24 snapshots.
+
+---
+
+## [0.6.0] - 2026-11-25 (Historical Replay Collector & Nov 24 Differential Validation Pass)
+
+### Added
+- **Point-in-Time Historical Collector (`src/replay/`, [scripts/historical_collector.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/scripts/historical_collector.py)):**
+  - Read-only `gh api` GraphQL + REST client (`ReadOnlyGitHubClient`) with exponential backoff and strict mutation blocking.
+  - Timeline/edit/force-push reconstructor (`reconstructor.py`, `collector.py`) with `RenamedTitleEvent` inversion, newest-to-oldest `userContentEdits` recovery, deleted-comment/edit taint isolation (`CommentDeletedEvent` pre/post-$T_0$ aware), bot/self-action/external-noise Tier A/B outcome stratification, and Amendment 3 §3 `120k`-token `apply_shared_input_digest`.
+  - Pagination for $>100$ comments, $>50$ reviews, $>100$ timeline items, and automatic `is:issue` / `is:pr` search splitting near the 1,000-result cap.
+- **Collector Unit Suite ([tests/test_historical_collector.py](file:///Users/amankumar/Aman/Agents/repo-lighthouse/tests/test_historical_collector.py)):** Added 8 unit tests covering lifecycle replay, `[rejected AI]` rename inversion, `userContentEdits` recovery, deleted comment taint, bot filtering, shared digest truncation, and search splitting (`16/16` total pytest passing).
+- **Nov 24 Differential Validation Gate ([benchmarks/research/nov24_reconstruction_diff.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/research/nov24_reconstruction_diff.json), [nov24_reconstruction_diff.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/research/nov24_reconstruction_diff.md)):**
+  - Reconstructed `Delgan/loguru` (`255/255`), `fastapi/typer` (`47/47`), and `pallets/flask` (`4/4`) at `2026-11-24T08:31:11.953669+00:00`: **`all_passed: true`**, `0` missing/extra items, `0` title/label/type/comment/check mismatches across all `306` frozen open items, and clean post-$T_0$ closure/label inversion on `loguru#1548`.
 
 ---
 
