@@ -18,6 +18,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.5.2] - 2026-11-25 (Final Pre-Collector Protocol Freeze & 5 Statistical Refinements)
+
+### Added & Changed
+- **Recomputed Real Tier A Power & Taint Audit (`T_dev_1..2`):** Re-evaluated all 10 locked repositories under strict Amendment 3 Tier A rules and taint checks (`benchmarks/corpus_intake.json`), confirming **`245` clean Tier A items (`122.5`/30d), `0` tainted, `12` Tier B only, and `149` normalized recall slots (`74.5`/30d)**.
+- **Normalized Recall@10 Primary Measure (`R_norm, Tier A@10`):** Locked $\frac{\sum |S_{r,k} \cap A_{r,k}|}{\sum \min(10, |A_{r,k}|)}$ as the primary evaluation measure (with Raw Tier A Outcome Recall@10 reported alongside).
+- **Selection Bias & Tie-Break Record:** Documented exact 4-step deterministic tie-break rules across the 14 qualifying candidates and disclosed selection bias toward active, moderately sized projects.
+- **Shared Input Budget, Cost Ceiling & Retry Rules:** Locked universal per-item truncation digest (`<=500` open items, `200`-char title, `600`-char body, `3` recent comments `<=300` chars, `120k` token cap), `$15.00 USD` Phase 2 cost ceiling (`$10.00` eval pass), and identical-prompt-only transient retries.
+- **Permanent Protocol Freeze & Nov 24 Differential Check:** Permanently froze `docs/protocol_locked.md` (§§1–9, Amendments 1–3) prior to starting collector implementation (`Amendment 4+` required thereafter).
+
+---
+
 ## [0.5.1] - 2026-11-25 (Amendment 3 Statistical Fixes & Pre-Collector Corpus Lock)
 
 ### Added & Changed

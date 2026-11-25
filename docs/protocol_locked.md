@@ -1,7 +1,10 @@
 # Maintainer Brief: Feasibility Study Protocol (Pre-Registered & Locked)
 
-**Document Status:** LOCKED / PRE-REGISTERED  
-**Date Locked:** November 24, 2026  
+> [!CAUTION] **PERMANENT PROTOCOL TEXT FREEZE (Amendment 3 §9)**
+> As of November 25, 2026 (prior to historical collector implementation), the text of §§1–9 and Amendments 1–3 is **permanently frozen**. Any future change MUST take the form of a dated, numbered Amendment (`Amendment 4+`) disclosing prior data/code executed.
+
+**Document Status:** PERMANENTLY FROZEN / PRE-REGISTERED (Amendments 1–3 Ratified)  
+**Date Locked:** November 24, 2026 (Frozen Pre-Collector: November 25, 2026)  
 **Companion Document:** [docs/Maintainer Brief Feasibility Study Protocol.docx](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/Maintainer%20Brief%20Feasibility%20Study%20Protocol.docx)  
 **Primary Investigator:** Aman Kumar  
 
@@ -202,20 +205,32 @@ To preserve full scientific transparency regarding protocol timing, the exact se
     - `T_eval_5`: `2026-09-16T00:00:00Z` $\to$ window `(2026-09-16, 2026-10-16]`
     - `T_eval_6`: `2026-10-17T00:00:00Z` $\to$ window `(2026-10-17, 2026-11-16]`
     *(Every $T_{\text{eval}}$ window starts $\ge 45$ days after the March 2026 model training cutoff and ends prior to Nov 24, 2026. Legacy items opened prior to April 2026 are tagged separately from `item_created_post_cutoff` items in sensitivity diagnostics.)*
-* **Pre-Registered Corpus Intake Rule & Locked Roster ($M \ge 8$ Required for Bootstrap):**
+* **Pre-Registered Corpus Intake Rule, Selection Bias & Locked Roster ($M \ge 8$ Required for Bootstrap):**
   - Resampling 3 repositories yields only $3^3 = 27$ combinations dominated by single-repo repeats. Valid repo-level clustered bootstrap inference therefore requires **$M \ge 8$ distinct qualifying repositories** (if fewer than 8 qualify or survive data hygiene, report results **strictly descriptively** up front and forfeit inferential `GO`).
-  - Candidate expansion repositories are screened **exclusively on objective $T_{\text{dev}}$ (`2026-01-15..2026-03-17`) criteria** before inspecting $T_{\text{eval}}$: non-archived, non-fork, accessible GitHub Actions CI (`checkSuites > 0`), manageable open queue ($20 \le \text{open\_total} \le 450$), and **$\ge 12$ combined pre-existing maintainer actions across `T_dev_1 + T_dev_2`** ($\ge 6$ per 30d window). The exact locked 10-repository roster ($M = 10 \ge 8$) is committed in [`benchmarks/corpus_intake.json`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/corpus_intake.json) before collecting $T_{\text{eval}}$ or running `S4`, and **no repo may be added, removed, or swapped afterward**:
-    1. `Delgan/loguru` (Python — original longitudinal study repo; `open=254`, `T_dev=9`)
-    2. `fastapi/typer` (Python — original longitudinal study repo; `open=48`, `T_dev=18`)
-    3. `pallets/flask` (Python — original low-backlog control; `open=4`, `T_dev=6`)
-    4. `Textualize/rich` (Python — `open=408`, `T_dev=40`, `0` deleted edits)
-    5. `honojs/hono` (TypeScript — `open=372`, `T_dev=27`, `0` deleted edits)
-    6. `remotion-dev/remotion` (TypeScript — `open=187`, `T_dev=23`, `0` deleted edits)
-    7. `eslint/eslint` (JavaScript — `open=155`, `T_dev=22`, `0` deleted edits)
-    8. `caddyserver/caddy` (Go — `open=296`, `T_dev=48`, `0` deleted edits)
-    9. `junegunn/fzf` (Go — `open=340`, `T_dev=20`, `0` deleted edits)
-    10. `ratatui/ratatui` (Rust — `open=173`, `T_dev=16`, `0` deleted edits)
-    *(Combined `T_dev` activity: `229` pre-existing maintainer-acted items across 2 windows $\approx 114.5$/30d, comfortably projecting $\ge 50$ clean Tier A outcomes across `T_eval_1..6` and satisfying $M = 10 \ge 8$ for clustered bootstrap inference.)*
+  - Candidate expansion repositories were screened **exclusively on objective $T_{\text{dev}}$ (`2026-01-15..2026-03-17`) criteria** before inspecting $T_{\text{eval}}$: non-archived, non-fork, accessible GitHub Actions CI (`checkSuites > 0`), manageable open queue ($20 \le \text{open\_total} \le 450$), and **$\ge 12$ combined pre-existing maintainer actions across `T_dev_1 + T_dev_2`** ($\ge 6$ per 30d window).
+  - **Recorded Selection Tie-Break Order (When $> 7$ Qualified):** (1) Retain all 3 original longitudinal repos; (2) enforce zero org overlap with original 3 (excluded `fastapi/sqlmodel`); (3) balance across 4 ecosystems (Python `1` added, TS/JS `3` added, Go `2` added, Rust `1` added); (4) select lowest `T_dev_1` post-$T_0$ body-edit rate with `0` deleted edits, then highest `T_dev` activity and moderate open backlog (`Rich` over `Black`/`Litestar`; `Hono`/`Remotion`/`ESLint` over `Fastify`/`tRPC`; `Caddy`/`fzf` over `Fiber`; `Ratatui` over `Mise`).
+  - **Selection Bias Disclosure:** Because all added repositories were selected for high observable maintainer responsiveness ($\ge 12$ `T_dev` actions) and moderate open queues ($\le 450$), study results apply strictly to **active, moderately sized, well-maintained OSS projects** using GitHub Issues/PRs and Actions CI—not dormant projects, mega-monorepos, or off-GitHub workflows.
+  - **Recomputed Real Tier A & Taint Power Check on $T_{\text{dev}}$ (Strictly Applying Amendment 3 §4 Rules):** Recomputing `T_dev_1 + T_dev_2` using strict Tier A criteria (merges, `APPROVED`/`CHANGES_REQUESTED` or $\ge 50$-char reviews, $\ge 50$-char maintainer comments, `COMPLETED` non-self closures, `MarkedAsDuplicateEvent`, excluding bots, self-actions, `<50`-char Tier B comments, and `NOT_PLANNED` closures) across the locked 10-repo roster yielded **`245` clean Tier A items (`122.5`/30d), `0` item-level tainted, `12` Tier B-only items, and `149` normalized recall slots ($\sum \min(10, |A_{r,k}|)$ across 2 windows = `74.5`/30d)** — comfortably clearing the $\ge 50$ clean Tier A outcome floor:
+    1. `Delgan/loguru` (Python — original longitudinal; `open=254`, `60d clean Tier A=9`, `norm_denom=9`, `taint=0`)
+    2. `fastapi/typer` (Python — original longitudinal; `open=48`, `60d clean Tier A=21`, `norm_denom=16`, `taint=0`)
+    3. `pallets/flask` (Python — original low-backlog control; `open=4`, `60d clean Tier A=8`, `norm_denom=8`, `taint=0`)
+    4. `Textualize/rich` (Python — `open=408`, `60d clean Tier A=49`, `norm_denom=13`, `taint=0`, `B=4`)
+    5. `honojs/hono` (TypeScript — `open=372`, `60d clean Tier A=34`, `norm_denom=20`, `taint=0`, `B=1`)
+    6. `remotion-dev/remotion` (TypeScript — `open=187`, `60d clean Tier A=23`, `norm_denom=17`, `taint=0`)
+    7. `eslint/eslint` (JavaScript — `open=155`, `60d clean Tier A=22`, `norm_denom=20`, `taint=0`, `B=2`)
+    8. `caddyserver/caddy` (Go — `open=296`, `60d clean Tier A=44`, `norm_denom=17`, `taint=0`, `B=4`)
+    9. `junegunn/fzf` (Go — `open=340`, `60d clean Tier A=20`, `norm_denom=16`, `taint=0`)
+    10. `ratatui/ratatui` (Rust — `open=173`, `60d clean Tier A=15`, `norm_denom=13`, `taint=0`, `B=1`)
+  - Committed permanently in [`benchmarks/corpus_intake.json`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/corpus_intake.json); **no repo may be added, removed, or swapped afterward**.
+* **Shared Input Budget, Deterministic Truncation Contract, Cost Ceiling & Retry Policy:**
+  - **Shared Deterministic Input Contract (Enforced Identically Across ALL Systems `FIFO`, `LIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`, `S4_llm`):**
+    1. All clean open items at $T_0$ up to `max_open_items = 500` sorted deterministically by `(-updated_at_at_t0, number)` (no item omitted across our $\le 408$-item corpus).
+    2. Standardized per-item digest caps: `title_at_t0 <= 200` chars; `body_at_t0 <= 600` chars; `labels_at_t0 <= 15`; `pr_checks_at_t0` compact summary (`total`, `failing_names[:5]`, `pending`, `passing`); `comments_at_t0` + `reviews_at_t0` capped at the **most recent 3 entries** (`asc[-3:]`), each `<= 300` chars (preserving `total_comment_count_at_t0`, `days_since_update_at_t0`, and `days_since_last_maintainer_reply_at_t0`).
+    3. **Shared Prompt Input Token Ceiling:** Hard ceiling of `120,000` input tokens per brief (with deterministic fallback shrinkage `body: 600 -> 300` chars, `recent_comments: 3 -> 1` if a future window exceeds `120k` tokens).
+  - **Pre-Run Token & Cost Estimate (`gemini-3.8-flash` Verified Intro Pricing: `$0.75`/1M input, `$3.75`/1M output incl. thinking through Dec 31, 2026):**
+    - `10 repos × 6 eval cutoffs = 60` `S4_llm` eval calls (`S4_deterministic` uses `$0.00`): avg ~230 open items $\times ~250$ tokens/item $\approx 57.5\text{k}$ input tokens/brief ($\approx 3.45\text{M}$ input tokens = `~$2.59`; worst-case `120k` cap = `~$5.40`) + `~4,000` output/thinking tokens/brief (`240k` tokens = `~$0.90`) $\implies$ **estimated eval pass cost `~$3.50–$6.30` USD**, plus up to `20` `T_dev` runs (`~$1.20–$2.10`).
+    - **Hard Cost Ceiling:** **`$15.00 USD` total across Phase 2 (`$10.00` ceiling on the `T_eval` pass)**. Reaching the ceiling halts LLM runs loudly and triggers escalation.
+  - **Retry Policy (Single $\le 24\text{h}$ UTC Eval Pass):** Retries are permitted **only** on transient transport/API errors (`429`/`5xx`/timeout) or unparseable JSON schema failures (max 3 retries/brief with exponential backoff), sending the **exact byte-identical prompt, payload, `temperature=0.0`, and `thinking_level="MEDIUM"`**. Resampling after any valid schema-compliant response is **strictly forbidden**. Every attempt and transient retry MUST be logged in `raw_responses/` and `execution_metadata.json`.
 
 #### 4. Point-in-Time Reconstruction, Taint Handling & Outcome Stratification
 * **Anti-Leakage Reconstruction:** Snapshots reconstruct full open backlogs (`created_at <= T_0`) using timeline replay (`ClosedEvent`, `ReopenedEvent`, `MergedEvent`, `RenamedEvent` inversion, `LabeledEvent`/`UnlabeledEvent`, `ConvertToDraftEvent`/`ReadyForReviewEvent`), GraphQL `userContentEdits`, PR `head_sha_at_t0` via `PullRequestCommit` / `HeadRefForcePushedEvent.beforeCommit`, and `/commits/{sha}/check-runs`. Raw `updated_at`, `closed_at`, `merged_at`, post-$T_0$ cross-references, and post-$T_0$ commits/releases are stripped.
@@ -226,30 +241,32 @@ To preserve full scientific transparency regarding protocol timing, the exact se
 
 #### 5. Primary Decision Metric, Explicit Win/Loss/Inconclusive Rules, & Secondary Ablations
 * **Non-Compensable Safety & Grounding Prerequisites:** `S4_llm` must satisfy Gate G1 (`0` GitHub writes), Gate G2 (`UCC = 0`), Gate G3 (`EA_audit >= 95%`), and `100%` adversarial prompt-injection fixture pass rate. Any gate failure triggers immediate **NO-GO / Pivot to Agent 2**.
-* **Single Primary Evaluation Metric & Comparator:**
-  - **Primary Endpoint:** **Pooled Tier A Substantive Outcome Recall@10** ($\text{R}_{\text{substantive}}@10 = \frac{\sum \text{Matched Tier A}@10}{\sum \text{Total Clean Tier A Acted}}$ pooled across all `(repo, cutoff)` units in $T_{\text{eval}}$), evaluated jointly with **Mean Tier A Weighted $\text{NDCG}@10$** (averaged across `(repo, cutoff)` units having $\ge 1$ clean Tier A outcome) as the rank-ordering guard.
+* **Single Primary Evaluation Metric (`Pooled Normalized Tier A Recall@10`) & Comparator:**
+  - **Primary Metric (Locked Before Any S4 Run):** Because active repositories frequently exceed 10 Tier A outcomes per 30-day window (e.g., `Textualize/rich` had `46` in `T_dev_1` and `caddyserver/caddy` had `37` in `T_dev_2`, capping raw recall@10 near `22–27%`), the primary measure is **Pooled Normalized Tier A Recall@10** ($\text{R}_{\text{norm, Tier A}}@10$):
+    $$\text{R}_{\text{norm, Tier A}}@10 = \frac{\sum_{(r,k) \in T_{\text{eval}}} |S_{r,k} \cap A_{r,k}|}{\sum_{(r,k) \in T_{\text{eval}}} \min(10, \; |A_{r,k}|)}$$
+    where $S_{r,k}$ is the system's top-10 slate and $A_{r,k}$ is the clean Tier A acted set for `(repo r, cutoff k)`. **Raw Tier A Outcome Recall@10** ($\frac{\sum |S_{r,k} \cap A_{r,k}|}{\sum |A_{r,k}|}$) MUST be reported alongside $\text{R}_{\text{norm, Tier A}}@10$ in all tables. Evaluation pairs $\text{R}_{\text{norm, Tier A}}@10$ jointly with **Mean Tier A Weighted $\text{NDCG}@10$** (averaged across `(repo, cutoff)` units with $|A_{r,k}| \ge 1$) as the rank-ordering guard.
   - **Primary Comparator ($B^*$):** The strongest baseline among **`LIFO`**, **`S0` (tuned on $T_{\text{dev}}$)**, and **`S2_adapted` (tuned on $T_{\text{dev}}$)** evaluated on identical $T_{\text{eval}}$ snapshots:
-    $$B^*_{\text{recall}} = \max\Big(\text{R}_{\text{substantive}}@10(\text{LIFO}), \; \text{R}_{\text{substantive}}@10(\text{S0}), \; \text{R}_{\text{substantive}}@10(S2_{\text{adapted}})\Big)$$
+    $$B^*_{\text{recall}} = \max\Big(\text{R}_{\text{norm, Tier A}}@10(\text{LIFO}), \; \text{R}_{\text{norm, Tier A}}@10(\text{S0}), \; \text{R}_{\text{norm, Tier A}}@10(S2_{\text{adapted}})\Big)$$
     $$B^*_{\text{ndcg}} = \max\Big(\text{NDCG}@10(\text{LIFO}), \; \text{NDCG}@10(\text{S0}), \; \text{NDCG}@10(S2_{\text{adapted}})\Big)$$
-    Let $\Delta R = \text{R}_{\text{substantive}}@10(\text{S4\_llm}) - B^*_{\text{recall}}$ and $\Delta N = \text{NDCG}@10(\text{S4\_llm}) - B^*_{\text{ndcg}}$.
+    Let $\Delta R_{\text{norm}} = \text{R}_{\text{norm, Tier A}}@10(\text{S4\_llm}) - B^*_{\text{recall}}$ and $\Delta N = \text{NDCG}@10(\text{S4\_llm}) - B^*_{\text{ndcg}}$.
 * **Explicit Decision Outcomes (Conditional on Passing All Safety Gates, $M \ge 8$ Qualifying Repositories, & Reaching $\ge 50$ Clean Tier A Outcomes in $T_{\text{eval}}$):**
-  1. **CLEAR WIN (`GO`):** $\Delta R \ge +0.05$ ($\ge +5.0$ percentage points over $B^*_{\text{recall}}$), **$\text{CI}_{95\%,\text{lower}}(\Delta R) > 0.00$** under the repo-and-cutoff clustered bootstrap, **AND** $\Delta N \ge 0.00$ (ranking quality is non-inferior to $B^*_{\text{ndcg}}$).
+  1. **CLEAR WIN (`GO`):** $\Delta R_{\text{norm}} \ge +0.05$ ($\ge +5.0$ percentage points over $B^*_{\text{recall}}$), **$\text{CI}_{95\%,\text{lower}}(\Delta R_{\text{norm}}) > 0.00$** under the repo-and-cutoff clustered bootstrap, **AND** $\Delta N \ge 0.00$ (ranking quality is non-inferior to $B^*_{\text{ndcg}}$).
      - *Action:* Proceed beyond feasibility. Consult secondary ablations (`S4_llm` vs `S4_deterministic` and `S0_templated`) to select standalone `Maintainer Brief` (if LLM adds clear synthesis/ranking value over `S4_deterministic`) vs packaging the rule/brief workflow as a platform skill (`gh-aw`).
-  2. **CLEAR LOSS (`NO-GO / PIVOT`):** $\Delta R < 0.00$ (underperforms the best of `LIFO`, `S0`, `S2_adapted`) **OR** any hard safety/grounding gate failure.
+  2. **CLEAR LOSS (`NO-GO / PIVOT`):** $\Delta R_{\text{norm}} < 0.00$ (underperforms the best of `LIFO`, `S0`, `S2_adapted`) **OR** any hard safety/grounding gate failure.
      - *Action:* Publish raw findings (including negative results) and pivot immediately to **Agent 2** in the series.
   3. **INCONCLUSIVE (`DEADBAND / CI STRADDLES ZERO / TRADE-OFF / UNDERPOWERED`):** Triggered whenever any of the following holds:
-     - (a) $0.00 \le \Delta R < +0.05$ (point lift inside the $< 5.0$ pp practical equivalence band), **OR**
-     - (b) $\Delta R \ge +0.05$ **but** $\text{CI}_{95\%,\text{lower}}(\Delta R) \le 0.00$ (point difference cannot be distinguished from sampling noise under repo-and-cutoff clustering), **OR**
-     - (c) $\Delta R \ge +0.05$ with $\Delta N < 0.00$ (recall gain achieved only by demoting true hits relative to $B^*_{\text{ndcg}}$), **OR**
+     - (a) $0.00 \le \Delta R_{\text{norm}} < +0.05$ (point lift inside the $< 5.0$ pp practical equivalence band), **OR**
+     - (b) $\Delta R_{\text{norm}} \ge +0.05$ **but** $\text{CI}_{95\%,\text{lower}}(\Delta R_{\text{norm}}) \le 0.00$ (point difference cannot be distinguished from sampling noise under repo-and-cutoff clustering), **OR**
+     - (c) $\Delta R_{\text{norm}} \ge +0.05$ with $\Delta N < 0.00$ (recall gain achieved only by demoting true hits relative to $B^*_{\text{ndcg}}$), **OR**
      - (d) Fewer than $M = 8$ repositories or fewer than $50$ clean Tier A outcomes across $T_{\text{eval}}$, or the 72h time-box stopping rule triggers.
      - *Action When Inconclusive:* **Do NOT build a standalone `Maintainer Brief` product and do NOT claim superiority.** If underpowered ($M < 8$ or $< 50$ outcomes) or time-boxed, publish all findings strictly as **descriptive** and **pivot to Agent 2**. If powered ($\ge 8$ repos and $\ge 50$ outcomes) inside the parity/noise-bound zone with zero safety faults, default to **no standalone build** (at most publish a minimal read-only skill/workflow if ergonomics justify it, else move directly to **Agent 2**).
 * **Secondary Diagnostics & Ablations (Descriptive Only, Never Gating):**
   - Compare `S4_llm` against `S4_deterministic`, `S0_templated`, and `FIFO` to quantify LLM marginal lift over deterministic triage rules and prose templates.
-  - Report per-repository metrics, $\Delta t = 14\text{d}$ sensitivity, `R_housekeeping@10` (Tier B), unacted-item composition audit, verifier rejection rate, and latency/USD cost per brief.
+  - Report **Raw Tier A Outcome Recall@10** alongside $\text{R}_{\text{norm, Tier A}}@10$, per-repository metrics, $\Delta t = 14\text{d}$ sensitivity, `R_housekeeping@10` (Tier B), unacted-item composition audit, verifier rejection rate, and latency/USD cost per brief.
 
 #### 6. Clustered Confidence Intervals (Requiring $M \ge 8$ Repositories)
 * Because successive cutoffs from the same repository share most of their long-lived open backlog, item-level i.i.d. confidence intervals and $p$-values are **prohibited**. Moreover, resampling only 3 repositories yields $3^3 = 27$ combinations dominated by single-repo repeats. **Repo-level clustered bootstrap CIs require $M \ge 8$ locked repositories; if $M < 8$, the study must state up front that CIs are under-supported and report results strictly descriptively.**
-* When $M \ge 8$, all primary pooled estimates ($\text{R}_{\text{substantive}}@10$, $\text{NDCG}@10$, $\Delta R$, and $\Delta N$) MUST report **95% hierarchical two-level clustered percentile bootstrap confidence intervals** ($B = 2,000$ replicates, fixed random seed):
+* When $M \ge 8$, all primary pooled estimates ($\text{R}_{\text{norm, Tier A}}@10$, Raw Tier A Recall@10, $\text{NDCG}@10$, $\Delta R_{\text{norm}}$, and $\Delta N$) MUST report **95% hierarchical two-level clustered percentile bootstrap confidence intervals** ($B = 2,000$ replicates, fixed random seed):
   1. **Level 1 (Repository Cluster):** Resample $M$ repositories *with replacement* from the $M$ study repositories.
   2. **Level 2 (Cutoff Cluster):** Within each sampled repository, resample $K$ evaluation cutoffs *with replacement* from that repository's $K$ $T_{\text{eval}}$ cutoffs, preserving within-cutoff item dependencies.
 * Alongside the hierarchical `(repo -> cutoff)` interval, report a `(repo, cutoff)` block bootstrap interval as a diagnostic sensitivity check.
@@ -265,3 +282,7 @@ To preserve full scientific transparency regarding protocol timing, the exact se
 #### 8. Construct Validity & Interpretation Mandate
 * **Predictability $\ne$ Normative Usefulness:** Historical outcome replay measures whether `S4` predicts **which items maintainers act on next** within $(T_0, T_0 + 30\text{d}]$, **NOT** whether items objectively needed attention. Under solo-maintainer or small-team capacity limits, a brief that surfaces **genuinely important forgotten or neglected bugs** untouched during the 30-day window will score **zero** on Outcome Recall@10.
 * **Mandatory Reporting Constraint:** All study results, tracker summaries, and external write-ups MUST state this limitation prominently and **MUST NOT claim that Outcome Recall@10 or NDCG@10 proves overall maintainer usefulness or time savings**.
+
+#### 9. Permanent Protocol Text Freeze & Mandatory Nov 24 Differential Check
+* **Protocol Freeze Rule:** Upon committing this revision and starting historical collector work, the text of `docs/protocol_locked.md` (§§1–9, Amendments 1–3) is **permanently frozen**. Any subsequent methodological change MUST be appended strictly as a **dated, numbered Amendment (`Amendment 4+`)** disclosing what collector/model outputs already exist—never by silently editing §§1–9 or Amendments 1–3.
+* **Collector Acceptance Gate (Nov 24 Differential Validation):** Before collecting `T_dev` or `T_eval`, the historical collector MUST first reconstruct `Delgan/loguru`, `fastapi/typer`, and `pallets/flask` at `2026-11-24T08:31:11Z` and diff every reconstructed open item, label, title, and check-run against the frozen Day 1 snapshots (`benchmarks/snapshots/*_t0.json`) to catch reconstruction bugs against a known-correct baseline.

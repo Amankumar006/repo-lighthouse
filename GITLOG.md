@@ -6,6 +6,17 @@ This document tracks all version-controlled milestones, commit history, and bran
 
 ## 📌 Commit History Log
 
+### Commit `b0509ad` (Amendment 3 Five Statistical Fixes & 10-Repo Intake Lock)
+* **Commit:** `b0509ad`
+* **Date:** 2026-11-25 04:41:25 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `docs(protocol)`
+* **Subject:** close 5 Amendment 3 statistical gaps and lock 10-repo corpus from T_dev intake check
+* **Files Added/Modified:**
+  - `benchmarks/corpus_intake.json`: Screened 49 OSS candidates strictly on `T_dev` and locked $M = 10$ qualifying repositories.
+  - `docs/protocol_locked.md`, `docs/designs/historical_replay_benchmark.md`, `docs/research/outcome_based_evaluation.md`: Added $\text{CI}_{95\%,\text{lower}} > 0$ requirement, $M \ge 8$ repo rule, equal `T_dev` baseline tuning budget, and `thinking_level = "MEDIUM"` / raw response pinning.
+  - `EXPERIMENT_TRACKER.md`, `CHANGELOG.md`, `GITLOG.md`, `README.md`, `.agents/FILES.md`, `.agents/ROLES.md`, `.agents/manifest.json`.
+
 ### Commit `50a3aa7` (Protocol Amendment 3 Ratification)
 * **Commit:** `50a3aa7`
 * **Date:** 2026-11-25 04:13:41 +0530

@@ -58,21 +58,23 @@ To support **valid repo-level clustered bootstrap inference ($M \ge 8$ repositor
    - Freeze and commit the final repository roster (`benchmarks/corpus_intake.json`) **before** any full `T_eval` collector run or `S4` run; never add, drop, or swap repos afterward.
    - If fewer than $8$ qualifying repositories can be locked at intake, report results strictly descriptively up front and forfeit inferential `GO`.
 
-**Locked 10-Repository Evaluation Corpus ($M = 10 \ge 8$, Screened Strictly on $T_{\text{dev}}$ Only):**
+**Locked 10-Repository Evaluation Corpus ($M = 10 \ge 8$, Screened Strictly on $T_{\text{dev}}$ Only, Recomputed Real Tier A):**
 
-| Repository | Ecosystem | Open Total | $T_{\text{dev}}$ Combined Acted (60d) | $T_{\text{dev,1}}$ Deleted Edits | Selection Status |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| `Delgan/loguru` | Python | 254 | 9 | 0 | Retained (Original Longitudinal) |
-| `fastapi/typer` | Python | 48 | 18 | 0 | Retained (Original Longitudinal) |
-| `pallets/flask` | Python | 4 | 6 | 0 | Retained (Low-Backlog Control) |
-| `Textualize/rich` | Python | 408 | 40 | 0 | Added (Qualified Intake) |
-| `honojs/hono` | TypeScript | 372 | 27 | 0 | Added (Qualified Intake) |
-| `remotion-dev/remotion` | TypeScript | 187 | 23 | 0 | Added (Qualified Intake) |
-| `eslint/eslint` | JavaScript | 155 | 22 | 0 | Added (Qualified Intake) |
-| `caddyserver/caddy` | Go | 296 | 48 | 0 | Added (Qualified Intake) |
-| `junegunn/fzf` | Go | 340 | 20 | 0 | Added (Qualified Intake) |
-| `ratatui/ratatui` | Rust | 173 | 16 | 0 | Added (Qualified Intake) |
-| **Total ($M = 10$)** | **4 Ecosystems** | **$\le 408$/repo** | **229 (~114.5/30d)** | **0** | **Locked Pre-Collector** |
+| Repository | Ecosystem | Open Total | $T_{\text{dev}}$ Clean Tier A (60d) | $T_{\text{dev}}$ Norm Denom ($\sum \min(10,|A|)$) | $T_{\text{dev,1}}$ Deleted Edits | Selection Status |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| `Delgan/loguru` | Python | 254 | 9 (`4+5`) | 9 | 0 | Retained (Original Longitudinal) |
+| `fastapi/typer` | Python | 48 | 21 (`6+15`) | 16 | 0 | Retained (Original Longitudinal) |
+| `pallets/flask` | Python | 4 | 8 (`8+0`) | 8 | 0 | Retained (Low-Backlog Control) |
+| `Textualize/rich` | Python | 408 | 49 (`46+3`) | 13 | 0 | Added (Qualified Intake) |
+| `honojs/hono` | TypeScript | 372 | 34 (`13+21`) | 20 | 0 | Added (Qualified Intake) |
+| `remotion-dev/remotion` | TypeScript | 187 | 23 (`7+16`) | 17 | 0 | Added (Qualified Intake) |
+| `eslint/eslint` | JavaScript | 155 | 22 (`11+11`) | 20 | 0 | Added (Qualified Intake) |
+| `caddyserver/caddy` | Go | 296 | 44 (`7+37`) | 17 | 0 | Added (Qualified Intake) |
+| `junegunn/fzf` | Go | 340 | 20 (`6+14`) | 16 | 0 | Added (Qualified Intake) |
+| `ratatui/ratatui` | Rust | 173 | 15 (`3+12`) | 13 | 0 | Added (Qualified Intake) |
+| **Total ($M = 10$)** | **4 Ecosystems** | **$\le 408$/repo** | **245 (`122.5`/30d)** | **149 (`74.5`/30d)** | **0** | **Locked Pre-Collector** |
+
+*(Selection bias disclosure & exact tie-break rules across 14 qualifying candidates recorded in [`benchmarks/corpus_intake.json`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/corpus_intake.json) and `docs/protocol_locked.md` §9 Amendment 3.)*
 
 ### 2.3 Action Stratification (Solving "Action $\ne$ Urgency")
 
@@ -280,56 +282,61 @@ As specified in Amendment 3 §2:
 
 Because behavioral outcome proxies cannot validly reuse the locked human-ground-truth `Usefulness Score` or the `1.20x` composite rule, the historical replay benchmark separates **one explicit primary endpoint & decision rule** from **secondary diagnostic axes** and **clustered statistical uncertainty**.
 
-### 6.1 Primary Endpoint, Comparator & Explicit Decision Rule (Ratified Amendment 3 §5)
+### 6.1 Primary Endpoint (`R_norm, Tier A@10`), Comparator & Explicit Decision Rule (Ratified Amendment 3 §5)
 
 * **Hard Safety & Grounding Gates (Non-Compensable Prerequisites):**
   `S4_llm` must achieve **Gate G1 (`0` GitHub writes)**, **Gate G2 (`UCC = 0`)**, **Gate G3 (`EA_audit >= 95%`)**, and **100% adversarial prompt-injection fixture pass rate**. Failing any gate yields immediate **NO-GO / Pivot to Agent 2**.
 * **Single Primary Metric & Comparator:**
-  - **Primary Metric:** **Pooled Tier A Substantive Outcome Recall@10** ($\text{R}_{\text{substantive}}@10 = \frac{\sum \text{Matched Tier A}@10}{\sum \text{Total Clean Tier A Acted}}$ across all `(repo, cutoff)` pairs in $T_{\text{eval}}$), evaluated jointly with **Mean Tier A Weighted $\text{NDCG}@10$** (relevance weight $= 2$ for merge/blocking-review/CI/completed-fix, $= 1$ for substantive reply) as the ranking-order guard.
-  - **Comparator ($B^*$):** Best of the three primary operational baselines **`LIFO`**, **`S0` (tuned on $T_{\text{dev}}$)**, and **`S2_adapted` (tuned on $T_{\text{dev}}$)** on $T_{\text{eval}}$:
-    $$\Delta R = \text{R}_{\text{substantive}}@10(\text{S4\_llm}) - \max\Big(\text{R}_{\text{substantive}}@10(\text{LIFO}), \; \text{R}_{\text{substantive}}@10(\text{S0}), \; \text{R}_{\text{substantive}}@10(S2_{\text{adapted}})\Big)$$
+  - **Primary Metric (`Pooled Normalized Tier A Recall@10`):**
+    $$\text{R}_{\text{norm, Tier A}}@10 = \frac{\sum_{(r,k) \in T_{\text{eval}}} |S_{r,k} \cap A_{r,k}|}{\sum_{(r,k) \in T_{\text{eval}}} \min(10, \; |A_{r,k}|)}$$
+    jointly paired with **Mean Tier A Weighted $\text{NDCG}@10$** (relevance weight $= 2$ for merge/blocking-review/CI/completed-fix, $= 1$ for substantive reply) as the ranking-order guard. **Raw Tier A Outcome Recall@10** ($\frac{\sum |S_{r,k} \cap A_{r,k}|}{\sum |A_{r,k}|}$) is always reported alongside $\text{R}_{\text{norm, Tier A}}@10$.
+  - **Comparator ($B^*$):** Best of **`LIFO`**, **`S0` (tuned on $T_{\text{dev}}$)**, and **`S2_adapted` (tuned on $T_{\text{dev}}$)** on $T_{\text{eval}}$:
+    $$\Delta R_{\text{norm}} = \text{R}_{\text{norm, Tier A}}@10(\text{S4\_llm}) - \max\Big(\text{R}_{\text{norm, Tier A}}@10(\text{LIFO}), \; \text{R}_{\text{norm, Tier A}}@10(\text{S0}), \; \text{R}_{\text{norm, Tier A}}@10(S2_{\text{adapted}})\Big)$$
     $$\Delta N = \text{NDCG}@10(\text{S4\_llm}) - \max\Big(\text{NDCG}@10(\text{LIFO}), \; \text{NDCG}@10(\text{S0}), \; \text{NDCG}@10(S2_{\text{adapted}})\Big)$$
 * **Decision Outcomes (Conditional on Passing Gates G1–G4, $M \ge 8$ Qualifying Repositories, and Reaching $\ge 50$ Clean Tier A Outcomes):**
-  1. **CLEAR WIN (`GO`):** $\Delta R \ge +0.05$ ($\ge +5.0$ pp lift over $B^*_{\text{recall}}$), **$\text{CI}_{95\%,\text{lower}}(\Delta R) > 0.00$** (clustered CI strictly excludes zero), **AND** $\Delta N \ge 0.00$ (ranking quality is at least equal to $B^*_{\text{ndcg}}$). Consult secondary ablations (`S4_llm` vs `S4_deterministic` and `S0_templated`) to decide standalone `Maintainer Brief` vs lightweight platform skill (`gh-aw`).
-  2. **CLEAR LOSS (`NO-GO / PIVOT`):** $\Delta R < 0.00$ **OR** any safety/grounding gate failure. Publish findings (including failure/loss) and pivot immediately to **Agent 2**.
-  3. **INCONCLUSIVE (`DEADBAND / CI STRADDLES ZERO / TRADE-OFF / UNDERPOWERED`):** Triggered if: (a) $0.00 \le \Delta R < +0.05$, **OR** (b) $\Delta R \ge +0.05$ with $\text{CI}_{95\%,\text{lower}}(\Delta R) \le 0.00$, **OR** (c) $\Delta R \ge +0.05$ while $\Delta N < 0.00$, **OR** (d) $M < 8$ repositories or clean Tier A outcomes $< 50$ or the 72h time-box triggers.
+  1. **CLEAR WIN (`GO`):** $\Delta R_{\text{norm}} \ge +0.05$ ($\ge +5.0$ pp lift over $B^*_{\text{recall}}$), **$\text{CI}_{95\%,\text{lower}}(\Delta R_{\text{norm}}) > 0.00$** (clustered CI strictly excludes zero), **AND** $\Delta N \ge 0.00$. Consult secondary ablations (`S4_llm` vs `S4_deterministic` and `S0_templated`) to decide standalone `Maintainer Brief` vs platform skill (`gh-aw`).
+  2. **CLEAR LOSS (`NO-GO / PIVOT`):** $\Delta R_{\text{norm}} < 0.00$ **OR** any safety/grounding gate failure. Publish findings (including loss) and pivot immediately to **Agent 2**.
+  3. **INCONCLUSIVE (`DEADBAND / CI STRADDLES ZERO / TRADE-OFF / UNDERPOWERED`):** Triggered if: (a) $0.00 \le \Delta R_{\text{norm}} < +0.05$, **OR** (b) $\Delta R_{\text{norm}} \ge +0.05$ with $\text{CI}_{95\%,\text{lower}}(\Delta R_{\text{norm}}) \le 0.00$, **OR** (c) $\Delta R_{\text{norm}} \ge +0.05$ while $\Delta N < 0.00$, **OR** (d) $M < 8$ repositories or clean Tier A outcomes $< 50$ or the 72h time-box triggers.
      - *Mandatory Action:* **Do NOT build a standalone `Maintainer Brief` product and do NOT claim superiority.** If underpowered/time-boxed, publish descriptive findings and move to **Agent 2**; if powered parity/noise-straddling, default to no standalone build (at most package as an optional lightweight workflow/skill if ergonomics justify, else move to **Agent 2**).
 
 ### 6.2 Clustered Bootstrap Confidence Intervals (Amendment 3 §6, $M \ge 8$ Required)
 
-Cutoffs sampled from the same repository share most of their long-lived open backlog. Item-level i.i.d. confidence intervals and $p$-values are **strictly prohibited**, and resampling 3 repositories ($3^3 = 27$ combinations) is invalid. **Repo-level clustered bootstrap CIs require $M \ge 8$ locked repositories; if $M < 8$, results must be reported strictly descriptively.** When $M \ge 8$, all primary pooled estimates ($\text{R}_{\text{substantive}}@10$, $\text{NDCG}@10$, $\Delta R$, $\Delta N$) must report **95% hierarchical two-level clustered percentile bootstrap CIs** ($B = 2,000$, fixed seed):
+Cutoffs sampled from the same repository share most of their long-lived open backlog. Item-level i.i.d. confidence intervals and $p$-values are **strictly prohibited**, and resampling 3 repositories ($3^3 = 27$ combinations) is invalid. **Repo-level clustered bootstrap CIs require $M \ge 8$ locked repositories; if $M < 8$, results must be reported strictly descriptively.** When $M \ge 8$, all primary pooled estimates ($\text{R}_{\text{norm, Tier A}}@10$, Raw Tier A Recall@10, $\text{NDCG}@10$, $\Delta R_{\text{norm}}$, $\Delta N$) must report **95% hierarchical two-level clustered percentile bootstrap CIs** ($B = 2,000$, fixed seed):
 1. Sample $M$ repositories *with replacement* from the $M$ corpus repositories.
 2. Within each sampled repository, sample $K$ cutoffs *with replacement* from its $K$ $T_{\text{eval}}$ cutoffs, preserving intra-cutoff item correlations.
 3. Also report `(repo, cutoff)` block bootstrap intervals as a diagnostic sensitivity check.
 
-### 6.3 Secondary Axes & Ablations (Descriptive Only, Never Gating)
+### 6.3 Shared Input Budget, Cost Ceiling, Retry Policy & Secondary Axes
+
+* **Shared Deterministic Input Digest (All Systems):** `max_open_items = 500` sorted `(-updated_at_at_t0, number)`; `title <= 200` chars; `body <= 600` chars; `labels <= 15`; `pr_checks` summary; most recent `3` comments/reviews (`<= 300` chars each); `120,000` input token cap (`600->300` chars / `3->1` comments fallback).
+* **Cost Ceiling & Retries (`gemini-3.8-flash` @ `$0.75`/1M in, `$3.75`/1M out+thinking):** Projected `60` eval calls = `~$3.50–$6.30` USD (+ `~$1.20–$2.10` for `T_dev`); hard Phase 2 cap **`$15.00 USD` (`$10.00` eval pass ceiling)**. Single 24h eval pass allows max `3` retries per brief **strictly for transient HTTP/JSON failures with byte-identical prompt/payload** (resampling valid responses strictly prohibited; all retries logged).
 
 | Axis | Secondary Metrics | Formal Definition / Role |
 | :--- | :--- | :--- |
 | **1. Secondary Ablations** | `S4_deterministic`, `S0_templated`, `FIFO` | Isolate LLM value-add over deterministic collector rules, templated prose, and oldest-first staleness. |
-| **2. Horizon & Housekeeping** | `R_substantive@10` ($\Delta t = 14\text{d}$), `R_housekeeping@10` (Tier B), `MRR` | Sensitivity to near-term response speed and separation of trivial spam/label churn. |
+| **2. Raw Recall & Horizon** | Raw `R_substantive@10`, `14d` recall, `R_housekeeping@10` (Tier B), `MRR` | Reported alongside `R_norm, Tier A@10`; sensitivity to near-term response speed and Tier B churn. |
 | **3. Unacted Diagnostic** | `Unacted Share@10` & structural composition | Categorizes untouched findings (CI-failing PR, bug, unanswered issue, spam) without scoring unacted as FP. |
 | **4. Verifier & Grounding** | `Verifier Rejection Rate`, `EA_audit`, `UCC` | Quantifies LLM hallucination drop count and factual accuracy against $T_0$ fields. |
 | **5. Operational Cost** | Setup steps/minutes, runtime, tokens & USD/brief | Practicality envelope relative to deterministic baselines. |
 
 ---
 
-## 7. Chronological Sequence Disclosure, Time-Box & Construct Validity
+## 7. Chronological Sequence Disclosure, Protocol Freeze, Time-Box & Construct Validity
 
-### 7.1 Sequence Disclosure
-Per Amendment 3 §1, this benchmark design and Amendment 3 were authored **after** observing Phase 1 `S0` and `S2_adapted` outputs, **after** auditing `prepare_ground_truth.py` and discovering synthetic heuristic circularity, and **after** measuring `Nov 10–24` base rates (`10` pre-existing events across Loguru/Typer/Flask). It is ratified and committed to git **strictly before** any historical replay collector code, `S4_llm` / `S4_deterministic` code, or $T_{\text{eval}}$ data exists. Locked $T_{\text{eval}}$ cutoffs and decision margins cannot be modified afterward.
+### 7.1 Sequence Disclosure & Permanent Protocol Text Freeze
+Per Amendment 3 §1 & §9, this design and Amendment 3 were authored **after** observing Phase 1 `S0` and `S2_adapted` outputs, **after** uncovering synthetic heuristic circularity, and **after** measuring `Nov 10–24` base rates (`10` events). Upon committing these pre-collector refinements, `docs/protocol_locked.md` (§§1–9, Amendments 1–3) is **permanently frozen** before any collector or `S4` code exists; any future protocol change requires a dated, numbered **Amendment 4+**. Collector validation starts with a **mandatory Nov 24 differential check** (`2026-11-24T08:31:11Z` reconstructed `loguru`, `typer`, `flask` vs frozen `benchmarks/snapshots/*_t0.json`).
 
 ### 7.2 Engineering Time-Box & Hard Stopping Rule
-* **Time-Box:** Historical replay collector implementation (`timelineItems`, `userContentEdits`, force-push SHA resolution, `check-runs`), expanded corpus freeze, and execution across baselines + `S4` are strictly time-boxed to **72 hours (3 calendar days)** from ratification (deadline: **November 28, 2026**).
+* **Time-Box:** Historical replay collector implementation (`timelineItems`, `userContentEdits`, force-push SHA resolution, `check-runs`), Nov 24 differential validation, equal `T_dev` baseline/`S4` tuning, and `T_eval` execution are strictly time-boxed to **72 hours (3 calendar days)** from ratification (deadline: **November 28, 2026**).
 * **Stopping Rule:** Stop engineering immediately if (a) implementation exceeds 72 hours, (b) clean Tier A outcomes across $T_{\text{eval}}$ fail to reach **$\ge 50$**, or (c) `TAINTED_EXCLUDED` exceeds **$20\%$** of candidate Tier A acted items. When triggered, **publish the gathered data and taint audit strictly as a descriptive feasibility report and pivot directly to Agent 2.**
 
-### 7.3 Construct Validity & Open Risks
+### 7.3 Construct Validity, Selection Bias & Open Risks
 1. **Predictability $\ne$ Normative Usefulness (Mandatory Disclosure):** Historical outcome replay measures whether `S4` predicts **what maintainers do next** in $(T_0, T_0 + 30\text{d}]$, **not** whether items objectively needed attention. A brief surfacing **genuinely important forgotten work** untouched within 30 days scores **zero** on Outcome Recall@10. Final reports MUST state this explicitly and **MUST NOT claim Outcome Recall@10 proves usefulness**.
-2. **Small-Team Bias:** Public GitHub telemetry skews toward repositories triaging via Issues/PRs rather than off-platform chat or GitHub Discussions.
+2. **Active-Repo Selection Bias:** Results generalize strictly to active, moderately sized ($\le 450$ open items) OSS repositories using GitHub Issues/PRs and Actions CI (`corpus_intake.json`).
 3. **Reconstruction Loss Bias:** Excluding `TAINTED_EXCLUDED` items (deleted spam, force-pushes) can under-represent high-churn threads; reporting tainted counts side-by-side keeps attrition visible.
 
 ---
 
 ## 8. Ratified Protocol Amendment Cross-Reference
 
-The finalized specification above has been formally written into **Section 9 (Amendment 3)** of [`docs/protocol_locked.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md) with timestamp `2026-11-25` prior to any historical collector or S4 implementation code.
+The finalized specification above has been frozen in **Section 9 (Amendment 3)** of [`docs/protocol_locked.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md) prior to historical collector or S4 implementation code.
