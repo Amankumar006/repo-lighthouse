@@ -1,0 +1,69 @@
+{
+  "repo": "caddyserver/caddy",
+  "t0": "2026-02-15T00:00:00Z",
+  "prompt_profile": "v1_balanced",
+  "prompt_sha256": "f036166d201b31bd2ae3d5dfcdb47d5cf4b7884a96612571bca0f3cdb9d4ef34",
+  "used_fallback_digest": true,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-25T14:59:00.050198+00:00",
+      "latency_s": 4.134,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-25T14:59:15.445370+00:00",
+      "latency_s": 9.392,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-25T14:59:27.250044+00:00",
+      "latency_s": 3.404,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-25T14:59:40.535249+00:00",
+      "latency_s": 1.52,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 5,
+      "timestamp_utc": "2026-11-25T15:00:01.355126+00:00",
+      "latency_s": 4.354,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 6,
+      "timestamp_utc": "2026-11-25T15:00:43.129575+00:00",
+      "latency_s": 18.72,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "CfgGa8DKH9G4694P6dTfqQ0",
+      "prompt_token_count": 67361,
+      "candidates_token_count": 2393,
+      "thoughts_token_count": 4309,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 7479,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"pki\",\n      \"title\": \"pki: add per-CA configurable maintenance_interval and renewal_window_ratio\",\n      \"why_now\": \"Directly created in response to maintainer feedback in issue #7475 agreeing on per-CA configurability, with zero idle days and ready for review.\",\n      \"recommended_action\": \"Review and merge the PKI configuration additions.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7479\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 7474,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"testing\",\n      \"title\": \"caddytest: make TestReverseProxyHealthCheck deterministic with poll instead of sleep\",\n      \"why_now\": \"Directly addresses flaky CI integration tests discussed actively with maintainers francislavoie and mholt right before cutoff.\",\n      \"recommended_action\": \"Review polling implementation and merge to reduce CI flakiness.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7474\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 7364,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"performance\",\n      \"title\": \"refactor: use strings.Builder to improve performance\",\n      \"why_now\": \"Received active collaborator review (dunglas) on Feb 13, 2026, indicating active maintainer engagement.\",\n      \"recommended_action\": \"Address final review feedback from dunglas and prepare for merge.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7364\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 5\n      }\n    },\n    {\n      \"target_item\": 7478,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"dependencies\",\n      \"title\": \"dep: upgrade cel-go\",\n      \"why_now\": \"Core maintainer (mohammed90) opened this dependency update PR on Feb 14, 2026, which is blocking dependent dependency updates.\",\n      \"recommended_action\": \"Resolve dependent build/test issues and merge the cel-go upgrade.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7478\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"dependencies :chains:\"\n        ],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 7442,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"observability\",\n      \"title\": \"feat: add prometheus metrics for TLS issuance and on-demand asks\",\n      \"why_now\": \"Clean, passing feature PR addressing long-standing issue #1683 with positive community momentum.\",\n      \"recommended_action\": \"Conduct final maintainer review and merge metrics addition.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7442\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 7324,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"tls\",\n      \"title\": \"caddytls: Fixes regarding internal-named domains, issuer configs\",\n      \"why_now\": \"Already reviewed and approved (LGTM) by DeRuina, addressing issue #7147; ready for final merge by core maintainers.\",\n      \"recommended_action\": \"Merge PR to resolve ACME issues for internal domains.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7324\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 7410,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"pki\",\n      \"title\": \"caddypki,caddytls: fix data races in CA accessors and TLS storage cleanup\",\n      \"why_now\": \"Critical race condition fixes identified under `-race` testing, with mholt requesting a merge conflict resolution.\",\n      \"recommended_action\": \"Prompt author to resolve merge conflicts so maintainers can merge the fix.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7410\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 7446,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"caddyfile\",\n      \"title\": \"fix(caddyfile): Expand imported snippets within named routes at parse time\",\n      \"why_now\": \"Directly fixes long-standing issue #6431 regarding Caddyfile snippet imports inside named routes.\",\n      \"recommended_action\": \"Fix failing lint/test CI checks and review parser changes.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7446\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 7475,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"pki\",\n      \"title\": \"pki: make maintenance interval and renewal window ratio configurable?\",\n      \"why_now\": \"Directly spawned PR #7479 with active maintainer agreement; will be closed as completed upon PR merge.\",\n      \"recommended_action\": \"Close as completed once PR #7479 is merged.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/issues/7475\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 7477,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"tls\",\n      \"title\": \"ZeroSSL API fails with JSON parsing errors\",\n      \"why_now\": \"Maintained by steadytao who already opened an upstream fix PR in `caddyserver/zerossl`, pending dependency resolution.\",\n      \"recommended_action\": \"Update zerossl dependency reference once upstream fix is released.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/issues/7477\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 7297,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"tls\",\n      \"title\": \"Add global resolvers directive for DNS challenge configuration\",\n      \"why_now\": \"Addresses long-standing feature request #7192 for global DNS resolvers in ACME challenges, currently under community and maintainer iteration.\",\n      \"recommended_action\": \"Review global directive naming and parser integration.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7297\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 7256,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"networking\",\n      \"title\": \"listeners: Add network interface binding support, with IP version modes\",\n      \"why_now\": \"Major community contribution implementing highly requested interface binding (#6856), receiving extensive design discussion.\",\n      \"recommended_action\": \"Continue architectural review of interface binding implementation.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7256\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"feature :gear:\"\n        ],\n        \"comment_count\": 28\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

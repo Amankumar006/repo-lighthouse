@@ -1,0 +1,139 @@
+{
+  "repo": "caddyserver/caddy",
+  "t0": "2026-01-15T00:00:00Z",
+  "prompt_profile": "v1_balanced",
+  "prompt_sha256": "25503dd3756c788278ebb0f9caf7db4a68df396611fa03f37c362f5afeb1c032",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-25T14:50:10.370440+00:00",
+      "latency_s": 5.502,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-25T14:50:19.494622+00:00",
+      "latency_s": 3.12,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-25T14:50:37.529649+00:00",
+      "latency_s": 9.63,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-25T14:50:51.353821+00:00",
+      "latency_s": 2.06,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 5,
+      "timestamp_utc": "2026-11-25T14:51:08.361799+00:00",
+      "latency_s": 0.54,
+      "status": "error",
+      "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 51.584710514s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '51s'}]}}"
+    },
+    {
+      "attempt": 6,
+      "timestamp_utc": "2026-11-25T14:52:13.172195+00:00",
+      "latency_s": 2.846,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 7,
+      "timestamp_utc": "2026-11-25T14:52:53.927073+00:00",
+      "latency_s": 10.751,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 8,
+      "timestamp_utc": "2026-11-25T14:53:27.198322+00:00",
+      "latency_s": 3.269,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 9,
+      "timestamp_utc": "2026-11-25T14:54:03.856222+00:00",
+      "latency_s": 6.656,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 10,
+      "timestamp_utc": "2026-11-25T14:54:43.906666+00:00",
+      "latency_s": 10.049,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 11,
+      "timestamp_utc": "2026-11-25T14:55:16.263963+00:00",
+      "latency_s": 2.354,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 12,
+      "timestamp_utc": "2026-11-25T14:55:49.768307+00:00",
+      "latency_s": 3.502,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 13,
+      "timestamp_utc": "2026-11-25T14:56:21.818717+00:00",
+      "latency_s": 2.047,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 14,
+      "timestamp_utc": "2026-11-25T14:56:55.290479+00:00",
+      "latency_s": 3.466,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 15,
+      "timestamp_utc": "2026-11-25T14:57:28.260900+00:00",
+      "latency_s": 2.967,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 16,
+      "timestamp_utc": "2026-11-25T14:58:54.540073+00:00",
+      "latency_s": 56.274,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "dvcGa86bNr734t4Px-OH-Qk",
+      "prompt_token_count": 115186,
+      "candidates_token_count": 2304,
+      "thoughts_token_count": 3831,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 7437,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"core_refactor\",\n      \"title\": \"core: Show JSON error offsets where possible\",\n      \"why_now\": \"PR is 1 day old, authored by a core member, and already received positive review feedback requesting a trivial linter format fix.\",\n      \"recommended_action\": \"Review updated commit after linter fix and merge.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7437\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 7435,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"autohttps\",\n      \"title\": \"autohttps: deterministic logic and strict bind checking on Linux\",\n      \"why_now\": \"Brand new PR addressing a long-standing issue with passing CI checks and active maintainer engagement.\",\n      \"recommended_action\": \"Perform code review and merge once validated.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7435\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 7413,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"refactor\",\n      \"title\": \"chore: use math/rand/v2 instead of math/rand\",\n      \"why_now\": \"Authored by a core member, clean changes, and passing CI checks.\",\n      \"recommended_action\": \"Merge the PR.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7413\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 6941,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"tls\",\n      \"title\": \"caddytls: Regularly reload static certificates\",\n      \"why_now\": \"Contributor recently confirmed ongoing interest and plans to work on it shortly following maintainer nudge.\",\n      \"recommended_action\": \"Wait for contributor update and re-engage with review.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/6941\",\n      \"cited_facts\": {\n        \"is_draft\": true,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 7\n      }\n    },\n    {\n      \"target_item\": 7410,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"pki_tls\",\n      \"title\": \"caddypki,caddytls: fix data races in CA accessors and TLS storage cleanup\",\n      \"why_now\": \"Addresses critical data races; maintainer requested a merge conflict fix which the author is expected to address.\",\n      \"recommended_action\": \"Review updated branch once conflicts are resolved.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7410\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 7375,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"dependencies\",\n      \"title\": \"build(deps): bump the actions-deps group across 1 directory with 11 updates\",\n      \"why_now\": \"Dependabot PR that is mostly approved, pending resolution of a cosign release flow update.\",\n      \"recommended_action\": \"Update cosign usage and merge.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7375\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"dependencies\",\n          \"github_actions\"\n        ],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 7344,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"caddyfile\",\n      \"title\": \"[feature] Extensible caddyfile\",\n      \"why_now\": \"Major architectural draft PR with active maintainer participation and design alignment.\",\n      \"recommended_action\": \"Continue architectural design discussion.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7344\",\n      \"cited_facts\": {\n        \"is_draft\": true,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 15\n      }\n    },\n    {\n      \"target_item\": 7256,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"listeners\",\n      \"title\": \"listeners: Add network interface binding support, with IP version modes\",\n      \"why_now\": \"Requested feature actively tracked by maintainers as an upcoming addition.\",\n      \"recommended_action\": \"Review implementation details and test coverage.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7256\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"feature :gear:\"\n        ],\n        \"comment_count\": 28\n      }\n    },\n    {\n      \"target_item\": 7406,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"tls\",\n      \"title\": \"feat: add system and combined CA pool modules\",\n      \"why_now\": \"Directly implements community requested CA pool improvements with active feedback from maintainers/contributors.\",\n      \"recommended_action\": \"Provide guidance on interface design limitations.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7406\",\n      \"cited_facts\": {\n        \"is_draft\": true,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 5660,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"autohttps\",\n      \"title\": \"Automatic HTTPS redirects inconsistent in combination with bindings\",\n      \"why_now\": \"Directly addressed by PR #7435 which is ready for merge.\",\n      \"recommended_action\": \"Close as completed once PR #7435 is merged.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/issues/5660\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"bug :lady_beetle:\",\n          \"help wanted :sos:\"\n        ],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 6933,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"tls\",\n      \"title\": \"Automatic reload of TLS certificates from filesystem\",\n      \"why_now\": \"Linked to active PR #6941; users are actively bumping for updates.\",\n      \"recommended_action\": \"Link resolution to PR progress.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/issues/6933\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"feature :gear:\"\n        ],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 7391,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"pki\",\n      \"title\": \"`cert_pool`: add `combined`/`multi` and `system`\",\n      \"why_now\": \"Opened by core member Mohammed90, corresponding to active PR #7406.\",\n      \"recommended_action\": \"Coordinate resolution with the associated PR.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/issues/7391\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"feature :gear:\",\n          \"good first issue :baby_chick:\"\n        ],\n        \"comment_count\": 7\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

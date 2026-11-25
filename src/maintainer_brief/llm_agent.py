@@ -354,7 +354,7 @@ def run_s4_llm_brief(
     total_call_cost = 0.0
     final_meta: Dict[str, Any] = {}
 
-    est_req_tokens = max(1000, (len(DEFAULT_SYSTEM_INSTRUCTION) + len(user_payload_str)) // 3)
+    est_req_tokens = max(1000, int((len(DEFAULT_SYSTEM_INSTRUCTION) + len(user_payload_str)) / 2.6))
     for attempt in range(max_retries + 1):
         ledger.assert_under_cap()
         if call_fn is None and rate_limiter is not None:
@@ -407,8 +407,6 @@ def run_s4_llm_brief(
         except Exception as e:
             latency = time.monotonic() - t_start
             last_err = f"{type(e).__name__}: {e}"
-            if call_fn is None and rate_limiter is not None and any(tok in last_err for tok in ("503", "UNAVAILABLE", "502", "504")):
-                rate_limiter.refund_last(est_req_tokens)
             attempts_log.append({
                 "attempt": attempt + 1,
                 "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -420,10 +418,13 @@ def run_s4_llm_brief(
                 # Fail immediately on multi-hour daily quota exhaustion rather than stalling
                 if "PerDay" in last_err or ("FreeTier" in last_err and "retry in" in last_err and "h" in last_err.split("retry in")[-1][:8]):
                     break
-                if any(tok in last_err for tok in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE", "502", "504")):
-                    time.sleep(min(30.0, 6.0 * (1.4 ** attempt)))
+                retry_match = re.search(r"retry in ([0-9.]+)s", last_err)
+                if retry_match:
+                    time.sleep(min(65.0, float(retry_match.group(1)) + 2.0))
+                elif any(tok in last_err for tok in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE", "502", "504")):
+                    time.sleep(min(20.0, 4.0 * (1.35 ** attempt)))
                 else:
-                    time.sleep(min(30.0, 2.0 * (2 ** attempt)))
+                    time.sleep(min(20.0, 2.0 * (2 ** attempt)))
                 continue
             if raw_archive_path:
                 os.makedirs(os.path.dirname(os.path.abspath(raw_archive_path)), exist_ok=True)

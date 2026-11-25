@@ -266,12 +266,49 @@ def run_dev_tuning(run_llm: bool, dev_budget_usd: float, with_mercury: bool = Fa
     print(f"  [T_dev] S0_default_ref     R_norm@10={evaluate_system_across_corpus(targets, untuned_slates['S0'])['pooled']['r_norm_tier_a_10']:.4f}")
     print(f"  [T_dev] S2_default_ref     R_norm@10={evaluate_system_across_corpus(targets, untuned_slates['S2_adapted'])['pooled']['r_norm_tier_a_10']:.4f}")
 
-    chosen_profile = "v2_pr_turn_weighted"
-    llm_dev_results: Dict[str, Any] = {}
+    cfg_path = os.path.join(out_dir, "tuned_configs.json")
+    prior_cfg = json.load(open(cfg_path, "r", encoding="utf-8")) if os.path.exists(cfg_path) else {}
+
+    chosen_profile = prior_cfg.get("chosen_prompt_profile", "v2_pr_turn_weighted")
+    llm_dev_results: Dict[str, Any] = dict(prior_cfg.get("llm_dev_profile_comparison") or {})
+    mercury_dev_results: Dict[str, Any] = dict(prior_cfg.get("mercury_dev_profile_comparison") or {})
     ledger = CostLedger(max_budget_usd=dev_budget_usd)
-    pacer = TokenRateLimiter(max_tpm=200_000, min_interval_s=4.5)
+    pacer = TokenRateLimiter(max_tpm=235_000, min_interval_s=4.5)
+
+    if with_mercury:
+        mercury_dev_results = {}
+        for profile in PROMPT_PROFILES:
+            print(f"\nEvaluating S4_llm_mercury3 prompt profile '{profile}' on T_dev ({len(snaps)} runs)...")
+            m_slates: Dict[Tuple[str, str], List[int]] = {}
+            m_briefs: List[Dict[str, Any]] = []
+            for snap in snaps:
+                key = _unit_key(snap)
+                rslug = key[0].replace("/", "_").lower()
+                tslug = key[1][:10].replace("-", "")
+                m_raw = os.path.join(out_dir, "raw_responses", f"mercury3_{profile}_{rslug}_{tslug}.json")
+                mout = run_mercury3_brief(snap, raw_archive_path=m_raw, prompt_profile=profile)
+                print(f"    [mercury3:{profile}] {key[0]}@{key[1][:10]} -> {len(mout['top_findings'])} items, rej={mout['verifier_rejected_count']}, tok={mout['tokens'].get('total', 0)}", flush=True)
+                m_slates[key] = [f["target_item"] for f in mout["top_findings"]]
+                m_briefs.append({
+                    "repo": key[0],
+                    "t0": key[1],
+                    "slate": m_slates[key],
+                    "verifier_rejected_count": mout["verifier_rejected_count"],
+                    "tokens": mout["tokens"],
+                })
+            res_m = evaluate_system_across_corpus(targets, m_slates)["pooled"]
+            mercury_dev_results[profile] = {"pooled": res_m, "briefs": m_briefs}
+            print(f"  [T_dev] S4_llm_mercury3({profile}) R_norm@10={res_m['r_norm_tier_a_10']:.4f}  R_raw@10={res_m['r_raw_tier_a_10']:.4f}  NDCG@10={res_m['ndcg_10']:.4f}")
+        best_m_prof = max(
+            mercury_dev_results.keys(),
+            key=lambda pr: (mercury_dev_results[pr]["pooled"]["r_norm_tier_a_10"], mercury_dev_results[pr]["pooled"]["ndcg_10"]),
+        )
+        dev_scores["S4_llm_mercury3_tuned"] = mercury_dev_results[best_m_prof]["pooled"]
+    elif "S4_llm_mercury3_tuned" in (prior_cfg.get("dev_pooled_scores") or {}):
+        dev_scores["S4_llm_mercury3_tuned"] = prior_cfg["dev_pooled_scores"]["S4_llm_mercury3_tuned"]
 
     if run_llm:
+        llm_dev_results = {}
         for profile in PROMPT_PROFILES:
             print(f"\nEvaluating S4_llm prompt profile '{profile}' on T_dev ({len(snaps)} runs)...")
             prof_slates: Dict[Tuple[str, str], List[int]] = {}
@@ -303,36 +340,8 @@ def run_dev_tuning(run_llm: bool, dev_budget_usd: float, with_mercury: bool = Fa
             ),
         )
         dev_scores["S4_llm_tuned"] = llm_dev_results[chosen_profile]["pooled"]
-
-    mercury_dev_results: Dict[str, Any] = {}
-    if with_mercury:
-        for profile in PROMPT_PROFILES:
-            print(f"\nEvaluating S4_llm_mercury3 prompt profile '{profile}' on T_dev ({len(snaps)} runs)...")
-            m_slates: Dict[Tuple[str, str], List[int]] = {}
-            m_briefs: List[Dict[str, Any]] = []
-            for snap in snaps:
-                key = _unit_key(snap)
-                rslug = key[0].replace("/", "_").lower()
-                tslug = key[1][:10].replace("-", "")
-                m_raw = os.path.join(out_dir, "raw_responses", f"mercury3_{profile}_{rslug}_{tslug}.json")
-                mout = run_mercury3_brief(snap, raw_archive_path=m_raw, prompt_profile=profile)
-                print(f"    [mercury3:{profile}] {key[0]}@{key[1][:10]} -> {len(mout['top_findings'])} items, rej={mout['verifier_rejected_count']}, tok={mout['tokens'].get('total', 0)}", flush=True)
-                m_slates[key] = [f["target_item"] for f in mout["top_findings"]]
-                m_briefs.append({
-                    "repo": key[0],
-                    "t0": key[1],
-                    "slate": m_slates[key],
-                    "verifier_rejected_count": mout["verifier_rejected_count"],
-                    "tokens": mout["tokens"],
-                })
-            res_m = evaluate_system_across_corpus(targets, m_slates)["pooled"]
-            mercury_dev_results[profile] = {"pooled": res_m, "briefs": m_briefs}
-            print(f"  [T_dev] S4_llm_mercury3({profile}) R_norm@10={res_m['r_norm_tier_a_10']:.4f}  R_raw@10={res_m['r_raw_tier_a_10']:.4f}  NDCG@10={res_m['ndcg_10']:.4f}")
-        best_m_prof = max(
-            mercury_dev_results.keys(),
-            key=lambda pr: (mercury_dev_results[pr]["pooled"]["r_norm_tier_a_10"], mercury_dev_results[pr]["pooled"]["ndcg_10"]),
-        )
-        dev_scores["S4_llm_mercury3_tuned"] = mercury_dev_results[best_m_prof]["pooled"]
+    elif "S4_llm_tuned" in (prior_cfg.get("dev_pooled_scores") or {}):
+        dev_scores["S4_llm_tuned"] = prior_cfg["dev_pooled_scores"]["S4_llm_tuned"]
 
     tuned_configs = {
         "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -353,7 +362,6 @@ def run_dev_tuning(run_llm: bool, dev_budget_usd: float, with_mercury: bool = Fa
             "thoughts_tokens": ledger.total_thoughts_tokens,
         },
     }
-    cfg_path = os.path.join(out_dir, "tuned_configs.json")
     with open(cfg_path, "w", encoding="utf-8") as f:
         json.dump(tuned_configs, f, indent=2)
     print(f"\nSaved tuned configs to {cfg_path}. Selected S4_llm prompt_profile: {chosen_profile}")
@@ -443,7 +451,7 @@ def run_held_out_eval(eval_budget_usd: float = 10.0, total_phase2_cap_usd: float
     # Run S4_llm across all eval units inside a single <=24h pass
     eval_start_utc = datetime.datetime.now(datetime.timezone.utc)
     ledger = CostLedger(max_budget_usd=prior_spent + effective_eval_cap, prior_spent_usd=prior_spent)
-    pacer = TokenRateLimiter(max_tpm=200_000, min_interval_s=4.5)
+    pacer = TokenRateLimiter(max_tpm=235_000, min_interval_s=4.5)
     s4_briefs: Dict[str, Any] = {}
     verifier_rejections_total = 0
     cand_total = 0
@@ -673,7 +681,7 @@ def run_gemini_addon_on_existing_eval(eval_budget_usd: float = 10.0, total_phase
 
     gemini_start = datetime.datetime.now(datetime.timezone.utc)
     ledger = CostLedger(max_budget_usd=prior_spent + effective_eval_cap, prior_spent_usd=prior_spent)
-    pacer = TokenRateLimiter(max_tpm=200_000, min_interval_s=4.5)
+    pacer = TokenRateLimiter(max_tpm=235_000, min_interval_s=4.5)
     s4_slates: Dict[Tuple[str, str], List[int]] = {}
     s4_briefs: Dict[str, Any] = {}
     rej_total = 0

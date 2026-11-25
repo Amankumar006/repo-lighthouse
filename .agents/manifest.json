@@ -1,7 +1,7 @@
 {
   "project": "repo-lighthouse",
   "version": "0.8.1",
-  "last_updated": "2026-11-25T14:49:30.991327+00:00",
+  "last_updated": "2026-11-25T15:07:55.434611+00:00",
   "total_tracked_files": 84,
   "files": {
     ".agents/FILES.md": {
@@ -427,8 +427,8 @@
     "scripts/run_historical_eval.py": {
       "category": "tooling",
       "access": "read-write",
-      "size_bytes": 41204,
-      "sha256": "1c5650d548d1a8591499d8ec13a970cd7977777c4e88389970036ed2252550f7",
+      "size_bytes": 41855,
+      "sha256": "6bcffef0554300d8ddeb8e1ec0e8fd8ff5321a4f5c6a5f476ef6c8f8714a4226",
       "locked": false
     },
     "scripts/s0_baseline.py": {
@@ -483,8 +483,8 @@
     "src/maintainer_brief/llm_agent.py": {
       "category": "source_code",
       "access": "read-write",
-      "size_bytes": 20989,
-      "sha256": "963472ad6e14042190392aa13159b583dbcc07aac1f50cc9e4a939333575ee66",
+      "size_bytes": 20990,
+      "sha256": "3160963b61b2894c99704809744cf9b1035671ef33f4f7ba422bfa384498b044",
       "locked": false
     },
     "src/maintainer_brief/mercury_agent.py": {
