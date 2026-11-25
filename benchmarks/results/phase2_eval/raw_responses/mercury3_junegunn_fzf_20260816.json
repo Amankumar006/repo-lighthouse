@@ -1,0 +1,36 @@
+{
+  "repo": "junegunn/fzf",
+  "t0": "2026-08-16T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "e284a4c368e18a5a811e103c7fc5f515717bc3a42d41f89ebd3814ed89c963b6",
+  "pinned_params": {
+    "model": "mercury-3",
+    "temperature": 0.5,
+    "reasoning_effort": "low",
+    "max_tokens": 49152
+  },
+  "tokens": {
+    "prompt": 74795,
+    "completion": 22989,
+    "total": 97784
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-25T15:29:24.413604+00:00",
+      "latency_s": 35.93,
+      "model_requested": "mercury-3",
+      "model_returned": "mercury-3",
+      "response_id": "chatcmpl-f20049bb-9f56-41b7-864a-c5f2c24788bf",
+      "finish_reason": "stop",
+      "prompt_tokens": 74795,
+      "completion_tokens": 22989,
+      "total_tokens": 97784,
+      "raw_text": "{\"candidates\": [{\"target_item\": 4886, \"item_type\": \"pull_request\", \"priority\": \"P0\", \"category\": \"dependency_bump\", \"title\": \"Bump github/codeql-action from 4 to 4.37.4\", \"why_now\": \"All 6 CI checks pass; dependabot PRs are routinely merged by the maintainer.\", \"recommended_action\": \"Merge the PR.\", \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4886\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"ci\", \"dependencies\", \"github_actions\"], \"comment_count\": 0}}, {\"target_item\": 4724, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"build_release\", \"title\": \"Include man pages in release archives\", \"why_now\": \"Small build fix with passing CI; directly addresses issue #4229.\", \"recommended_action\": \"Review and merge.\", \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4724\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"build\"], \"comment_count\": 0}}, {\"target_item\": 4882, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"bug\", \"title\": \"fzf 0.74.x redraw issue in emacs and terminal\", \"why_now\": \"Recent bug report with reproduction steps; no maintainer response yet.\", \"recommended_action\": \"Investigate and reproduce; ask for more details if needed.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4882\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"emacs\"], \"comment_count\": 3}}, {\"target_item\": 4892, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"bug\", \"title\": \"After using `fzf` Ctrl+R the VS Code terminal (PowerShell) cannot handle line breaks anymore\", \"why_now\": \"Newly filed bug report with version and OS details; likely maintainer will respond.\", \"recommended_action\": \"Reproduce and diagnose; request terminal info if needed.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4892\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}, {\"target_item\": 4883, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"bug\", \"title\": \"Regression in 0.74.1 (and 0.74.2) where there's an invalid space after the last character typed in Emacs, 0.74.0 works correctly\", \"why_now\": \"User confirmed it's not an fzf issue; maintainer likely closes as resolved.\", \"recommended_action\": \"Close issue as not a bug or completed.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4883\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"emacs\"], \"comment_count\": 4}}, {\"target_item\": 4890, \"item_type\": \"issue\", \"priority\": \"P2\", \"category\": \"feature_request\", \"title\": \"[Feature] Ability to change the cursor in the header on WIndows FullScreen\", \"why_now\": \"Author requested closure; maintainer may close as completed.\", \"recommended_action\": \"Close the issue.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4890\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 2}}, {\"target_item\": 4851, \"item_type\": \"issue\", \"priority\": \"P2\", \"category\": \"enhancement\", \"title\": \"Preview should scroll through wrapped lines instead of actual ones\", \"why_now\": \"Active discussion with proposed fix; maintainer may engage.\", \"recommended_action\": \"Review the proposed approach and provide feedback.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4851\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"enhancement\"], \"comment_count\": 4}}, {\"target_item\": 4869, \"item_type\": \"issue\", \"priority\": \"P2\", \"category\": \"bug\", \"title\": \"Bugged fuzzy search with OR\", \"why_now\": \"Ongoing discussion; maintainer may weigh in.\", \"recommended_action\": \"Clarify expected behavior and decide on fix.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4869\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 6}}, {\"target_item\": 4849, \"item_type\": \"issue\", \"priority\": \"P2\", \"category\": \"discussion\", \"title\": \"Create a clear AI Policy\", \"why_now\": \"Maintainer already responded; may close or take action.\", \"recommended_action\": \"Consider closing or implementing policy.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4849\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"discussion\"], \"comment_count\": 3}}, {\"target_item\": 4829, \"item_type\": \"issue\", \"priority\": \"P2\", \"category\": \"enhancement\", \"title\": \"Override Preview Scroll Index Limit\", \"why_now\": \"Has implementation suggestion; maintainer may consider.\", \"recommended_action\": \"Evaluate feature request and possibly implement.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4829\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 1}}, {\"target_item\": 4820, \"item_type\": \"issue\", \"priority\": \"P2\", \"category\": \"feature\", \"title\": \"Feature: Built-in copy action for cross-platform clipboard support\", \"why_now\": \"Proposed by collaborator; maintainer may respond.\", \"recommended_action\": \"Discuss design and feasibility.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4820\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"feature\"], \"comment_count\": 8}}, {\"target_item\": 4577, \"item_type\": \"issue\", \"priority\": \"P2\", \"category\": \"enhancement\", \"title\": \"--keep-right not keeping right on long lines with search term present\", \"why_now\": \"Maintainer mentioned working on a stronger version (--freeze-...); likely to continue that work.\", \"recommended_action\": \"Follow up on the planned feature and possibly close this issue.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4577\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"enhancement\"], \"comment_count\": 3}}]}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

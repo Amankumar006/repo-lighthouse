@@ -1,0 +1,36 @@
+{
+  "repo": "pallets/flask",
+  "t0": "2026-09-16T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "c179964dceb0e1b52bf095b98ce0b39393b6ecf6c4e7af0480eb2a06b2b57604",
+  "pinned_params": {
+    "model": "mercury-3",
+    "temperature": 0.5,
+    "reasoning_effort": "low",
+    "max_tokens": 49152
+  },
+  "tokens": {
+    "prompt": 1364,
+    "completion": 823,
+    "total": 2187
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-25T15:30:25.745521+00:00",
+      "latency_s": 1.832,
+      "model_requested": "mercury-3",
+      "model_returned": "mercury-3",
+      "response_id": "chatcmpl-2a55eefc-af32-4b98-8fa1-dc52313dd179",
+      "finish_reason": "stop",
+      "prompt_tokens": 1364,
+      "completion_tokens": 823,
+      "total_tokens": 2187,
+      "raw_text": "{\"candidates\": [{\"target_item\": 5660, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"sansio_refactor\", \"title\": \"Move parts of the session code to sansio\", \"why_now\": \"Authored by member pgjones with a clear purpose (enabling reuse in Quart) and no failing CI or draft status. It is the only open item in the repo, so maintainer attention is most likely to land here; however, it has been idle 123 days with zero comments, so urgency is moderate.\", \"recommended_action\": \"Review the sansio refactor, provide substantive feedback, and either merge or request changes.\", \"evidence_url\": \"https://github.com/pallets/flask/pull/5660\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}]}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 1,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

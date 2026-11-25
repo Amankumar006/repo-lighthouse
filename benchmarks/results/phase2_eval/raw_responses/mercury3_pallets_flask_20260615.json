@@ -1,0 +1,36 @@
+{
+  "repo": "pallets/flask",
+  "t0": "2026-06-15T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "586a3addb0d8702a92035fc1946f8a96be267f32c65f5762bb6fb3556635c986",
+  "pinned_params": {
+    "model": "mercury-3",
+    "temperature": 0.5,
+    "reasoning_effort": "low",
+    "max_tokens": 49152
+  },
+  "tokens": {
+    "prompt": 1421,
+    "completion": 694,
+    "total": 2115
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-25T15:30:17.562224+00:00",
+      "latency_s": 2.39,
+      "model_requested": "mercury-3",
+      "model_returned": "mercury-3",
+      "response_id": "chatcmpl-34471514-14f7-46c6-aa29-f171ec4b86d6",
+      "finish_reason": "stop",
+      "prompt_tokens": 1421,
+      "completion_tokens": 694,
+      "total_tokens": 2115,
+      "raw_text": "{\"candidates\": [{\"target_item\": 5660, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"refactor_sansio_session\", \"title\": \"Move parts of the session code to sansio\", \"why_now\": \"Authored by member pgjones and updated 30 days before T0, signaling readiness for maintainer review; the refactor reduces duplication for Quart and touches core session code, a high-interest area for Flask maintainers.\", \"recommended_action\": \"Review the PR and either merge or provide substantive technical feedback.\", \"evidence_url\": \"https://github.com/pallets/flask/pull/5660\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}]}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 1,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

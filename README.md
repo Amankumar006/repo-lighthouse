@@ -8,7 +8,7 @@
 
 This repository hosts the pre-registered feasibility study comparing an evidence-linked, zero-mutation **Maintainer Brief** (`S4_llm`) against existing baselines (`FIFO`, `LIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`) and qualitative Track B tools (`gh-aw`, `RepoHeart`).
 
-* **Current Phase:** **Amendment 6 Unified Execution (`gemini-3.5-flash-lite` 503 Resilience + `mercury-3` Low-Effort Pin) Across `20` `T_dev` & `60` `T_eval` Snapshots (`759` Clean Tier A Outcomes, `1.17%` Taint Share)** — Evaluating whether `S4_llm` (`gemini-3.5-flash-lite`, March 2026 cutoff, `temperature=0.0`, `thinking_level="MEDIUM"`, `$0.00` Free Tier, sliding `200k` TPM pacing, `max_retries=15` on transient 503s) outperforms $B^* = \max(\text{LIFO}, \text{S0}, S2_{\text{adapted}})$ (all tuned equally on $T_{\text{dev}}$) across $M=10$ locked repositories ([`benchmarks/corpus_intake.json`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/corpus_intake.json)) on **Pooled Normalized Tier A Recall@10** ($\text{R}_{\text{norm, Tier A}}@10$: $\ge +5$ pp lift, **95% clustered CI lower bound $> 0$**, non-negative **NDCG@10**), governed by a 72-hour time-box ending **November 28, 2026**, alongside secondary non-gating `S4_llm_mercury3` (`reasoning_effort="low"`).
+* **Current Phase:** **Phase 2 Feasibility Study Executed & Audited (`INCONCLUSIVE` — Primary `gemini-3.5-flash-lite` Blocked by Upstream HTTP `503`; Full `60`-Unit `6`-Baseline + Secondary `mercury-3` Diagnostic Complete)** — Across $M = 10$ locked repos × `6` held-out `T_eval` cutoffs (`759` clean Tier A outcomes, `1.17%` taint share, `0.2647h` window), tuned deterministic **`S2_adapted` ($B^*$)** achieved **`R_norm@10 = 0.6057`** (`212/350`, `NDCG@10 = 0.5157`), **tying non-gating `S4_llm_mercury3`** (`0.6057`, `NDCG@10 = 0.5199`; $\Delta R_{\text{norm}} = -0.0017$, **95% CI `[-0.0537, +0.0453]`**) and beating it on 14-day immediacy (`0.5658` vs `0.5296`), while `S4_deterministic` scored `0.6000` (`LIFO`/`S0`/`S0_templated = 0.5629`). Primary `gemini-3.5-flash-lite` sustained `503 UNAVAILABLE` rejections (`--run-gemini-addon` ready pre-Nov-28). See [`benchmarks/results/phase2_eval/final_feasibility_report.md`](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/phase2_eval/final_feasibility_report.md).
 * **Phase 1 Archive:** Day 1–3 synthetic benchmark artifacts (`golden_ground_truth.json`, `S0`, `S2_adapted`, `score_evaluator.py`) are preserved unmodified as the **Synthetic Engineering Regression Suite**.
 * **Construct Validity Note:** Historical replay evaluates alignment with observed near-term maintainer actions (predicting what maintainers touch next), **not** normative importance or overall usefulness.
 
@@ -71,7 +71,7 @@ repo-lighthouse/
 │   ├── ground_truth/                  # Synthetic regression suite & human worksheet
 │   ├── replay_dev/                    # Collection manifest & SHA-256 checksums for 20 T_dev runs
 │   ├── replay_eval/                   # Collection manifest & SHA-256 checksums for 60 T_eval runs
-│   ├── results/                       # System evaluation outputs (s0/, s2/, phase2_dev/)
+│   ├── results/                       # System evaluation outputs (s0/, s2/, phase2_dev/, phase2_eval/)
 │   └── research/                      # Track B audits & Nov 24 differential validation report
 ├── src/                               # Baseline, historical replay & S4 Maintainer Brief packages
 │   ├── replay/                        # Point-in-time reconstructor, digest & clustered metrics

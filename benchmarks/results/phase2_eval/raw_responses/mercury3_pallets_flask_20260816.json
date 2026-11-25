@@ -1,0 +1,36 @@
+{
+  "repo": "pallets/flask",
+  "t0": "2026-08-16T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "66642345ee08078b6f20d7fe789c0cdd34f11b84920f26d3e57a81e63207283e",
+  "pinned_params": {
+    "model": "mercury-3",
+    "temperature": 0.5,
+    "reasoning_effort": "low",
+    "max_tokens": 49152
+  },
+  "tokens": {
+    "prompt": 1427,
+    "completion": 667,
+    "total": 2094
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-25T15:30:23.911988+00:00",
+      "latency_s": 1.743,
+      "model_requested": "mercury-3",
+      "model_returned": "mercury-3",
+      "response_id": "chatcmpl-6974d3f2-d51c-403c-aa99-070c8bb26f89",
+      "finish_reason": "stop",
+      "prompt_tokens": 1427,
+      "completion_tokens": 667,
+      "total_tokens": 2094,
+      "raw_text": "{\"candidates\": [{\"target_item\": 5660, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"sansio_refactor\", \"title\": \"Move parts of the session code to sansio\", \"why_now\": \"Authored by project member pgjones; non-draft, no failing CI, and zero comments. Although idle 92 days, it is a substantive architectural refactor from a regular contributor that maintainers may revisit for merging or review.\", \"recommended_action\": \"Request maintainer review or provide substantive feedback to move the refactor forward.\", \"evidence_url\": \"https://github.com/pallets/flask/pull/5660\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}]}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 1,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

@@ -1,0 +1,36 @@
+{
+  "repo": "pallets/flask",
+  "t0": "2026-10-17T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "1508ff1ff6e3c89fb3c8e0ee771df1446b8b68ef29d0de7a9e749b552893c350",
+  "pinned_params": {
+    "model": "mercury-3",
+    "temperature": 0.5,
+    "reasoning_effort": "low",
+    "max_tokens": 49152
+  },
+  "tokens": {
+    "prompt": 1408,
+    "completion": 722,
+    "total": 2130
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-25T15:30:27.701182+00:00",
+      "latency_s": 1.955,
+      "model_requested": "mercury-3",
+      "model_returned": "mercury-3",
+      "response_id": "chatcmpl-0e5d8da1-1380-4c75-86da-8343a33f4a16",
+      "finish_reason": "stop",
+      "prompt_tokens": 1408,
+      "completion_tokens": 722,
+      "total_tokens": 2130,
+      "raw_text": "{\"candidates\": [{\"target_item\": 5660, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"refactor_session_sansio\", \"title\": \"Move parts of the session code to sansio\", \"why_now\": \"Only open item in the repository; authored by project member pgjones and touches core session internals with a clear rationale (reuse in Quart). However, it has been idle 154 days with zero comments and no maintainer reply, so substantive action is possible but not strongly signaled.\", \"recommended_action\": \"Maintainer should review the refactor, request changes or merge, or close with guidance if the approach is superseded.\", \"evidence_url\": \"https://github.com/pallets/flask/pull/5660\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}]}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 1,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

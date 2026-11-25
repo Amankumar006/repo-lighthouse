@@ -1,0 +1,36 @@
+{
+  "repo": "remotion-dev/remotion",
+  "t0": "2026-06-15T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "dae870db92ecab4547efea68d88f3e6329d6f86ba7eaa2949296d0d80da830ff",
+  "pinned_params": {
+    "model": "mercury-3",
+    "temperature": 0.5,
+    "reasoning_effort": "low",
+    "max_tokens": 49152
+  },
+  "tokens": {
+    "prompt": 32503,
+    "completion": 7173,
+    "total": 39676
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-25T15:32:38.877613+00:00",
+      "latency_s": 10.747,
+      "model_requested": "mercury-3",
+      "model_returned": "mercury-3",
+      "response_id": "chatcmpl-76716b22-15e1-4c96-84e3-5d4a7a6983cf",
+      "finish_reason": "stop",
+      "prompt_tokens": 32503,
+      "completion_tokens": 7173,
+      "total_tokens": 39676,
+      "raw_text": "{\"candidates\": [{\"target_item\": 8411, \"item_type\": \"pull_request\", \"priority\": \"P0\", \"category\": \"feature_effects\", \"title\": \"Add contourLines effect to @remotion/effects\", \"why_now\": \"Maintainer-authored PR, actively reviewed today; merge conflicts resolved via copilot; CI passing.\", \"recommended_action\": \"Review and merge.\", \"evidence_url\": \"https://github.com/remotion-dev/remotion/pull/8411\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 3}}, {\"target_item\": 8394, \"item_type\": \"pull_request\", \"priority\": \"P0\", \"category\": \"bugfix_media\", \"title\": \"Fix variable FPS video seeking\", \"why_now\": \"Maintainer-authored PR, clean CI, addresses issue #8303.\", \"recommended_action\": \"Merge.\", \"evidence_url\": \"https://github.com/remotion-dev/remotion/pull/8394\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 1}}, {\"target_item\": 8425, \"item_type\": \"pull_request\", \"priority\": \"P0\", \"category\": \"bugfix_studio\", \"title\": \"Adjust undo and redo icon sizing\", \"why_now\": \"Small bugfix, all CI passing, just opened, fixes issue #8410.\", \"recommended_action\": \"Review and merge.\", \"evidence_url\": \"https://github.com/remotion-dev/remotion/pull/8425\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 1}}, {\"target_item\": 8419, \"item_type\": \"pull_request\", \"priority\": \"P0\", \"category\": \"bugfix_effects\", \"title\": \"Fix pixelDissolve progress=1 invisibility\", \"why_now\": \"Small bugfix, CI passing, just opened, addresses issue #8415.\", \"recommended_action\": \"Review and merge.\", \"evidence_url\": \"https://github.com/remotion-dev/remotion/pull/8419\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 1}}, {\"target_item\": 8418, \"item_type\": \"pull_request\", \"priority\": \"P0\", \"category\": \"feature_effects\", \"title\": \"Allow negative gaps in pattern()\", \"why_now\": \"Small feature fix, CI passing, contributor requested re-run of flaky check.\", \"recommended_action\": \"Review, re-run CI, merge.\", \"evidence_url\": \"https://github.com/remotion-dev/remotion/pull/8418\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 2}}, {\"target_item\": 8385, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"docs\", \"title\": \"Update jump cuts snippet to recommend premounting\", \"why_now\": \"Docs PR fixing issue #8012, CI passing.\", \"recommended_action\": \"Review and merge.\", \"evidence_url\": \"https://github.com/remotion-dev/remotion/pull/8385\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 1}}, {\"target_item\": 8365, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"bugfix_mcp\", \"title\": \"Respond to MCP initialization without SDK startup overhead\", \"why_now\": \"Fixes issue #8218, CI passing.\", \"recommended_action\": \"Review and merge.\", \"evidence_url\": \"https://github.com/remotion-dev/remotion/pull/8365\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 1}}, {\"target_item\": 8415, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"bugfix_effects\", \"title\": \"pixelDissolve progress=1 should make source completely invisible\", \"why_now\": \"PR #8419 addresses it; likely to be closed on merge.\", \"recommended_action\": \"Close as completed when PR merges.\", \"evidence_url\": \"https://github.com/remotion-dev/remotion/issues/8415\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 1}}, {\"target_item\": 8416, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"feature_effects\", \"title\": \"pattern() should allow negative gaps\", \"why_now\": \"PR #8418 addresses it; likely to be closed on merge.\", \"recommended_action\": \"Close as completed when PR merges.\", \"evidence_url\": \"https://github.com/remotion-dev/remotion/issues/8416\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 1}}, {\"target_item\": 8303, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"bugfix_media\", \"title\": \"Video tag messes up with variable fps video\", \"why_now\": \"PR #8394 fixes it; likely to be closed on merge.\", \"recommended_action\": \"Close as completed when PR merges.\", \"evidence_url\": \"https://github.com/remotion-dev/remotion/issues/8303\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}, {\"target_item\": 8391, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"bugfix_studio\", \"title\": \"Dropping .avi video causes fullscreen error overlay\", \"why_now\": \"Clear bug with repro; maintainer likely to investigate and fix.\", \"recommended_action\": \"Investigate and implement graceful error handling.\", \"evidence_url\": \"https://github.com/remotion-dev/remotion/issues/8391\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}, {\"target_item\": 7733, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"feature_renderer\", \"title\": \"Add NVENC hardware encoding for H.264/H.265\", \"why_now\": \"Active PR, contributor updated today; maintainer previously asked for cleanup of extra files.\", \"recommended_action\": \"Request cleanup and re-review.\", \"evidence_url\": \"https://github.com/remotion-dev/remotion/pull/7733\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": true, \"labels_cited\": [], \"comment_count\": 18}}]}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

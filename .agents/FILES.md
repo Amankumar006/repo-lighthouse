@@ -2,7 +2,7 @@
 
 This registry tracks **every file** in `repo-lighthouse`, documenting its path, categorization, purpose, read/write permissions for agents, and cryptographic integrity.
 
-**Last Updated:** 2026-11-25 (Updated for Amendment 6 Transient-503 Resilience & `mercury-3` Low-Effort Pin)  
+**Last Updated:** 2026-11-25 (Updated for Phase 2 Held-Out `T_eval` Completion, Grounding Audit & Final Report)  
 **Integrity Policy:** Files marked `LOCKED` must never be modified by agents during benchmark runs.
 
 ---
@@ -64,6 +64,8 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 | **`benchmarks/results/phase2_dev/tuned_configs.json`** | Config Lock | `READ-ONLY` | $T_{\text{dev}}$-tuned configurations for `S0`, `S2_adapted`, `S4_deterministic`, and `S4_llm_mercury3` (`v2_pr_turn_weighted`) | Calibration |
 | **`benchmarks/results/phase2_dev/injection_audit_report.json`** | Gate Audit | `READ-ONLY` | Live Gate G4 adversarial prompt-injection test report (`PASS`, `6/6` checks, verified on `gemini-3.5-flash-lite`) | Safety Assurance |
 | **`benchmarks/results/phase2_dev/t_dev_partial_summary.json`** | Evaluation Output | `READ-ONLY` | Partial $T_{\text{dev}}$ `gemini-3.6-flash` (`v1_balanced`, 14 runs) scorecard archived prior to Amendment 5 | Calibration |
+| **`benchmarks/results/phase2_eval/final_eval_results.json`** | Evaluation Output | `READ-ONLY` | Complete `60`-unit held-out `T_eval` scorecards (`6` baselines + `S4_llm_mercury3`), sensitivities & 2,000 CIs | Final Evaluation |
+| **`benchmarks/results/phase2_eval/final_feasibility_report.md`** | Report | `READ-ONLY` | Final Phase 2 feasibility report, grounding audit, primary `503` disclosure & recommendation | Deliverable Report |
 | **`src/replay/__init__.py`** | Source Code | `READ-WRITE` | Package exports for Phase 2 historical replay collector | Collector Package |
 | **`src/replay/models.py`** | Source Code | `READ-WRITE` | Locked $T_{\text{dev}}/T_{\text{eval}}$ schedules, truncation budgets, and bot classifiers | Collector Package |
 | **`src/replay/github_client.py`** | Source Code | `READ-WRITE` | Read-only HTTPS GitHub GraphQL/REST wrapper with mutation guard and retry backoff | Collector Package |

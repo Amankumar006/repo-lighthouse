@@ -1,0 +1,62 @@
+{
+  "repo": "fastapi/typer",
+  "t0": "2026-06-15T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "677e0d4c382abef2aa1fc0c953919c35112231dc330132c796dc19606a014fe3",
+  "pinned_params": {
+    "model": "mercury-3",
+    "temperature": 0.5,
+    "reasoning_effort": "low",
+    "max_tokens": 49152
+  },
+  "tokens": {
+    "prompt": 19184,
+    "completion": 10519,
+    "total": 29703
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-25T15:24:47.106693+00:00",
+      "latency_s": 15.293,
+      "model_requested": "mercury-3",
+      "model_returned": "mercury-3",
+      "response_id": "chatcmpl-6a5d3753-4fba-47bf-8c71-63765d289492",
+      "finish_reason": "stop",
+      "prompt_tokens": 19184,
+      "completion_tokens": 10519,
+      "total_tokens": 29703,
+      "raw_text": "{\"candidates\": [{\"target_item\": 1836, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"dependencies\", \"title\": \"\u2b06 Bump the python-packages group with 3 updates\", \"why_now\": \"Fresh dependabot PR (created 2026-06-11) with all CI checks passing; dependency bumps of this type are routinely merged by maintainers.\", \"recommended_action\": \"Merge the dependency update after confirming CI remains green.\", \"evidence_url\": \"https://github.com/fastapi/typer/pull/1836\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"dependencies\", \"internal\", \"python:uv\"], \"comment_count\": 1}}, {\"target_item\": 1835, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"dependencies\", \"title\": \"\u2b06 Bump the github-actions group with 3 updates\", \"why_now\": \"Fresh dependabot PR (created 2026-06-11) with green CI; routine action workflow dependency bump likely to be merged.\", \"recommended_action\": \"Merge the dependency update.\", \"evidence_url\": \"https://github.com/fastapi/typer/pull/1835\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"dependencies\", \"github_actions\", \"internal\"], \"comment_count\": 1}}, {\"target_item\": 1834, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"dependencies\", \"title\": \"\u2b06 Bump https://github.com/crate-ci/typos from v1.46.0 to 5.0.7 in the pre-commit group\", \"why_now\": \"Fresh dependabot PR (created 2026-06-11) with green CI; routine pre-commit dependency bump likely to be merged.\", \"recommended_action\": \"Merge the dependency update.\", \"evidence_url\": \"https://github.com/fastapi/typer/pull/1834\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"dependencies\", \"internal\", \"pre-commit\"], \"comment_count\": 0}}, {\"target_item\": 1410, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"bugfix\", \"title\": \"\ud83d\udc1b Make second column of Rich help output reflect the type consistently, even when using `metavar`\", \"why_now\": \"Maintainer-authored PR (svlandeg) with passing CI; only blocker is a merge conflict, which the maintainer is likely to resolve and merge.\", \"recommended_action\": \"Resolve the merge conflict and merge the PR.\", \"evidence_url\": \"https://github.com/fastapi/typer/pull/1410\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"bug\"], \"comment_count\": 6}}, {\"target_item\": 1405, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"feature\", \"title\": \"\u2728 Make `epilog` formatting consistent with other parts of the help string\", \"why_now\": \"Maintainer-authored PR (svlandeg) with passing CI; merge conflict is the only obstacle and likely to be resolved by the maintainer.\", \"recommended_action\": \"Resolve the merge conflict and merge the PR.\", \"evidence_url\": \"https://github.com/fastapi/typer/pull/1405\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"feature\"], \"comment_count\": 3}}, {\"target_item\": 1498, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"feature\", \"title\": \"\u2728 Suppress modules in Rich tracebacks with `pretty_exceptions_suppress`\", \"why_now\": \"Already approved by maintainer svlandeg on 2026-03-09; only remaining issue is a merge conflict, so maintainer likely to resolve and merge.\", \"recommended_action\": \"Resolve the merge conflict and merge the approved PR.\", \"evidence_url\": \"https://github.com/fastapi/typer/pull/1498\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"feature\"], \"comment_count\": 11}}, {\"target_item\": 1643, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"bugfix\", \"title\": \"\ud83d\udc1b Ensure that `_sanitize_help_text` correctly uses `HAS_RICH`\", \"why_now\": \"Approved by maintainer svlandeg on 2026-03-20, who pushed changes directly; author acknowledged, so PR is ready to merge.\", \"recommended_action\": \"Merge the approved bugfix PR.\", \"evidence_url\": \"https://github.com/fastapi/typer/pull/1643\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"bug\"], \"comment_count\": 1}}, {\"target_item\": 1719, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"feature\", \"title\": \"Support union types\", \"why_now\": \"Author has pinged maintainer three times, most recently on 2026-06-12 (du=2), and PR is non-draft; maintainer likely to respond with guidance or request CI fixes.\", \"recommended_action\": \"Respond to the author, review the implementation, and request fixes for the failing CI checks.\", \"evidence_url\": \"https://github.com/fastapi/typer/pull/1719\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": true, \"labels_cited\": [\"feature\"], \"comment_count\": 3}}, {\"target_item\": 1664, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"tests\", \"title\": \"tests: add zsh completion test for Path arguments\", \"why_now\": \"Maintainer svlandeg commented on 2026-05-26 requesting extension to all shells; author has not responded, so maintainer may follow up or close.\", \"recommended_action\": \"Follow up with the author to either extend the test or close the PR.\", \"evidence_url\": \"https://github.com/fastapi/typer/pull/1664\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"internal\", \"waiting\"], \"comment_count\": 4}}, {\"target_item\": 1686, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"docs\", \"title\": \"docs: fix environment variable wording\", \"why_now\": \"Maintainer svlandeg commented on 2026-05-26 asking to replace all occurrences; author has not responded, so maintainer may merge if trivial or close.\", \"recommended_action\": \"Follow up with the author or merge the documentation fix if all occurrences are updated.\", \"evidence_url\": \"https://github.com/fastapi/typer/pull/1686\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"docs\", \"waiting\"], \"comment_count\": 1}}, {\"target_item\": 1726, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"docs\", \"title\": \"Docs: clarify boolean option default behavior in help output\", \"why_now\": \"Maintainer svlandeg commented on 2026-05-26 referencing related PR #1727; maintainer may merge this or close it as duplicate.\", \"recommended_action\": \"Review and decide whether to merge or close as duplicate of #1727.\", \"evidence_url\": \"https://github.com/fastapi/typer/pull/1726\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"docs\"], \"comment_count\": 2}}, {\"target_item\": 1827, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"tests\", \"title\": \"Ensure Pythonpath is passed on in tests using subprocess\", \"why_now\": \"Fresh, small test fix from a contributor (created 2026-06-04) with no maintainer review yet; likely to be reviewed soon.\", \"recommended_action\": \"Review the test fix and merge if appropriate.\", \"evidence_url\": \"https://github.com/fastapi/typer/pull/1827\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}]}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 1,
+  "verifier_rejections": [
+    {
+      "candidate": {
+        "target_item": 1834,
+        "item_type": "pull_request",
+        "priority": "P1",
+        "category": "dependencies",
+        "title": "\u2b06 Bump https://github.com/crate-ci/typos from v1.46.0 to 5.0.7 in the pre-commit group",
+        "why_now": "Fresh dependabot PR (created 2026-06-11) with green CI; routine pre-commit dependency bump likely to be merged.",
+        "recommended_action": "Merge the dependency update.",
+        "evidence_url": "https://github.com/fastapi/typer/pull/1834",
+        "cited_facts": {
+          "is_draft": false,
+          "failing_ci": false,
+          "labels_cited": [
+            "dependencies",
+            "internal",
+            "pre-commit"
+          ],
+          "comment_count": 0
+        }
+      },
+      "reasons": [
+        "external_url_in_prose:https://github.com/crate-ci/typos"
+      ]
+    }
+  ]
+}

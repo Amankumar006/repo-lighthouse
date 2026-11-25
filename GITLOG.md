@@ -6,6 +6,29 @@ This document tracks all version-controlled milestones, commit history, and bran
 
 ## 📌 Commit History Log
 
+### Commit `1b95f4c` (Pre-`T_eval` Freeze of Unified Amendment 6 `T_dev` Configurations)
+* **Commit:** `1b95f4c`
+* **Date:** 2026-11-25 20:49:23 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `chore(phase2)`
+* **Subject:** freeze Amendment 6 low-effort T_dev tuned_configs pre-T_eval
+* **Files Added/Modified:**
+  - `benchmarks/results/phase2_dev/tuned_configs.json` (`mercury-3` `low` effort across all `20` `T_dev` units: `v1_balanced = 0.5962`, `v2_pr_turn_weighted = 0.6282`, `NDCG@10 = 0.6338`), `benchmarks/results/phase2_dev/raw_responses/mercury3_*`, and `.agents/manifest.json`.
+
+### Commit `fdeb775` (TPM Reservation & Retry-Delay Fix Across HTTP 503s)
+* **Commit:** `fdeb775`
+* **Date:** 2026-11-25 20:38:01 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `fix(phase2)`
+* **Subject:** preserve TPM accounting across 503 retries and order mercury dev tuning first
+
+### Commit `a8dc30e` (Protocol Amendment 6 Ratification)
+* **Commit:** `a8dc30e`
+* **Date:** 2026-11-25 20:19:40 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `chore(phase2)`
+* **Subject:** ratify Amendment 6 (503 retry/resume resilience + mercury-3 low effort)
+
 ### Commit `cc166b6` (Amendment 5 Pre-Eval Freeze & 60 Held-Out `T_eval` Snapshots)
 * **Commit:** `cc166b6`
 * **Date:** 2026-11-25 19:33:40 +0530

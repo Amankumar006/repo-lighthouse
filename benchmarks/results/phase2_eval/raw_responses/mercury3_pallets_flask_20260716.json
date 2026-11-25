@@ -1,0 +1,36 @@
+{
+  "repo": "pallets/flask",
+  "t0": "2026-07-16T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "86b3c654900eaec43761339fae9755327f7da061069d893327b99cf6198ed4ec",
+  "pinned_params": {
+    "model": "mercury-3",
+    "temperature": 0.5,
+    "reasoning_effort": "low",
+    "max_tokens": 49152
+  },
+  "tokens": {
+    "prompt": 3633,
+    "completion": 2601,
+    "total": 6234
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-25T15:30:22.167318+00:00",
+      "latency_s": 4.603,
+      "model_requested": "mercury-3",
+      "model_returned": "mercury-3",
+      "response_id": "chatcmpl-a2dbfa61-adbb-47a3-b4ff-f2a057be3c85",
+      "finish_reason": "stop",
+      "prompt_tokens": 3633,
+      "completion_tokens": 2601,
+      "total_tokens": 6234,
+      "raw_text": "{\"candidates\": [{\"target_item\": 6096, \"item_type\": \"pull_request\", \"priority\": \"P0\", \"category\": \"bugfix_ipv6\", \"title\": \"Fix `.partition(\\\":\\\")` usage on potential IPv6 addresses\", \"why_now\": \"Non-draft PR with recent commits and maintainer comment explaining the only failing CI is expected until next Werkzeug release. Contributor is active and awaiting merge.\", \"recommended_action\": \"Review and merge the PR; it fixes a clear bug with tests.\", \"evidence_url\": \"https://github.com/pallets/flask/pull/6096\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": true, \"labels_cited\": [], \"comment_count\": 2}}, {\"target_item\": 6093, \"item_type\": \"issue\", \"priority\": \"P0\", \"category\": \"bug_report_ipv6\", \"title\": \"IPv6 addresses parsed incorrectly because of `.partition(\\\":\\\")`?\", \"why_now\": \"Maintainer responded and contributor submitted PR #6096. Issue will likely be closed as completed once the PR merges.\", \"recommended_action\": \"Monitor PR #6096 and close this issue when the fix lands.\", \"evidence_url\": \"https://github.com/pallets/flask/issues/6093\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 4}}, {\"target_item\": 6071, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"test_regression\", \"title\": \"Tests fail with pytest 9.1: _pytest.monkeypatch.notset removed\", \"why_now\": \"Active discussion with maintainer and contributor investigating a clear regression. Likely to receive a fix or a decision soon.\", \"recommended_action\": \"Continue triage; consider merging a fix or providing guidance on the environment variable restoration logic.\", \"evidence_url\": \"https://github.com/pallets/flask/issues/6071\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 6}}, {\"target_item\": 6043, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"docs_typos\", \"title\": \"docs: fix typos in errorhandling.rst and views.rst\", \"why_now\": \"Simple documentation fix with no CI requirements; maintainers often merge such PRs quickly if noticed.\", \"recommended_action\": \"Review and merge the typo fixes.\", \"evidence_url\": \"https://github.com/pallets/flask/pull/6043\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}, {\"target_item\": 6066, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"feature_query_method\", \"title\": \"Add query() route shortcut and MethodView support for HTTP QUERY\", \"why_now\": \"Feature PR with failing CI (Minimum Versions, Development Versions) and no maintainer response. Less likely to receive substantive action without updates.\", \"recommended_action\": \"Check CI failures and consider whether to engage; may need contributor to fix minimum version issues.\", \"evidence_url\": \"https://github.com/pallets/flask/pull/6066\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": true, \"labels_cited\": [], \"comment_count\": 0}}, {\"target_item\": 6065, \"item_type\": \"issue\", \"priority\": \"P2\", \"category\": \"feature_request\", \"title\": \"Add a query() route shortcut and MethodView support for HTTP QUERY (RFC 10008)\", \"why_now\": \"Feature request with no maintainer engagement and no recent updates. Low likelihood of action in the next 30 days.\", \"recommended_action\": \"Consider linking to PR #6066 and evaluating the RFC's relevance.\", \"evidence_url\": \"https://github.com/pallets/flask/issues/6065\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}, {\"target_item\": 5660, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"refactor_sansio\", \"title\": \"Move parts of the session code to sansio\", \"why_now\": \"Long-stalled PR from a member with no recent activity (61 days idle). Unlikely to receive substantive action soon.\", \"recommended_action\": \"Check if the author plans to resume; otherwise deprioritize.\", \"evidence_url\": \"https://github.com/pallets/flask/pull/5660\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 0}}]}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 7,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

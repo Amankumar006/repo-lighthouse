@@ -1,0 +1,36 @@
+{
+  "repo": "junegunn/fzf",
+  "t0": "2026-06-15T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "84293d1d3d2e08bd8f2aa0a2bb5cf63c6f07a0520e89e3dc8545b181cb67d09b",
+  "pinned_params": {
+    "model": "mercury-3",
+    "temperature": 0.5,
+    "reasoning_effort": "low",
+    "max_tokens": 49152
+  },
+  "tokens": {
+    "prompt": 74118,
+    "completion": 25045,
+    "total": 99163
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-25T15:28:38.534581+00:00",
+      "latency_s": 35.322,
+      "model_requested": "mercury-3",
+      "model_returned": "mercury-3",
+      "response_id": "chatcmpl-b628de2d-d4d7-4347-be5d-23751e130517",
+      "finish_reason": "stop",
+      "prompt_tokens": 74118,
+      "completion_tokens": 25045,
+      "total_tokens": 99163,
+      "raw_text": "{\"candidates\": [{\"target_item\": 4838, \"item_type\": \"issue\", \"priority\": \"P0\", \"category\": \"fish_symbols\", \"title\": \"[fish] \u241bH, \u240d and \u21b3 symbols when using fzf-history-widget\", \"why_now\": \"Maintainer requested reproduction steps today; user likely to respond, leading to diagnosis/fix.\", \"recommended_action\": \"Await user's reproduction details, then diagnose and fix.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4838\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 1}}, {\"target_item\": 4837, \"item_type\": \"issue\", \"priority\": \"P0\", \"category\": \"wrapping_error\", \"title\": \"Error when wrapping fzf Ctrl+R picker\", \"why_now\": \"Author reported fix; maintainer likely to close as resolved.\", \"recommended_action\": \"Verify fix and close issue.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4837\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 2}}, {\"target_item\": 4834, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"caching_feature\", \"title\": \"Cache for list of options, for very large directories\", \"why_now\": \"Contributor asked about reload-sync; maintainer replied yesterday, likely to provide guidance.\", \"recommended_action\": \"Respond to contributor's question, possibly document reload-sync.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4834\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 2}}, {\"target_item\": 4825, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"exec_ordering\", \"title\": \"Strange/buggy exec ordering of `--bind transform-search()+best`\", \"why_now\": \"Maintainer explained behavior; likely to close or fix based on user feedback.\", \"recommended_action\": \"Determine if bug or expected, then close or fix.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4825\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 4}}, {\"target_item\": 4820, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"clipboard_feature\", \"title\": \"Feature: Built-in copy action for cross-platform clipboard support\", \"why_now\": \"Active design discussion with collaborator; feature likely to progress.\", \"recommended_action\": \"Continue design discussion, possibly implement.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4820\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"feature\"], \"comment_count\": 8}}, {\"target_item\": 4807, \"item_type\": \"pull_request\", \"priority\": \"P0\", \"category\": \"dependency_bump\", \"title\": \"Bump ruby/setup-ruby from 1.308.0 to 1.310.0\", \"why_now\": \"Dependabot PR with passing CI; routinely merged.\", \"recommended_action\": \"Merge PR.\", \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4807\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"ci\", \"dependencies\", \"github_actions\"], \"comment_count\": 0}}, {\"target_item\": 4724, \"item_type\": \"pull_request\", \"priority\": \"P1\", \"category\": \"release_archive\", \"title\": \"Include man pages in release archives\", \"why_now\": \"Small, focused PR with passing CI; likely to be merged.\", \"recommended_action\": \"Review and merge.\", \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4724\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"build\"], \"comment_count\": 0}}, {\"target_item\": 4725, \"item_type\": \"pull_request\", \"priority\": \"P2\", \"category\": \"pgo\", \"title\": \"Add profile-guided optimization (PGO) support\", \"why_now\": \"Substantive PR with passing CI; may be reviewed for performance.\", \"recommended_action\": \"Review performance impact and merge if acceptable.\", \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4725\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"build\"], \"comment_count\": 1}}, {\"target_item\": 2526, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"fish_history\", \"title\": \"fzf throws error on history search with commit-versioned Fish shell \", \"why_now\": \"Collaborator indicated issue can be closed; likely to be closed.\", \"recommended_action\": \"Close issue as resolved.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/2526\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 4}}, {\"target_item\": 3521, \"item_type\": \"issue\", \"priority\": \"P2\", \"category\": \"fish_vi\", \"title\": \"Using `fzf-file-widget` command in fish when in `default`/`normal` mode when `VI` is on, not working same as when in insert mode\", \"why_now\": \"Collaborator explained expected behavior; likely to be closed.\", \"recommended_action\": \"Close issue as not a bug.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/3521\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"help-needed\"], \"comment_count\": 3}}, {\"target_item\": 4823, \"item_type\": \"issue\", \"priority\": \"P1\", \"category\": \"reverse_attribute\", \"title\": \"`reverse` attribute on list items clips at text boundary instead of filling full line width\", \"why_now\": \"Maintainer replied recently; discussion ongoing, likely to get further response.\", \"recommended_action\": \"Respond to user's clarification, possibly adjust behavior.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4823\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [], \"comment_count\": 6}}, {\"target_item\": 4297, \"item_type\": \"issue\", \"priority\": \"P2\", \"category\": \"nth_template\", \"title\": \"Consider supporting `s` flag in the nth template\", \"why_now\": \"Owner-created enhancement; may be implemented or closed.\", \"recommended_action\": \"Consider implementing s flag or close as wontfix.\", \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4297\", \"cited_facts\": {\"is_draft\": false, \"failing_ci\": false, \"labels_cited\": [\"enhancement\"], \"comment_count\": 1}}]}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}
