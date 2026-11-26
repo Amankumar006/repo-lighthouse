@@ -2,7 +2,7 @@
 
 This registry tracks **every file** in `repo-lighthouse`, documenting its path, categorization, purpose, read/write permissions for agents, and cryptographic integrity.
 
-**Last Updated:** 2026-11-26 (Updated for Complete Primary `S4_llm` `T_eval` Execution & `CLEAR LOSS (NO-GO / PIVOT)` Verdict)  
+**Last Updated:** 2026-11-26 (Updated for Clean-Room Scope Hygiene, `GITLOG.md` Sync, and Agent 2 Landscape Audit)  
 **Integrity Policy:** Files marked `LOCKED` must never be modified by agents during benchmark runs.
 
 ---
@@ -23,6 +23,7 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 | **`docs/Maintainer Brief Feasibility Study Protocol.docx`** | Reference | `LOCKED (READ-ONLY)` | Original feasibility study design document | Reference Research |
 | **`docs/Open-Source Agent Series Scope Research and Where to Start.docx`** | Reference | `LOCKED (READ-ONLY)` | Scope analysis, framework saturation, and series strategy | Reference Research |
 | **`docs/research/outcome_based_evaluation.md`** | Research | `READ-WRITE` | Empirical GitHub API reconstruction & 90-day maintainer activity audit | Outcome Methodology |
+| **`docs/research/agent2_landscape_audit.md`** | Research | `READ-WRITE` | Clean-room Agent 2 competitor scan, saturation filters, and shortlisted feasibility directions | Agent 2 Discovery |
 | **`docs/designs/SITEMAP.md`** | Design Index | `READ-WRITE` | Index of architecture specifications, review reports, and research docs | Design Governance |
 | **`docs/designs/historical_replay_benchmark.md`** | Design Spec | `LOCKED (PRE-CODE)` | Approved historical replay architecture & Amendment 3 specification | Phase 2 Design |
 | **`docs/designs/day_4_maintainer_brief_architecture.md`** | Design Spec | `READ-ONLY` | Day 4 architecture design for `S4` prototype (model superseded by Amendment 3) | S4 Design Reference |

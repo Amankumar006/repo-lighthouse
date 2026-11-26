@@ -1,14 +1,14 @@
 {
   "project": "repo-lighthouse",
   "version": "1.0.2",
-  "last_updated": "2026-11-26T13:39:26.858298+00:00",
-  "total_tracked_files": 89,
+  "last_updated": "2026-11-26T13:51:07.562494+00:00",
+  "total_tracked_files": 90,
   "files": {
     ".agents/FILES.md": {
       "category": "agent_registry",
       "access": "read-write",
-      "size_bytes": 16257,
-      "sha256": "11656b237dc321d248ce4c6f57ad2902e4dd3b535fcd0ecbf57f09d31ddc393c",
+      "size_bytes": 16438,
+      "sha256": "9a9ee1f35e47df13298374dd3b5510be3e0a6a0876ffbe2d4b6d16f166f25cb2",
       "locked": false
     },
     ".agents/README.md": {
@@ -56,8 +56,8 @@
     "CHANGELOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 19914,
-      "sha256": "ea6a0c674565fe0cae7bdec5fe09819c2eb55a60f238b507a73ad7bda33694c8",
+      "size_bytes": 20028,
+      "sha256": "9d3dcbfec008f26582fc1a5a48e0bb5dd5ba776f2abe2f75a1e7faf912cbf841",
       "locked": false
     },
     "CONTRIBUTING.md": {
@@ -84,8 +84,8 @@
     "GITLOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 11668,
-      "sha256": "4606e1cf388a376e07e1aa3fd8727ebfbe245877772322338a9307126c7bc915",
+      "size_bytes": 13826,
+      "sha256": "6d5bc791cbfcd08d7d3bfe9a479a0288f68315e9d9a8461dedf5f0e5d4c63789",
       "locked": false
     },
     "LICENSE": {
@@ -98,8 +98,8 @@
     "README.md": {
       "category": "documentation",
       "access": "read-write",
-      "size_bytes": 8512,
-      "sha256": "916c8016eb64ff94f78ffd67bdbb9a255642157b4787131e3b172f2c820b7589",
+      "size_bytes": 8619,
+      "sha256": "6e34e888c8698bb988646740a08f7bde9ddebf2f91c7cf3814cc0bb195f87ea2",
       "locked": false
     },
     "benchmarks/corpus_intake.json": {
@@ -350,15 +350,15 @@
     "docs/Open-Source Agent Series Scope Research and Where to Start.docx": {
       "category": "reference",
       "access": "read-only",
-      "size_bytes": 10438,
-      "sha256": "68a257df1d5fee1e3fead813225b70c688543dc593a5a701f885a39a9edd3b9e",
+      "size_bytes": 10510,
+      "sha256": "a6c19e2c57170a82269cdf7ec969b75e7ac039c175dcc883d0f6b4f5552c92a3",
       "locked": true
     },
     "docs/designs/SITEMAP.md": {
       "category": "design_spec",
       "access": "read-write",
-      "size_bytes": 3596,
-      "sha256": "94675707afb708dc0c3ec0e46de9c88d99e6fc84f6be358ae077271a535a0912",
+      "size_bytes": 3958,
+      "sha256": "b72f6488c9c8d9eaac80834abcc06ca9c3611f35deaf260f3d86cfbead6eaa02",
       "locked": false
     },
     "docs/designs/comprehension_report.md": {
@@ -437,6 +437,13 @@
       "size_bytes": 51827,
       "sha256": "76ca968f0b275d45d5a58aded6c4520ec37bf4a0cedbab170fdff1f5e616927f",
       "locked": true
+    },
+    "docs/research/agent2_landscape_audit.md": {
+      "category": "research",
+      "access": "read-write",
+      "size_bytes": 6511,
+      "sha256": "8c80e82b920e2895b86df19df4496fd33df45abf5677530dd1a26d889a1fdbad",
+      "locked": false
     },
     "docs/research/outcome_based_evaluation.md": {
       "category": "research",

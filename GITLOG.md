@@ -6,6 +6,51 @@ This document tracks all version-controlled milestones, commit history, and bran
 
 ## 📌 Commit History Log
 
+### Commit `3f4b73a` (Workspace Isolation Rule & Scoped Quality Skill)
+* **Commit:** `3f4b73a`
+* **Date:** 2026-11-26 19:09:30 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `chore(config)`
+* **Subject:** add GEMINI.md isolation rule and workspace-scoped code-review-quality skill
+* **Files Added/Modified:**
+  - `GEMINI.md`, `.agents/skills/code-review-quality/SKILL.md`, `.agents/FILES.md`, `.agents/manifest.json`.
+
+### Commit `d4a3e34` (Retry Deviation Wording Correction)
+* **Commit:** `d4a3e34`
+* **Date:** 2026-11-26 18:11:50 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `docs(phase2)`
+* **Subject:** report fzf@2026-08-16 4-JSON-retry deviation accurately
+* **Files Added/Modified:**
+  - `benchmarks/results/phase2_eval/final_feasibility_report.md`, `CHANGELOG.md`, `.agents/manifest.json`.
+
+### Commit `2cc8d85` (Secret Pattern Ignore Hardening)
+* **Commit:** `2cc8d85`
+* **Date:** 2026-11-26 16:44:52 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `chore(security)`
+* **Subject:** ignore .env, .env.*, *.key, and *.pem in .gitignore
+* **Files Added/Modified:**
+  - `.gitignore`, `.agents/manifest.json`.
+
+### Commit `afd5fa5` (Open-Source MIT License & Portable Markdown Links)
+* **Commit:** `afd5fa5`
+* **Date:** 2026-11-26 13:14:13 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `chore(oss)`
+* **Subject:** add MIT LICENSE and make root markdown links portable for GitHub
+* **Files Added/Modified:**
+  - `LICENSE`, `.gitignore`, `README.md`, `CHANGELOG.md`, `EXPERIMENT_TRACKER.md`, `.agents/README.md`, `.agents/FILES.md`, `.agents/manifest.json`.
+
+### Commit `9cbcecc` (Pre-Freeze CLEAR LOSS Report Finalization & Audits)
+* **Commit:** `9cbcecc` (Tagged `phase2-final`)
+* **Date:** 2026-11-26 13:01:08 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `docs(phase2)`
+* **Subject:** finalize CLEAR LOSS report wording, retry audit, and Flask-separated tables
+* **Files Added/Modified:**
+  - `benchmarks/results/phase2_eval/final_feasibility_report.md`, `README.md`, `CHANGELOG.md`, `GITLOG.md`, `.agents/FILES.md`, `.agents/manifest.json`.
+
 ### Commit `e5d693b` (Complete 60/60 Primary `S4_llm` Held-Out `T_eval` Execution & `CLEAR LOSS` Lock)
 * **Commit:** `e5d693b` (Tagged `phase2-eval-raw`)
 * **Date:** 2026-11-26 11:22:30 +0530

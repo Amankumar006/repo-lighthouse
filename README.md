@@ -58,7 +58,8 @@ repo-lighthouse/
 │   ├── Maintainer Brief Feasibility Study Protocol.docx
 │   ├── Open-Source Agent Series Scope Research and Where to Start.docx
 │   ├── research/
-│   │   └── outcome_based_evaluation.md         # GitHub API empirical reconstruction & cadence study
+│   │   ├── outcome_based_evaluation.md         # GitHub API empirical reconstruction & cadence study
+│   │   └── agent2_landscape_audit.md           # Clean-room Agent 2 competitor scan & shortlist
 │   └── designs/                       # Architecture specs, plans, and multi-persona reviews
 │       ├── SITEMAP.md
 │       ├── historical_replay_benchmark.md      # Approved Amendment 3 benchmark design

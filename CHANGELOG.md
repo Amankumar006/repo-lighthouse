@@ -9,9 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Scheduled / Next Milestones
-- **Agent 2 Research Initiation ([Scope Research Doc](docs/Open-Source%20Agent%20Series%20Scope%20Research%20and%20Where%20to%20Start.docx)):** Execute formal **CLEAR LOSS (`NO-GO / PIVOT`)** action by kicking off competitor & demand audit for Agent 2 (Personal Knowledge MCP Server vs Everyday-Use Agent).
-- **$T_0 + 14$ Check (Dec 8, 2026):** Run descriptive prospective outcome audit on frozen Nov 24 snapshots (`delgan_loguru_t0.json`, `fastapi_typer_t0.json`, `pallets_flask_t0.json`).
+### Scheduled / Completed Post-Release Housekeeping
+- **Agent 2 Clean-Room Audit & Hygiene ([agent2_landscape_audit.md](docs/research/agent2_landscape_audit.md)):** Sanitized external project reference from the Nov 24 scope `.docx`, synchronized [`GITLOG.md`](GITLOG.md) through `3f4b73a`, and added a clean-room Agent 2 competitor & gap audit recommending a Placebo-Baseline Feasibility Gate CLI or Prose-Only Breaking-Change Call-Site Verifier.
+- **$T_0 + 14$ Check (Dec 8, 2026):** Scheduled descriptive prospective outcome audit on frozen Nov 24 snapshots (`delgan_loguru_t0.json`, `fastapi_typer_t0.json`, `pallets_flask_t0.json`).
 
 ---
 
