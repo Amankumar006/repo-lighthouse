@@ -12,6 +12,7 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 | File Path | Category | Status / Access | Description | Primary Component / Role |
 | :--- | :--- | :--- | :--- | :--- |
 | **`README.md`** | Documentation | `READ-WRITE` | Primary project overview, Phase 2 status, and directory index | Project Navigation |
+| **`GEMINI.md`** | Governance | `READ-ONLY` | Workspace isolation rule restricting agents strictly to `repo-lighthouse` and clean-room OSS work | Workspace Isolation |
 | **`LICENSE`** | Governance | `READ-ONLY` | MIT open-source software license | Repository Licensing |
 | **`CHANGELOG.md`** | Tracking | `READ-WRITE` | Keep-a-Changelog release history (`0.1.0`–`0.7.0`) and roadmap | Project Versioning |
 | **`GITLOG.md`** | Tracking | `READ-WRITE` | Detailed commit log, conventions, and verified SHA history | Version Control |
@@ -98,6 +99,7 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 | **`.agents/manifest.json`** | Agent Registry | `READ-WRITE` | Machine-readable manifest with SHA-256 checksums and permissions | Agent Operations |
 | **`.agents/ROLES.md`** | Agent Registry | `READ-WRITE` | Formal definitions of evaluation agents (S0–S4, Raters) | Agent Operations |
 | **`.agents/SAFETY_RULES.md`** | Agent Registry | `READ-WRITE` | Operational boundaries, zero-mutation rule, prompt-injection defense | Agent Governance |
+| **`.agents/skills/code-review-quality/SKILL.md`** | Agent Registry | `READ-ONLY` | Workspace-scoped Python/protocol/manifest quality audit skill (overrides global defaults) | Quality Assurance |
 
 ---
 

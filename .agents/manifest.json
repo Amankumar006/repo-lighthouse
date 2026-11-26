@@ -1,14 +1,14 @@
 {
   "project": "repo-lighthouse",
   "version": "1.0.2",
-  "last_updated": "2026-11-26T12:41:46.949924+00:00",
-  "total_tracked_files": 87,
+  "last_updated": "2026-11-26T13:39:26.858298+00:00",
+  "total_tracked_files": 89,
   "files": {
     ".agents/FILES.md": {
       "category": "agent_registry",
       "access": "read-write",
-      "size_bytes": 15891,
-      "sha256": "25c97bb8010729282ebb57590eb453475cc0deaf173d253b3096a1f16777a721",
+      "size_bytes": 16257,
+      "sha256": "11656b237dc321d248ce4c6f57ad2902e4dd3b535fcd0ecbf57f09d31ddc393c",
       "locked": false
     },
     ".agents/README.md": {
@@ -39,6 +39,13 @@
       "sha256": "9f3871aa1f27adc3a11c99e1d156bd5af4a6f04bc45f65e2e64c40711f8f5cfa",
       "locked": false
     },
+    ".agents/skills/code-review-quality/SKILL.md": {
+      "category": "agent_registry",
+      "access": "read-only",
+      "locked": false,
+      "size_bytes": 1081,
+      "sha256": "8e964d75050951517ef10388054a5a64decc1c33b24b780f9fa948a18a5405d6"
+    },
     ".gitignore": {
       "category": "configuration",
       "access": "read-write",
@@ -66,6 +73,13 @@
       "size_bytes": 12184,
       "sha256": "3b7a79710458e5e64f785cad775cb2670595642afdff1b2224b44818a6f5e5ff",
       "locked": false
+    },
+    "GEMINI.md": {
+      "category": "governance",
+      "access": "read-only",
+      "locked": false,
+      "size_bytes": 1148,
+      "sha256": "985dcd947e11aa7182ef199bab8b13aca4312a4b0f0c5986f6f63da0fd037a6c"
     },
     "GITLOG.md": {
       "category": "tracking",
