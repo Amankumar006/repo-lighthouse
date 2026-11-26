@@ -65,7 +65,7 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 | **`benchmarks/results/phase2_dev/injection_audit_report.json`** | Gate Audit | `READ-ONLY` | Live Gate G4 adversarial prompt-injection test report (`PASS`, `6/6` checks, verified on `gemini-3.5-flash-lite`) | Safety Assurance |
 | **`benchmarks/results/phase2_dev/t_dev_partial_summary.json`** | Evaluation Output | `READ-ONLY` | Partial $T_{\text{dev}}$ `gemini-3.6-flash` (`v1_balanced`, 14 runs) scorecard archived prior to Amendment 5 | Calibration |
 | **`benchmarks/results/phase2_eval/final_eval_results.json`** | Evaluation Output | `READ-ONLY` | Complete `60`-unit held-out `T_eval` scorecards (all 8 systems incl. `S4_llm`), sensitivities & 2,000 CIs | Final Evaluation |
-| **`benchmarks/results/phase2_eval/final_feasibility_report.md`** | Report | `READ-ONLY` | Final Phase 2 feasibility report, `CLEAR LOSS` verdict, Amendment 6/7 disclosures & G2/G3 unassessed notice | Deliverable Report |
+| **`benchmarks/results/phase2_eval/final_feasibility_report.md`** | Report | `READ-ONLY` | Final Phase 2 report: `CLEAR LOSS` vs `S2`/`LIFO`, retry & `flask`-separated audits, §8 disclosure & G2/G3 status | Deliverable Report |
 | **`src/replay/__init__.py`** | Source Code | `READ-WRITE` | Package exports for Phase 2 historical replay collector | Collector Package |
 | **`src/replay/models.py`** | Source Code | `READ-WRITE` | Locked $T_{\text{dev}}/T_{\text{eval}}$ schedules, truncation budgets, and bot classifiers | Collector Package |
 | **`src/replay/github_client.py`** | Source Code | `READ-WRITE` | Read-only HTTPS GitHub GraphQL/REST wrapper with mutation guard and retry backoff | Collector Package |

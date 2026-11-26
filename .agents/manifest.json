@@ -1,14 +1,14 @@
 {
   "project": "repo-lighthouse",
-  "version": "1.0.0",
-  "last_updated": "2026-11-26T05:52:23.545405+00:00",
+  "version": "1.0.1",
+  "last_updated": "2026-11-26T07:31:01.381817+00:00",
   "total_tracked_files": 86,
   "files": {
     ".agents/FILES.md": {
       "category": "agent_registry",
       "access": "read-write",
-      "size_bytes": 15781,
-      "sha256": "395338b5d5b487606713812da3d3ac861951463122779921c0c36bbf5665e099",
+      "size_bytes": 15788,
+      "sha256": "2f547d10e30d0495c1108950062eda93819cd3510011b876a67e406e77579bd9",
       "locked": false
     },
     ".agents/README.md": {
@@ -49,8 +49,8 @@
     "CHANGELOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 21280,
-      "sha256": "937f99c1a04e39764fea6a9c92f8efa28bf6c8d887798dc54965659dfafbc7b2",
+      "size_bytes": 21614,
+      "sha256": "d36fc7339e0f1f4bff4a150d2e6679438d2bdcd8cbbb6a9c491ffc220d200392",
       "locked": false
     },
     "CONTRIBUTING.md": {
@@ -70,15 +70,15 @@
     "GITLOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 11034,
-      "sha256": "4df6245fc512ce09240f93b0937298d2a378dd5d548ac81940c81fc93778bf19",
+      "size_bytes": 11668,
+      "sha256": "4606e1cf388a376e07e1aa3fd8727ebfbe245877772322338a9307126c7bc915",
       "locked": false
     },
     "README.md": {
       "category": "documentation",
       "access": "read-write",
-      "size_bytes": 8965,
-      "sha256": "5095d0e9b7c469dbb7227a35a9195d2e95db1474b0be504ee3e325337ad9d0d7",
+      "size_bytes": 9070,
+      "sha256": "74b078105cfb3b88e027484336d3f25049394f75f42ada6d345daa552c509f3d",
       "locked": false
     },
     "benchmarks/corpus_intake.json": {
@@ -211,8 +211,8 @@
       "category": "report",
       "access": "read-only",
       "locked": false,
-      "size_bytes": 15826,
-      "sha256": "b391a46f464315fadeeb526b13d3a1a2d5a4adcc7e58d0c337127a77b08843f1"
+      "size_bytes": 17343,
+      "sha256": "8eecc733c4e55a54b04bdcf5d83261eadb96a75eae209575f28767d13e50a221"
     },
     "benchmarks/results/s0/audit_report.md": {
       "category": "evaluation_output",
