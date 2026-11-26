@@ -6,6 +6,16 @@ This document tracks all version-controlled milestones, commit history, and bran
 
 ## 📌 Commit History Log
 
+### Commit `900083e` (60-Unit Held-Out `T_eval` Baselines + Non-Gating Mercury-3 & Report)
+* **Commit:** `900083e`
+* **Date:** 2026-11-25 21:13:20 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `feat(phase2)`
+* **Subject:** complete 60-unit held-out T_eval, grounding audit, and final feasibility report
+* **Files Added/Modified:**
+  - `benchmarks/results/phase2_eval/{final_eval_results.json,final_feasibility_report.md}` and `benchmarks/results/phase2_eval/raw_responses/mercury3_*` (`60` units, `59` non-empty API runs).
+  - Updated `EXPERIMENT_TRACKER.md`, `CHANGELOG.md`, `GITLOG.md`, `README.md`, and `.agents/` (`86` tracked files).
+
 ### Commit `1b95f4c` (Pre-`T_eval` Freeze of Unified Amendment 6 `T_dev` Configurations)
 * **Commit:** `1b95f4c`
 * **Date:** 2026-11-25 20:49:23 +0530

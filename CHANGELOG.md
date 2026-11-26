@@ -10,21 +10,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Scheduled / Next Milestones
+- **Amendment 7 Single `S4_llm` (`gemini-3.5-flash-lite`) `T_eval` Attempt (Deadline: 2026-11-28):** Execute one bounded `<=24h` UTC run using `--run-gemini-addon` (`v2_pr_turn_weighted` locked pre-run by Amendment 7; identical-prompt retries only); close formally as `INCONCLUSIVE` under §7 if unable to finish before Nov 28.
 - **$T_0 + 14$ Check (Dec 8, 2026):** Run descriptive prospective outcome audit on frozen Nov 24 snapshots (`delgan_loguru_t0.json`, `fastapi_typer_t0.json`, `pallets_flask_t0.json`) and prepare Agent 2 pivot.
-- **Optional `--run-gemini-addon` Hook (Pre-Nov-28):** Append `gemini-3.5-flash-lite` onto frozen `1b95f4c` `final_eval_results.json` only if Google AI Studio Free Tier HTTP `503 UNAVAILABLE` subsides cleanly.
 
 ---
 
-## [0.9.0] - 2026-11-25 (Phase 2 Held-Out `T_eval` Execution, Audited Grounding & Final Feasibility Report)
+## [0.9.1] - 2026-11-26 (Amendment 7 Prompt Lock & Methodological Audit Corrections)
+
+### Added & Changed
+- **Protocol Amendment 7 ([docs/protocol_locked.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/protocol_locked.md)):** Registered strictly prior to any `S4_llm` (`gemini-3.5-flash-lite`) `T_eval` call. Resolves missing Gemini `T_dev` prompt selection by pre-locking **`v2_pr_turn_weighted`**, discloses the full pre-`T_eval` pin lineage (`gemini-3.8-flash` $\to$ `gemini-3.6-flash` $\to$ `gemini-3.5-flash-lite`), explicitly scopes any `S4_llm` verdict to one lite model + single prompt, and keeps `--run-gemini-addon` deterministic on `v2_pr_turn_weighted`.
+- **Report & Gate Framing Corrections ([final_feasibility_report.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/phase2_eval/final_feasibility_report.md), [EXPERIMENT_TRACKER.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/EXPERIMENT_TRACKER.md)):** Clarified formal status as **`PRIMARY NOT EXECUTED`** (no-build guidance rests on descriptive evidence + inconclusive branch), restored Amendment 6 `1–32` pre-reconfiguration disclosure inside the report, marked **Gates G2 & G3 strictly `UNASSESSED`** (distinguishing structured-field consistency from human prose audits), and cited `S2_adapted` tuned `T_dev` (`0.6090`) next to `T_eval` (`0.6057`).
+
+---
+
+## [0.9.0] - 2026-11-25 (Held-Out `T_eval` Deterministic + Non-Gating Mercury-3 Execution)
 
 ### Added & Changed
 - **Completed Held-Out `T_eval_1..6` Evaluation ([final_eval_results.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/phase2_eval/final_eval_results.json)):** Executed across all `60` locked snapshots (`10` repos, `759` clean Tier A outcomes, `350` normalized slots, `1.17%` Tier A taint share) at frozen code/config SHA `1b95f4c` inside a single `0.2647`-hour UTC window:
-  - **`S2_adapted` ($B^*$):** `R_norm@10 = 0.6057` (`212/350`), `R_raw@10 = 0.2793`, `NDCG@10 = 0.5157` (`14d = 0.5658`, `>Mar 31 = 0.6487`).
+  - **`S2_adapted` ($B^*$):** `R_norm@10 = 0.6057` (`212/350`), `R_raw@10 = 0.2793`, `NDCG@10 = 0.5157` (`14d = 0.5658`, `>Mar 31 = 0.6487`; tuned `T_dev = 0.6090`).
   - **`S4_llm_mercury3` (`mercury-3`, `low`, non-gating secondary):** `R_norm@10 = 0.6057` (`212/350`), `R_raw@10 = 0.2793`, `NDCG@10 = 0.5199` (`14d = 0.5296`), `4,283,465` eval tokens (`$0.00`). Clustered 2,000-replicate bootstrap vs `B^*`: $\Delta R_{\text{norm}} = -0.0017$ (`95% CI [-0.0537, +0.0453]`, block `[-0.0392, +0.0382]`).
   - **`S4_deterministic`:** `R_norm@10 = 0.6000` (`210/350`), `NDCG@10 = 0.5145` (`\Delta R = -0.0079`, `95% CI [-0.0651, +0.0549]`).
   - **`LIFO` / `S0` / `S0_templated`:** `0.5629` (`197/350`, `NDCG = 0.4486 / 0.4666 / 0.4666`); **`FIFO`:** `0.0629` (`22/350`).
-- **Primary `S4_llm` (`gemini-3.5-flash-lite`) Upstream Availability Blocker:** Despite verified TPM pacing fixes (`fdeb775`) and Gate G4 pass (`6/6`), `gemini-3.5-flash-lite` remained blocked by sustained `503 UNAVAILABLE` high-demand rejections on large backlog prompts (`12/12` `503`s in final `T_dev` probes; `250k TPM` quota consumed by failed `503` prompts), triggering Amendment 3 §7 `INCONCLUSIVE` reporting (`PENDING_PRIMARY_GEMINI_503`).
-- **Gate G2 / G3 Structural Grounding & Unacted Audit ([final_feasibility_report.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/phase2_eval/final_feasibility_report.md)):** Verified `551/551` (`100%`) `evidence_url`, `is_draft`, `failing_ci`, and `comment_count` exact grounding (`1/552` candidate caught pre-emit for external URL in Dependabot PR title) and documented why `23.0%` of `mercury-3` misses (`78/339`) were $>30$-day dormant items vs `12.1%` (`41/339`) for `S2_adapted`.
+- **Primary `S4_llm` (`gemini-3.5-flash-lite`) Upstream Availability Blocker:** Despite verified TPM pacing fixes (`fdeb775`) and Gate G4 pass (`6/6`), `gemini-3.5-flash-lite` remained blocked by sustained `503 UNAVAILABLE` high-demand rejections on large backlog prompts (`12/12` `503`s in final `T_dev` probes; `250k TPM` quota consumed by failed `503` prompts), leaving formal status as `PRIMARY NOT EXECUTED` (`PENDING_PRIMARY_GEMINI_503`).
+- **Structured-Field Parity & Unacted Audit ([final_feasibility_report.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/phase2_eval/final_feasibility_report.md)):** Verified `551/551` (`100%`) `evidence_url`, `is_draft`, `failing_ci`, and `comment_count` exact field parity (`1/552` candidate caught pre-emit for external URL in Dependabot PR title; Gates G2 & G3 human prose audits remain unassessed) and documented why `23.0%` of `mercury-3` misses (`78/339`) were $>30$-day dormant items vs `12.1%` (`41/339`) for `S2_adapted`.
 
 ---
 

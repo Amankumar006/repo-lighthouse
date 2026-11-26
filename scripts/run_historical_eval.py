@@ -428,7 +428,7 @@ def run_held_out_eval(eval_budget_usd: float = 10.0, total_phase2_cap_usd: float
     s0_cfg = tuned["s0_config"]
     s2_cfg = tuned["s2_config"]
     s4_det_w = tuned["s4_deterministic_weights"]
-    prompt_profile = tuned["chosen_prompt_profile"]
+    prompt_profile = "v2_pr_turn_weighted"  # Locked pre-T_eval by Protocol Amendment 7
 
     targets_30d, slates, det_briefs = evaluate_all_deterministic(snaps, s0_cfg, s2_cfg, s4_det_w, window_days=30)
     targets_14d, _, _ = evaluate_all_deterministic(snaps, s0_cfg, s2_cfg, s4_det_w, window_days=14)
@@ -667,7 +667,7 @@ def run_gemini_addon_on_existing_eval(eval_budget_usd: float = 10.0, total_phase
     tuned = json.load(open(dev_cfg_path, "r", encoding="utf-8"))
     snaps = _load_snapshots(eval_dir)
 
-    prompt_profile = tuned["chosen_prompt_profile"]
+    prompt_profile = "v2_pr_turn_weighted"  # Locked pre-T_eval by Protocol Amendment 7
     prior_spent = float((tuned.get("dev_cost_ledger") or {}).get("spent_usd", 0.0))
     remaining_total = max(0.0, total_phase2_cap_usd - prior_spent)
     effective_eval_cap = min(eval_budget_usd, remaining_total)
@@ -745,11 +745,13 @@ def run_gemini_addon_on_existing_eval(eval_budget_usd: float = 10.0, total_phase
     report["bootstrap_pairwise"] = boot_all_pairs
     report["decision"] = decision
     report["s4_briefs"] = s4_briefs
+    gemini_win_hours = round((gemini_end - gemini_start).total_seconds() / 3600.0, 4)
     report["execution_metadata"].update({
         "prompt_profile": prompt_profile,
         "gemini_addon_started_utc": gemini_start.isoformat(),
         "gemini_addon_finished_utc": gemini_end.isoformat(),
-        "gemini_addon_window_hours": round((gemini_end - gemini_start).total_seconds() / 3600.0, 4),
+        "gemini_addon_window_hours": gemini_win_hours,
+        "gemini_addon_within_24h": gemini_win_hours <= 24.0,
         "model_versions_seen": sorted(model_versions_seen),
         "total_eval_cost_usd": round(ledger.run_spent_usd, 6),
         "total_phase2_cost_usd": round(ledger.cumulative_spent_usd, 6),
@@ -759,6 +761,8 @@ def run_gemini_addon_on_existing_eval(eval_budget_usd: float = 10.0, total_phase
         "eval_thoughts_tokens": ledger.total_thoughts_tokens,
         "verifier_rejections_total": rej_total,
         "verifier_rejection_rate": (rej_total / cand_total) if cand_total else 0.0,
+        "gates_g1_g4_passed": inj_passed,
+        "gates_g2_g3_status": "UNASSESSED (no independent human prose audit executed)",
     })
     with open(res_path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)

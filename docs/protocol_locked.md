@@ -352,3 +352,25 @@ Prior to Amendment 6 (`cc166b6`):
    - Raise transient transport/503 retry limit from `max_retries=3` to **`max_retries=15`** (capped backoff `<= 30s`, identical byte-for-byte prompt, refunding TPM budget on HTTP `503` rejections while keeping `min_interval_s=4.5` RPM spacing). Resampling after any schema-valid HTTP `200` response remains strictly prohibited.
    - Enable deterministic **checkpoint resume** on `raw_archive_path`: a cached response is reused *only* if `prompt_sha256` and all `pinned_params` match byte-for-byte, the last logged attempt succeeded (`status == "ok"`), and the raw output passes `_parse_json_response` + `verify_brief_findings`.
 2. **Secondary Non-Gating `S4_llm_mercury3` (`mercury-3`) Effort Pin Update:** Update `MERCURY_REASONING_EFFORT` from `"medium"` to **`"low"`** and `MERCURY_MAX_TOKENS` from `32768` to **`49152`** to eliminate runaway item-enumeration scratchpads. All prior aborted `"medium"` `T_eval` partial responses (`01..32`) are discarded, and `S4_llm_mercury3` re-executes uniformly across all `20` `T_dev` and `60` `T_eval` units under `"low"` (still strictly non-gating per Amendment 5 §3).
+
+---
+
+### Amendment 7: Pre-Registered Prompt Profile Lock (`v2_pr_turn_weighted`), Model Pin Lineage, & Single `S4_llm` Run Authorization
+**Date Registered:** November 26, 2026 (`2026-11-26T09:38:00+05:30` / `2026-11-26T04:08:00Z`)  
+**Status:** RATIFIED & LOCKED (Strictly Prior to Any `S4_llm` Execution on `T_eval`)  
+**Author:** Aman Kumar
+
+#### 1. Disclosure of Pre-Existing `T_eval` Artifacts & Missing Gemini `T_dev` Selection
+Prior to this Amendment (`900083e`):
+1. **`T_eval` Execution State (`PRIMARY NOT EXECUTED`):** All `6` deterministic systems (`FIFO`, `LIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`) and non-gating `S4_llm_mercury3` (`low`) executed across all `60` `T_eval` snapshots at `1b95f4c` (`S2_adapted = 0.6057`, `S4_llm_mercury3 = 0.6057`, `S4_deterministic = 0.6000`). **Zero `S4_llm` (`gemini-3.5-flash-lite`) `T_eval` calls have been made** (`decision.verdict = "PENDING_PRIMARY_GEMINI_503"`, formal gating status **`PRIMARY NOT EXECUTED`**).
+2. **Incomplete `gemini-3.5-flash-lite` `T_dev` Tuning:** Because unified `T_dev` tuning halted after `2` `v1_balanced` `lite35` calls (`caddyserver/caddy@2026-01-15` & `02-15`) due to upstream HTTP `503` demand throttling, no empirical `T_dev` comparison ran between `v1_balanced` and `v2_pr_turn_weighted` for `gemini-3.5-flash-lite`. Selecting a prompt after observing `T_eval` baseline scores would introduce an unregistered researcher fork.
+3. **Complete Pre-`T_eval` Pin Progression (`gemini-3.8-flash` $\to$ `gemini-3.6-flash` $\to$ `gemini-3.5-flash-lite`):** All switches occurred prior to any `S4_llm` `T_eval` exposure solely due to API availability or Free Tier quota limits:
+   - `gemini-3.8-flash` (Amendment 3; March 2026 cutoff) $\to$ blocked by `5/5` HTTP `503 UNAVAILABLE` probes (`Nov 25, 10:32–10:45 IST`).
+   - `gemini-3.6-flash` (Amendment 4; March 2026 cutoff) $\to$ passed Gate G4 + `14` `T_dev` calls before hitting Free Tier `20 RPD` exhaustion.
+   - `gemini-3.5-flash-lite` (Amendment 5/6/7; March 2026 cutoff; `$0.00` Free Tier, `ThinkingLevel.MEDIUM`) $\to$ active primary pin.
+
+#### 2. Locked Prompt Profile, Scope Boundary & Single `T_eval` Attempt
+1. **Locked Primary Prompt Profile (`v2_pr_turn_weighted`):** Prior to any `S4_llm` (`gemini-3.5-flash-lite`) `T_eval` call, **`v2_pr_turn_weighted`** is pre-registered as the sole `S4_llm` evaluation prompt by deterministic cross-system rule (it outperformed `v1_balanced` on `T_dev` for `S4_llm_mercury3` under both `medium` [`0.6410` vs `0.6154`] and `low` [`0.6282` vs `0.5962`] and matches `S4_deterministic`'s PR/turn signals). No prompt comparison or selection may occur on `T_eval`.
+2. **Generalizability Caveat:** Any inferential result from `S4_llm` tests **one lite-tier model (`gemini-3.5-flash-lite`) under one prompt (`v2_pr_turn_weighted`)**, not LLM maintainer briefs in general.
+3. **Human Grounding Gates (`G2` / `G3`) Boundary:** Mechanical verifier + structured-field checks (`evidence_url`, `is_draft`, `failing_ci`, `comment_count`) do **not** satisfy Gates G2 (`UCC = 0`) or G3 (`EA >= 95%`), which require independent human audit of prose claims (`Amendment 2 §3`). Until such an audit occurs, G2 and G3 remain reported as **`UNASSESSED`**.
+4. **Single Bounded Pass Inside Remaining Time-Box:** Execute one `S4_llm` `T_eval` attempt (`--run-gemini-addon`, `v2_pr_turn_weighted`, identical-prompt retries only inside a single $\le 24\text{h}$ UTC window). If it cannot complete cleanly prior to the **November 28, 2026** 72-hour deadline, close formally as **`INCONCLUSIVE`** under Amendment 3 §7 without further engineering.
