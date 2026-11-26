@@ -1,21 +1,21 @@
 {
   "project": "repo-lighthouse",
-  "version": "1.0.1",
-  "last_updated": "2026-11-26T07:31:01.381817+00:00",
-  "total_tracked_files": 86,
+  "version": "1.0.2",
+  "last_updated": "2026-11-26T07:44:07.483454+00:00",
+  "total_tracked_files": 87,
   "files": {
     ".agents/FILES.md": {
       "category": "agent_registry",
       "access": "read-write",
-      "size_bytes": 15788,
-      "sha256": "2f547d10e30d0495c1108950062eda93819cd3510011b876a67e406e77579bd9",
+      "size_bytes": 15891,
+      "sha256": "25c97bb8010729282ebb57590eb453475cc0deaf173d253b3096a1f16777a721",
       "locked": false
     },
     ".agents/README.md": {
       "category": "agent_registry",
       "access": "read-write",
-      "size_bytes": 1618,
-      "sha256": "40a671a273bd7656d4e1e694b9fb5e6f56f94ba475a048aca75d41864bfd0092",
+      "size_bytes": 1378,
+      "sha256": "e073c316e73a6e0740805f25bc1c5d2bb691d06a98a3e01565c1fd155bf2db12",
       "locked": false
     },
     ".agents/ROLES.md": {
@@ -42,15 +42,15 @@
     ".gitignore": {
       "category": "configuration",
       "access": "read-write",
-      "size_bytes": 338,
-      "sha256": "abaa4f4ef90cf3a0ff8fac0b6dbf5695905f364bca754edf1d98dafb3f2c38e1",
+      "size_bytes": 353,
+      "sha256": "27cd35c2f92fe97088f370861c1dc86acf0edf5eb959582b66c14784897444dd",
       "locked": false
     },
     "CHANGELOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 21614,
-      "sha256": "d36fc7339e0f1f4bff4a150d2e6679438d2bdcd8cbbb6a9c491ffc220d200392",
+      "size_bytes": 19794,
+      "sha256": "983445f335efcd0c779652de9173c3878571e24d6fa4e3ef2d220ad0c9638d55",
       "locked": false
     },
     "CONTRIBUTING.md": {
@@ -63,8 +63,8 @@
     "EXPERIMENT_TRACKER.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 12392,
-      "sha256": "f9681ae905e39ea0fe575321ff9418f52dd7a2aa0a7bed330b4e10728a842f40",
+      "size_bytes": 12184,
+      "sha256": "3b7a79710458e5e64f785cad775cb2670595642afdff1b2224b44818a6f5e5ff",
       "locked": false
     },
     "GITLOG.md": {
@@ -74,11 +74,18 @@
       "sha256": "4606e1cf388a376e07e1aa3fd8727ebfbe245877772322338a9307126c7bc915",
       "locked": false
     },
+    "LICENSE": {
+      "category": "governance",
+      "access": "read-only",
+      "locked": false,
+      "size_bytes": 1067,
+      "sha256": "d2b38907f87b62a8cda55569158c5407ac5838c2abfa828df67dfab6db56fd1f"
+    },
     "README.md": {
       "category": "documentation",
       "access": "read-write",
-      "size_bytes": 9070,
-      "sha256": "74b078105cfb3b88e027484336d3f25049394f75f42ada6d345daa552c509f3d",
+      "size_bytes": 8512,
+      "sha256": "916c8016eb64ff94f78ffd67bdbb9a255642157b4787131e3b172f2c820b7589",
       "locked": false
     },
     "benchmarks/corpus_intake.json": {

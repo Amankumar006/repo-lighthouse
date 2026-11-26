@@ -6,10 +6,10 @@ The `.agents/` directory provides centralized tracking, role definitions, permis
 
 ## 📑 Contents
 
-- **[FILES.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/.agents/FILES.md):** Complete human-readable index of every file in the repository, documenting path, category, description, component owner, and access level.
-- **[manifest.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/.agents/manifest.json):** Machine-readable tracking manifest containing file metadata, SHA-256 hashes, and agent access controls.
-- **[ROLES.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/.agents/ROLES.md):** Formal definitions of all evaluation agents and personas (S0–S4, Raters).
-- **[SAFETY_RULES.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/.agents/SAFETY_RULES.md):** Non-negotiable execution constraints (read-only upstream boundaries, prompt-injection isolation).
+- **[FILES.md](FILES.md):** Complete human-readable index of every file in the repository, documenting path, category, description, component owner, and access level.
+- **[manifest.json](manifest.json):** Machine-readable tracking manifest containing file metadata, SHA-256 hashes, and agent access controls.
+- **[ROLES.md](ROLES.md):** Formal definitions of all evaluation agents and personas (S0–S4, Raters).
+- **[SAFETY_RULES.md](SAFETY_RULES.md):** Non-negotiable execution constraints (read-only upstream boundaries, prompt-injection isolation).
 
 ---
 

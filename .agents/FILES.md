@@ -12,6 +12,7 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 | File Path | Category | Status / Access | Description | Primary Component / Role |
 | :--- | :--- | :--- | :--- | :--- |
 | **`README.md`** | Documentation | `READ-WRITE` | Primary project overview, Phase 2 status, and directory index | Project Navigation |
+| **`LICENSE`** | Governance | `READ-ONLY` | MIT open-source software license | Repository Licensing |
 | **`CHANGELOG.md`** | Tracking | `READ-WRITE` | Keep-a-Changelog release history (`0.1.0`–`0.7.0`) and roadmap | Project Versioning |
 | **`GITLOG.md`** | Tracking | `READ-WRITE` | Detailed commit log, conventions, and verified SHA history | Version Control |
 | **`EXPERIMENT_TRACKER.md`** | Tracking | `READ-WRITE` | Feasibility study roadmap, gate matrix, Amendment 3 rule, and Phase 1 archive | Experiment Operations |
