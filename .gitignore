@@ -12,6 +12,12 @@ venv/
 # macOS
 .DS_Store
 
+# Environment & Secret Files
+.env
+.env.*
+*.key
+*.pem
+
 # Benchmarks / Raw outputs (large outputs or temporary test runs)
 # Note: Nov 24 snapshots are tracked; multi-window replay blobs use collection_manifest.json SHA-256s
 benchmarks/replay_dev/*_t_dev_*.json
