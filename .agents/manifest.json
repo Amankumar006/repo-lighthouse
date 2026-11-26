@@ -1,14 +1,14 @@
 {
   "project": "repo-lighthouse",
-  "version": "0.9.1",
-  "last_updated": "2026-11-26T04:10:39.413300+00:00",
+  "version": "1.0.0",
+  "last_updated": "2026-11-26T05:52:23.545405+00:00",
   "total_tracked_files": 86,
   "files": {
     ".agents/FILES.md": {
       "category": "agent_registry",
       "access": "read-write",
-      "size_bytes": 15762,
-      "sha256": "743caeafc72b003f32a6c2e75b259e6496eb1a7deada4f3520033cabf2b7e146",
+      "size_bytes": 15781,
+      "sha256": "395338b5d5b487606713812da3d3ac861951463122779921c0c36bbf5665e099",
       "locked": false
     },
     ".agents/README.md": {
@@ -49,8 +49,8 @@
     "CHANGELOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 19379,
-      "sha256": "917004cfd66f2a934fe24280a2305b3c98430c5a6f1c66dfef3bfd8f51ee5c00",
+      "size_bytes": 21280,
+      "sha256": "937f99c1a04e39764fea6a9c92f8efa28bf6c8d887798dc54965659dfafbc7b2",
       "locked": false
     },
     "CONTRIBUTING.md": {
@@ -63,22 +63,22 @@
     "EXPERIMENT_TRACKER.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 12419,
-      "sha256": "dda9b3f9e9d811614f0356659bae34de9b74d3bf7669f943028e390b4bbd3d72",
+      "size_bytes": 12392,
+      "sha256": "f9681ae905e39ea0fe575321ff9418f52dd7a2aa0a7bed330b4e10728a842f40",
       "locked": false
     },
     "GITLOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 10718,
-      "sha256": "bd08a289a463515d42ea0a2dc63833641bc32efbaafefdf6ff06ac58cbb4c1a6",
+      "size_bytes": 11034,
+      "sha256": "4df6245fc512ce09240f93b0937298d2a378dd5d548ac81940c81fc93778bf19",
       "locked": false
     },
     "README.md": {
       "category": "documentation",
       "access": "read-write",
-      "size_bytes": 9151,
-      "sha256": "4fc01ecb1b235cc63d0754a976635069776fdbacefc1c99eb9722b3aa069cf78",
+      "size_bytes": 8965,
+      "sha256": "5095d0e9b7c469dbb7227a35a9195d2e95db1474b0be504ee3e325337ad9d0d7",
       "locked": false
     },
     "benchmarks/corpus_intake.json": {
@@ -204,15 +204,15 @@
       "category": "evaluation_output",
       "access": "read-only",
       "locked": false,
-      "size_bytes": 663670,
-      "sha256": "25ae228fbe2a8c246328746355a51e6fcd89da3ccd3663c04132d34684060029"
+      "size_bytes": 1153058,
+      "sha256": "449dcf3dd2c16c7a81575ff89e4196408649e807f29793c8f2095552460651b3"
     },
     "benchmarks/results/phase2_eval/final_feasibility_report.md": {
       "category": "report",
       "access": "read-only",
       "locked": false,
-      "size_bytes": 14652,
-      "sha256": "eec3e3e49a4e0876c30dab9675da8b5b88681d8316d3b2ea5bc82bfb48c30100"
+      "size_bytes": 15826,
+      "sha256": "b391a46f464315fadeeb526b13d3a1a2d5a4adcc7e58d0c337127a77b08843f1"
     },
     "benchmarks/results/s0/audit_report.md": {
       "category": "evaluation_output",

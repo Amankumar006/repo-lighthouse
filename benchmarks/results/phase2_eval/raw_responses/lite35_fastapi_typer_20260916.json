@@ -1,0 +1,58 @@
+{
+  "repo": "fastapi/typer",
+  "t0": "2026-09-16T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "7ac03a492fc76fa783a2e00094dede1ea663fd9b689c378a45b00da79f273749",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:09:42.513630+00:00",
+      "latency_s": 16.321,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "Cb8Ha-FFxK-Y0w_S0eaZBg",
+      "prompt_token_count": 19425,
+      "candidates_token_count": 2315,
+      "thoughts_token_count": 4650,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 1957,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"bug_fix\",\n      \"title\": \"\ud83d\udc1b Ensure that the default option name is not changed by setting a metavar\",\n      \"why_now\": \"Authored by core member svlandeg just 2 days before T0 with passing CI and zero idle time, making it extremely likely to be merged immediately.\",\n      \"recommended_action\": \"Review code changes and merge pull request.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1957\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"bug\"\n        ],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1827,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"testing\",\n      \"title\": \"Ensure Pythonpath is passed on in tests using subprocess\",\n      \"why_now\": \"Authored by a regular contributor and recently updated (merge conflict resolved 7 days before T0) with passing CI checks.\",\n      \"recommended_action\": \"Verify test updates and merge pull request.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1827\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 1941,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"Fix OptionHighlighter regex incorrectly highlighting comparison operators as metavars\",\n      \"why_now\": \"Clear and self-contained regex bugfix with passing CI and low idle time (9 days).\",\n      \"recommended_action\": \"Review regex changes and merge bug fix.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1941\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1952,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"\ud83d\udc1b Use the first app or function defined in the file in the typer command\",\n      \"why_now\": \"Recently filed bug fix ensuring definition-order iteration in the typer command with passing CI.\",\n      \"recommended_action\": \"Review iteration logic and merge fix.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1952\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1831,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"feature\",\n      \"title\": \"\u2728 Use Pydantic for parameter validation\",\n      \"why_now\": \"Major core-member PR (svlandeg) with active self-reviews and passing CI, representing a major upcoming architectural milestone.\",\n      \"recommended_action\": \"Coordinate final review and merge plan.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1831\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"feature\"\n        ],\n        \"comment_count\": 5\n      }\n    },\n    {\n      \"target_item\": 1934,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"Keep the sub-app's deprecated flag in add_typer()\",\n      \"why_now\": \"Clean bugfix addressing sentinel defaults in add_typer with passing CI and low idle time.\",\n      \"recommended_action\": \"Review sentinel usage and merge.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1934\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1918,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"Fix atomic writes replacing destinations after command failures\",\n      \"why_now\": \"Addresses critical data-loss regression with atomic file writes and includes proper regression tests.\",\n      \"recommended_action\": \"Review regression tests and merge atomic write fix.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1918\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 1844,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"bug_fix\",\n      \"title\": \"Fix single newlines not collapsed in commands panel in rich mode\",\n      \"why_now\": \"Well-scoped bugfix correcting inverted condition logic in rich help rendering, awaiting conflict resolution.\",\n      \"recommended_action\": \"Prompt author to resolve merge conflicts and merge.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1844\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"bug\",\n          \"conflicts\"\n        ],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 1490,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix: show default values for single boolean flags with default=False\",\n      \"why_now\": \"Long-standing boolean help display fix with extensive prior discussion and passing CI.\",\n      \"recommended_action\": \"Resolve merge conflicts and merge.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1490\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"bug\",\n          \"conflicts\"\n        ],\n        \"comment_count\": 6\n      }\n    },\n    {\n      \"target_item\": 1881,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"docs\",\n      \"title\": \"Write generated docs as UTF-8 in `typer ... utils docs --output`\",\n      \"why_now\": \"Valuable bugfix for Windows users encountering UnicodeEncodeError during docs generation; needs label adjustment.\",\n      \"recommended_action\": \"Apply appropriate category label and review/merge.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1881\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"check-labels\"\n        ],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 1935,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"feature\",\n      \"title\": \"feat: add align_panel_columns to align Rich help panel columns\",\n      \"why_now\": \"Cleanly implemented opt-in feature for Rich help panels awaiting initial maintainer feedback.\",\n      \"recommended_action\": \"Perform initial technical review.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1935\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1473,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"docs\",\n      \"title\": \"docs: fix CliRunner.invoke() docstring to reference 'app' parameter\",\n      \"why_now\": \"Simple documentation fix identified as relevant to recent cli discussion threads.\",\n      \"recommended_action\": \"Resolve merge conflict and merge doc fix.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1473\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"conflicts\",\n          \"docs\"\n        ],\n        \"comment_count\": 2\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 1,
+  "verifier_rejections": [
+    {
+      "candidate": {
+        "target_item": 1881,
+        "item_type": "pull_request",
+        "priority": "P2",
+        "category": "docs",
+        "title": "Write generated docs as UTF-8 in `typer ... utils docs --output`",
+        "why_now": "Valuable bugfix for Windows users encountering UnicodeEncodeError during docs generation; needs label adjustment.",
+        "recommended_action": "Apply appropriate category label and review/merge.",
+        "evidence_url": "https://github.com/fastapi/typer/pull/1881",
+        "cited_facts": {
+          "is_draft": false,
+          "failing_ci": false,
+          "labels_cited": [
+            "check-labels"
+          ],
+          "comment_count": 4
+        }
+      },
+      "reasons": [
+        "cited_label_missing:check-labels"
+      ]
+    }
+  ]
+}

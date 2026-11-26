@@ -1,0 +1,90 @@
+{
+  "repo": "honojs/hono",
+  "t0": "2026-07-16T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "ee8b74fd2cb220aaa198f2800d22fa155ca2f1f2be61373415b70ae85cee8e60",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:11:36.678674+00:00",
+      "latency_s": 8.19,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T05:12:17.022384+00:00",
+      "latency_s": 7.244,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-26T05:12:45.795106+00:00",
+      "latency_s": 14.81,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-26T05:13:14.881530+00:00",
+      "latency_s": 2.607,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 5,
+      "timestamp_utc": "2026-11-26T05:13:39.986106+00:00",
+      "latency_s": 6.503,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 6,
+      "timestamp_utc": "2026-11-26T05:14:28.601974+00:00",
+      "latency_s": 13.832,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 7,
+      "timestamp_utc": "2026-11-26T05:14:51.535161+00:00",
+      "latency_s": 4.998,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 8,
+      "timestamp_utc": "2026-11-26T05:15:31.672688+00:00",
+      "latency_s": 14.405,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 9,
+      "timestamp_utc": "2026-11-26T05:16:08.844723+00:00",
+      "latency_s": 17.17,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "isAHa56qGNWK4-EPgOe-iAk",
+      "prompt_token_count": 98119,
+      "candidates_token_count": 2420,
+      "thoughts_token_count": 4870,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 5119,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"pr_merge\",\n      \"title\": \"feat(cache): add first-class support for QUERY requests\",\n      \"why_now\": \"Authored by a core member, has the approved and v4.13 labels, passing CI checks, and received active maintainer review right before T0.\",\n      \"recommended_action\": \"Review final test results and merge the pull request.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5119\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"approved\",\n          \"v4.13\"\n        ],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 5115,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"pr_merge\",\n      \"title\": \"feat(cors): allow QUERY by default as a first-class method\",\n      \"why_now\": \"Authored by a member, marked as approved with passing CI, complementing the QUERY cache feature set for v4.13.\",\n      \"recommended_action\": \"Merge into main alongside related QUERY support PRs.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5115\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"approved\",\n          \"v4.13\"\n        ],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 5111,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"pr_merge\",\n      \"title\": \"feat(etag): support conditional requests for the QUERY method\",\n      \"why_now\": \"Approved contributor PR extending etag support for the new QUERY method with passing CI checks.\",\n      \"recommended_action\": \"Merge into main for v4.13 release.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5111\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"approved\",\n          \"v4.13\"\n        ],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 5070,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"pr_merge\",\n      \"title\": \"feat: add first-class QUERY method support\",\n      \"why_now\": \"Explicitly approved by maintainer yusukebe with passing CI checks, serving as the foundational PR for QUERY support.\",\n      \"recommended_action\": \"Merge pull request.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5070\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"approved\",\n          \"v4.13\"\n        ],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 5063,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"pr_merge\",\n      \"title\": \"feat(jsx): add React-compatible overloads to useRef\",\n      \"why_now\": \"Maintainer yusukebe explicitly stated intention to merge this PR for the next patch version.\",\n      \"recommended_action\": \"Merge pull request into main.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5063\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"approved\"\n        ],\n        \"comment_count\": 10\n      }\n    },\n    {\n      \"target_item\": 5112,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"pr_review\",\n      \"title\": \"perf(context): skip Headers creation when there are no headers to merge\",\n      \"why_now\": \"Authored by core member yusukebe with very recent updates addressing case-insensitive override edge cases.\",\n      \"recommended_action\": \"Address failing main CI check and finalize implementation.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5112\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [\n          \"v4.13\"\n        ],\n        \"comment_count\": 6\n      }\n    },\n    {\n      \"target_item\": 5118,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"pr_review\",\n      \"title\": \"perf(context): iterate the header record with for..in\",\n      \"why_now\": \"Newly opened performance tweak by core member yusukebe awaiting test completion and review.\",\n      \"recommended_action\": \"Add missing test cases and remove draft status.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5118\",\n      \"cited_facts\": {\n        \"is_draft\": true,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 5113,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"pr_review\",\n      \"title\": \"perf(hono-base): avoid rest parameter in `fetch`\",\n      \"why_now\": \"Active performance optimization PR by member yusukebe with passing CI and bundled size improvements.\",\n      \"recommended_action\": \"Review and merge performance optimization.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5113\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"v4.13\"\n        ],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 4633,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"issue_triage\",\n      \"title\": \"Return `405 Method Not Allowed` when a path exists but the HTTP method is unsupported\",\n      \"why_now\": \"Maintainer usualoma explicitly confirmed right before T0 that they will create the PR for this feature request.\",\n      \"recommended_action\": \"Review and merge the corresponding implementation PR (#4637).\",\n      \"evidence_url\": \"https://github.com/honojs/hono/issues/4633\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"enhancement\"\n        ],\n        \"comment_count\": 16\n      }\n    },\n    {\n      \"target_item\": 4949,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"issue_triage\",\n      \"title\": \"Feature Request: Split adapters into separate packages\",\n      \"why_now\": \"Actively discussed by maintainer yusukebe as part of roadmap tracking for major version v5.\",\n      \"recommended_action\": \"Evaluate proposal scope and track in v5 milestone issues.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/issues/4949\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"enhancement\"\n        ],\n        \"comment_count\": 7\n      }\n    },\n    {\n      \"target_item\": 5105,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"issue_triage\",\n      \"title\": \"[Discussion] make Hono ESM only in next major version\",\n      \"why_now\": \"High-impact architectural proposal for the upcoming v5 release with active maintainer and contributor participation.\",\n      \"recommended_action\": \"Formalize decision and link to v5 tracking issues.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/issues/5105\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 5\n      }\n    },\n    {\n      \"target_item\": 5106,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"issue_triage\",\n      \"title\": \"v5 features list\",\n      \"why_now\": \"Central tracking issue created by maintainer yusukebe for planning and organizing v5 release items.\",\n      \"recommended_action\": \"Update checklist and incorporate sub-issues for tracking.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/issues/5106\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"v5\"\n        ],\n        \"comment_count\": 1\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

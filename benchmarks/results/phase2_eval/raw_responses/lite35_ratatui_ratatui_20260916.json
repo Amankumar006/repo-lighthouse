@@ -1,0 +1,55 @@
+{
+  "repo": "ratatui/ratatui",
+  "t0": "2026-09-16T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "8b10b234480d98e5e050c143414d46a8ffad289066666c4590a871cc3e464ffb",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:41:36.095756+00:00",
+      "latency_s": 3.114,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T05:42:12.447971+00:00",
+      "latency_s": 20.797,
+      "status": "error",
+      "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 41 column 7 (char 1375)"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-26T05:42:50.535461+00:00",
+      "latency_s": 15.057,
+      "status": "error",
+      "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 57 column 7 (char 2010)"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-26T05:43:16.775946+00:00",
+      "latency_s": 18.239,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "48YHa7KCCpOBv_gPk53V-Qo",
+      "prompt_token_count": 97082,
+      "candidates_token_count": 2295,
+      "thoughts_token_count": 5597,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 2755,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"ci_fix\",\n      \"title\": \"ci: use matrix.toolchain and set RUSTUP_TOOLCHAIN in test-libs\",\n      \"why_now\": \"Maintainer orhun explicitly invited this fix in #2750, and the contributor updated the PR addressing pre-existing main failures right before T0.\",\n      \"recommended_action\": \"Review and merge PR #2755.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2755\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 2768,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"feature\",\n      \"title\": \"feat(macros): add consistent arrow styling\",\n      \"why_now\": \"Authored by core member joshka, already approved by orhun, with secondary review requested from kdheepak just before T0.\",\n      \"recommended_action\": \"Complete secondary review and merge PR #2768.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2768\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 2771,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(widgets): forward portable-atomic feature to ratatui-widgets\",\n      \"why_now\": \"Directly resolves compilation failure on no_std targets reported in #2767, with passing CI and complete test coverage.\",\n      \"recommended_action\": \"Review and merge PR #2771.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2771\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 2770,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(layout): account for inter-segment spacing in Ratio/Percentage si\u2026\",\n      \"why_now\": \"Resolves layout spacing bug reported in #2311 with passing CI checks.\",\n      \"recommended_action\": \"Review and merge PR #2770.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2770\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 2766,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(rect): empty Rect never intersects\",\n      \"why_now\": \"Addresses correctness in Rect intersection logic with passing CI and codecov verification.\",\n      \"recommended_action\": \"Review and merge PR #2766.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2766\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 2751,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(chart): space x axis labels evenly across the axis\",\n      \"why_now\": \"Supersedes older issue #1635 with confirmation from the original author and passing CI checks.\",\n      \"recommended_action\": \"Review and merge PR #2751.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2751\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 2752,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"feat(terminal): skip redundant cursor show/move when position is unchanged\",\n      \"why_now\": \"Accompanied by bug report issue #2754 and verified with green CI and codecov checks.\",\n      \"recommended_action\": \"Review and merge PR #2752.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2752\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 1964,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"feature\",\n      \"title\": \"feat: add set_viewport_height for inline terminal\",\n      \"why_now\": \"Explicitly approved by maintainer orhun, pending recording of the VHS demo tape.\",\n      \"recommended_action\": \"Record VHS demo tape and merge PR #1964.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/1964\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [],\n        \"comment_count\": 41\n      }\n    },\n    {\n      \"target_item\": 2740,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"feature\",\n      \"title\": \"feat: custom underlines\",\n      \"why_now\": \"Received maintainer review from orhun with specific feedback on missing anstyle conversions.\",\n      \"recommended_action\": \"Await author updates incorporating anstyle conversions.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2740\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 2720,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(layout): preserve single item constraints with SpaceBetween\",\n      \"why_now\": \"Fixes layout bug #2710 and has active review comments from kdheepak.\",\n      \"recommended_action\": \"Address kdheepak's review feedback and merge.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2720\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 2629,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(barchart): split horizontal value text by display width\",\n      \"why_now\": \"Received constructive review feedback from orhun regarding unicode grapheme handling.\",\n      \"recommended_action\": \"Await author updates addressing unicode string splitting.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2629\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 1643,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"enhancement\",\n      \"title\": \"Combine the layout examples\",\n      \"why_now\": \"Active ongoing discussion between maintainers and a contributor offering implementation.\",\n      \"recommended_action\": \"Provide feedback on contributor prototype.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/issues/1643\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"Type: Enhancement\"\n        ],\n        \"comment_count\": 4\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

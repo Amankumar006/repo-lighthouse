@@ -6,6 +6,13 @@ This document tracks all version-controlled milestones, commit history, and bran
 
 ## 📌 Commit History Log
 
+### Commit `e31d4be` (Amendment 7 Prompt Lock & Gate Framing Corrections)
+* **Commit:** `e31d4be`
+* **Date:** 2026-11-26 09:40:28 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `docs(protocol)`
+* **Subject:** ratify Amendment 7 prompt lock and fix report/gate framing before Gemini T_eval pass
+
 ### Commit `900083e` (60-Unit Held-Out `T_eval` Baselines + Non-Gating Mercury-3 & Report)
 * **Commit:** `900083e`
 * **Date:** 2026-11-25 21:13:20 +0530

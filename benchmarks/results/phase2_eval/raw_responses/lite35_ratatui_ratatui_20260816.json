@@ -1,0 +1,62 @@
+{
+  "repo": "ratatui/ratatui",
+  "t0": "2026-08-16T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "b9bf2171acbf359d9d5fe70d568eb3f9b2b3da8c374563818cf2b81f6e28a0bf",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:38:47.559945+00:00",
+      "latency_s": 3.408,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T05:39:32.301157+00:00",
+      "latency_s": 4.32,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-26T05:39:54.214216+00:00",
+      "latency_s": 7.564,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-26T05:40:33.740224+00:00",
+      "latency_s": 3.259,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 5,
+      "timestamp_utc": "2026-11-26T05:41:06.714234+00:00",
+      "latency_s": 17.564,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "YsYHa4ONAZ7NmNMPhqC_-Ak",
+      "prompt_token_count": 100717,
+      "candidates_token_count": 2300,
+      "thoughts_token_count": 4242,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 2711,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"documentation\",\n      \"title\": \"docs(layout): advertise constraint explorer\",\n      \"why_now\": \"Authored by core member joshka on 2026-08-15 with all CI checks passing and zero idle days, making it ready for immediate merge.\",\n      \"recommended_action\": \"Review and merge the documentation and constraint explorer updates.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2711\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 2678,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"examples\",\n      \"title\": \"fix(examples): filter non-press key events\",\n      \"why_now\": \"Explicitly approved by maintainer orhun on 2026-08-04, awaiting maintainer merge action.\",\n      \"recommended_action\": \"Resolve remaining CI check warnings and merge PR.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2678\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1964,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"terminal\",\n      \"title\": \"feat: add set_viewport_height for inline terminal\",\n      \"why_now\": \"Approved by maintainer orhun with an explicit note to record the VHS tape before merging.\",\n      \"recommended_action\": \"Record the VHS demo tape and merge.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/1964\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [],\n        \"comment_count\": 41\n      }\n    },\n    {\n      \"target_item\": 2511,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"widgets\",\n      \"title\": \"feat(table): add scroll_padding to Table widget\",\n      \"why_now\": \"Added to the 0.31 milestone by maintainer orhun with confirmation that review is underway.\",\n      \"recommended_action\": \"Complete code review and prepare for merge.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2511\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 8\n      }\n    },\n    {\n      \"target_item\": 2694,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"terminal\",\n      \"title\": \"fix(core): save and restore cursor position\",\n      \"why_now\": \"Authored by core member joshka, directly addresses a reported bug (#2691) with successful user validation.\",\n      \"recommended_action\": \"Address failing patch coverage check and merge.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2694\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 2629,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"widgets\",\n      \"title\": \"fix(barchart): split horizontal value text by display width\",\n      \"why_now\": \"Passing CI with recent activity and addressing a multi-byte display bug.\",\n      \"recommended_action\": \"Review and merge the bugfix.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2629\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 2670,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"terminal\",\n      \"title\": \"fix(terminal): don't clear the whole screen when an inline viewport shrinks horizontally\",\n      \"why_now\": \"Clean, passing bugfix PR for a clear viewport issue (#2666) with positive user feedback.\",\n      \"recommended_action\": \"Perform maintainer code review and merge.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2670\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 2696,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"core\",\n      \"title\": \"fix(buffer): clamp forced trailing range to the buffer length\",\n      \"why_now\": \"Directly fixes a newly reported panic issue (#2695) with passing CI checks.\",\n      \"recommended_action\": \"Review and merge.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2696\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 2697,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"core\",\n      \"title\": \"fix(buffer): do not skip cells after equal multi-width symbols\",\n      \"why_now\": \"Green CI and contributor ready-for-review state addressing buffer diff behavior.\",\n      \"recommended_action\": \"Review and merge buffer fix.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2697\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 2686,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"core\",\n      \"title\": \"fix(core): draw uncertain-width clusters after their reserved columns\",\n      \"why_now\": \"Addresses a long-standing grapheme width rendering bug (#2357) with a comprehensive fix.\",\n      \"recommended_action\": \"Review changes and address CI failures.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/pull/2686\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 2710,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"layout\",\n      \"title\": \"Constraint::Length does not work properly when Flex::SpaceBetween is applied for single element\",\n      \"why_now\": \"Recently filed bug report with active maintainer engagement from joshka awaiting further analysis.\",\n      \"recommended_action\": \"Provide final maintainer input on layout behavior for single elements.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/issues/2710\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"Type: Bug\"\n        ],\n        \"comment_count\": 5\n      }\n    },\n    {\n      \"target_item\": 2685,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"core\",\n      \"title\": \"Buffer::diff drops all remaining cells after a cell whose symbol is longer than one column (regression in ratatui-core 0.1.1)\",\n      \"why_now\": \"Freshly reported regression bug with a clear reproduction script.\",\n      \"recommended_action\": \"Acknowledge regression and triage fix.\",\n      \"evidence_url\": \"https://github.com/ratatui/ratatui/issues/2685\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"Type: Bug\"\n        ],\n        \"comment_count\": 0\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

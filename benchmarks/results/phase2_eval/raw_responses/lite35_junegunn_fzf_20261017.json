@@ -1,0 +1,55 @@
+{
+  "repo": "junegunn/fzf",
+  "t0": "2026-10-17T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "ca1c0e6d5abd803ce210637fe810e69806a70c7a982722fdf6ef1871dbae6665",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:34:53.599303+00:00",
+      "latency_s": 3.624,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T05:35:20.969899+00:00",
+      "latency_s": 4.139,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-26T05:36:00.119337+00:00",
+      "latency_s": 7.646,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-26T05:36:38.388933+00:00",
+      "latency_s": 19.057,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "VMUHa-uiCeu6z7sPkb-PmAE",
+      "prompt_token_count": 89788,
+      "candidates_token_count": 2399,
+      "thoughts_token_count": 4370,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 4934,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"shell_integration\",\n      \"title\": \"fix(nushell): adapt the completer to the 0.116 contract\",\n      \"why_now\": \"Authored by a collaborator with passing CI and zero idle days right before cutoff, directly addressing breaking changes in Nushell 0.116.\",\n      \"recommended_action\": \"Review and merge the pull request.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4934\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"ci\",\n          \"docs\",\n          \"shell\"\n        ],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 4933,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"dependencies\",\n      \"title\": \"Bump vedantmgoyal2009/winget-releaser from 4ffc7888bffd451b357355dc214d43bb9f23917e to b7370d4d152efdce803a26cc6ca9eee58cb2ad54\",\n      \"why_now\": \"Dependabot dependency update with passing CI checks that maintainers routinely merge promptly.\",\n      \"recommended_action\": \"Merge the dependabot release action bump.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4933\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"ci\",\n          \"dependencies\",\n          \"github_actions\"\n        ],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 4932,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"shell_integration\",\n      \"title\": \"nushell: completer spans input deprecated\",\n      \"why_now\": \"Recently filed bug report concerning Nushell deprecation warnings, with active collaborator investigation immediately prior to T0.\",\n      \"recommended_action\": \"Coordinate fix implementation or close as resolved by PR #4934.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4932\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 4724,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"build\",\n      \"title\": \"Include man pages in release archives\",\n      \"why_now\": \"Clean, ready-for-review contribution addressing archive completeness with passing CI.\",\n      \"recommended_action\": \"Review and merge explicit man path inclusion in goreleaser configuration.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4724\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"build\"\n        ],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 4733,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"testing\",\n      \"title\": \"Add comprehensive test coverage for fzf core modules\",\n      \"why_now\": \"Adds unit tests for core modules with passing status and good boundary condition coverage.\",\n      \"recommended_action\": \"Review added unit test suite for core modules.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4733\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"go\",\n          \"test\"\n        ],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 4606,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"feature\",\n      \"title\": \"feat: add full window preview\",\n      \"why_now\": \"Requested feature implementation for full-window preview where the author recently bumped for maintainer attention.\",\n      \"recommended_action\": \"Evaluate toggle-preview-full action PR for potential inclusion.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4606\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 4631,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"preview\",\n      \"title\": \"Add --ansi-preview to preserve ANSI colors in preview\",\n      \"why_now\": \"Directly implements a solution for issue #4626 regarding ANSI color preservation in previews.\",\n      \"recommended_action\": \"Review the proposed raw ANSI input preservation changes.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4631\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 4580,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"chore\",\n      \"title\": \"chore: Fix line break in comment for better readability\",\n      \"why_now\": \"Simple, low-risk documentation/comment fix in reader.go that requires minimal review overhead.\",\n      \"recommended_action\": \"Merge the comment formatting cleanup.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4580\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 4314,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"preview\",\n      \"title\": \"Support setting preview window's size to achieve a specific items list size\",\n      \"why_now\": \"Active discussion between maintainer and contributor regarding negative preview window sizes and alternative options.\",\n      \"recommended_action\": \"Decide on API direction (negative size vs. dedicated list height option).\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4314\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 4928,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"fzf_vim\",\n      \"title\": \"fzf.vim: remove dependency on bash\",\n      \"why_now\": \"Actionable cleanup proposal for fzf.vim with a direct clarifying question posed by the repository owner.\",\n      \"recommended_action\": \"Provide requested Vim version details to help maintainer evaluate the change.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4928\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 4789,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"discussion\",\n      \"title\": \"frecency/recency/bookmark \u2014 Smart frequency\u2011based recorder that makes fzf remember your habits\",\n      \"why_now\": \"Community navigation helper discussion drawing interest from users seeking frecency and SQLite integration.\",\n      \"recommended_action\": \"Acknowledge the community script or consider referencing it in tips/wiki.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4789\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 4820,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"feature\",\n      \"title\": \"Feature: Built-in copy action for cross-platform clipboard support\",\n      \"why_now\": \"Authored by a collaborator with significant active discussion and community contributions providing a working implementation.\",\n      \"recommended_action\": \"Review the proposed built-in clip action implementation for core integration.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4820\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"feature\"\n        ],\n        \"comment_count\": 9\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

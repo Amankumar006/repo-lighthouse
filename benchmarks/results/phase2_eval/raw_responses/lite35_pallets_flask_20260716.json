@@ -1,0 +1,34 @@
+{
+  "repo": "pallets/flask",
+  "t0": "2026-07-16T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "86b3c654900eaec43761339fae9755327f7da061069d893327b99cf6198ed4ec",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:36:57.992719+00:00",
+      "latency_s": 15.078,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "a8UHa4m1Gajeg8UPiNKEsQQ",
+      "prompt_token_count": 3689,
+      "candidates_token_count": 1345,
+      "thoughts_token_count": 1343,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 6096,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"bug_fix\",\n      \"title\": \"Fix .partition(\\\":\\\") usage on potential IPv6 addresses\",\n      \"why_now\": \"Authored by a contributor with recent activity on 2026-07-14 and direct maintainer (davidism) engagement explaining CI status.\",\n      \"recommended_action\": \"Review code changes and merge once dependencies/CI align.\",\n      \"evidence_url\": \"https://github.com/pallets/flask/pull/6096\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 6093,\n      \"item_type\": \"issue\",\n      \"priority\": \"P0\",\n      \"category\": \"bug_report\",\n      \"title\": \"IPv6 addresses parsed incorrectly because of .partition(\\\":\\\")?\",\n      \"why_now\": \"Active bug report directly linked to PR #6096 with active maintainer participation.\",\n      \"recommended_action\": \"Close as completed once PR #6096 is merged.\",\n      \"evidence_url\": \"https://github.com/pallets/flask/issues/6093\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 6071,\n      \"item_type\": \"issue\",\n      \"priority\": \"P0\",\n      \"category\": \"bug_report\",\n      \"title\": \"Tests fail with pytest 9.1: _pytest.monkeypatch.notset removed\",\n      \"why_now\": \"Critical test suite breakage with pytest 9.1 involving active investigation by contributor mgorny and maintainer davidism.\",\n      \"recommended_action\": \"Review and merge the upcoming patch resolving monkeypatch usage.\",\n      \"evidence_url\": \"https://github.com/pallets/flask/issues/6071\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 6\n      }\n    },\n    {\n      \"target_item\": 6066,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"feature\",\n      \"title\": \"Add query() route shortcut and MethodView support for HTTP QUERY\",\n      \"why_now\": \"Adds support for the newly standardized RFC 10008 HTTP QUERY method with positive initial peer reviews.\",\n      \"recommended_action\": \"Perform maintainer review on API design and address failing minimum/development version checks.\",\n      \"evidence_url\": \"https://github.com/pallets/flask/pull/6066\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 6065,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"feature\",\n      \"title\": \"Add a query() route shortcut and MethodView support for HTTP QUERY (RFC 10008)\",\n      \"why_now\": \"Companion issue to PR #6066 proposing standardized RFC 10008 method support.\",\n      \"recommended_action\": \"Coordinate with PR #6066 to track feature acceptance.\",\n      \"evidence_url\": \"https://github.com/pallets/flask/issues/6065\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 6043,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"documentation\",\n      \"title\": \"docs: fix typos in errorhandling.rst and views.rst\",\n      \"why_now\": \"Simple documentation typo fix requiring minimal review overhead.\",\n      \"recommended_action\": \"Review and merge documentation updates.\",\n      \"evidence_url\": \"https://github.com/pallets/flask/pull/6043\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 5660,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"refactoring\",\n      \"title\": \"Move parts of the session code to sansio\",\n      \"why_now\": \"Authored by core member pgjones, aligning Flask and Quart internals despite being idle for some time.\",\n      \"recommended_action\": \"Evaluate architectural direction for sans-IO refactoring.\",\n      \"evidence_url\": \"https://github.com/pallets/flask/pull/5660\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 7,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

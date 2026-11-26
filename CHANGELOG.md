@@ -10,8 +10,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Scheduled / Next Milestones
-- **Amendment 7 Single `S4_llm` (`gemini-3.5-flash-lite`) `T_eval` Attempt (Deadline: 2026-11-28):** Execute one bounded `<=24h` UTC run using `--run-gemini-addon` (`v2_pr_turn_weighted` locked pre-run by Amendment 7; identical-prompt retries only); close formally as `INCONCLUSIVE` under §7 if unable to finish before Nov 28.
-- **$T_0 + 14$ Check (Dec 8, 2026):** Run descriptive prospective outcome audit on frozen Nov 24 snapshots (`delgan_loguru_t0.json`, `fastapi_typer_t0.json`, `pallets_flask_t0.json`) and prepare Agent 2 pivot.
+- **Agent 2 Research Initiation ([Scope Research Doc](file:///Users/amankumar/Aman/Agents/repo-lighthouse/docs/Open-Source%20Agent%20Series%20Scope%20Research%20and%20Where%20to%20Start.docx)):** Execute formal **CLEAR LOSS (`NO-GO / PIVOT`)** action by kicking off competitor & demand audit for Agent 2 (Personal Knowledge MCP Server vs Everyday-Use Agent).
+- **$T_0 + 14$ Check (Dec 8, 2026):** Run descriptive prospective outcome audit on frozen Nov 24 snapshots (`delgan_loguru_t0.json`, `fastapi_typer_t0.json`, `pallets_flask_t0.json`).
+
+---
+
+## [1.0.0] - 2026-11-26 (Phase 2 Formal `S4_llm` Execution & Final `CLEAR LOSS (NO-GO / PIVOT)` Verdict)
+
+### Added & Changed
+- **Completed Pre-Registered Primary `S4_llm` Evaluation (`gemini-3.5-flash-lite`, `v2_pr_turn_weighted`, [final_eval_results.json](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/phase2_eval/final_eval_results.json)):** Executed all `60/60` locked `T_eval` units inside one `1.6486`-hour UTC window (`2026-11-26T04:10:50Z` $\to$ `2026-11-26T05:49:45Z`, `5,823,075` input / `166,147` output / `312,266` thoughts tokens, `$0.00` Free Tier, `173` total attempts with `95` `503`s, `19` malformed JSONs, `0` `429`s, `47` multi-attempt units, zero resampling of valid responses):
+  - **`S4_llm` (`gemini-3.5-flash-lite`):** `R_norm, Tier A@10 = 0.5429` (`190/350`), `R_raw@10 = 0.2503`, `NDCG@10 = 0.4999`, `R_housekeeping@10 = 0.2558`, `14d = 0.4770`, `>Mar 31 = 0.5728`.
+  - **Formal Comparison vs $B^*$ (`S2_adapted` = `0.6057`, tuned `T_dev = 0.6090`):** $\Delta R_{\text{norm}} = -0.0629$ (hierarchical bootstrap mean `-0.0643`, **95% CI `[-0.1278, -0.0021]`**, block CI `[-0.1066, -0.0176]`), $\Delta \text{NDCG}@10 = -0.0158$ (`[-0.0669, +0.0407]`), triggering Amendment 3 §5 **`CLEAR LOSS (NO-GO / PIVOT)`** (strictly covering `gemini-3.5-flash-lite` under `v2_pr_turn_weighted`).
+- **Updated Final Feasibility Report & Structured-Field Audit ([final_feasibility_report.md](file:///Users/amankumar/Aman/Agents/repo-lighthouse/benchmarks/results/phase2_eval/final_feasibility_report.md)):** Integrated full 8-system scorecards, verified `3/554` pre-emit `S4_llm` verifier drops (`#1881`, `#4888`, `#5558`) plus `1` asymmetric `failing_ci=False` discrepancy (`#1918`), reported Gates G1 & G4 `PASS` with G2 & G3 `UNASSESSED`, and diagnosed `28.8%` `>30`-day stale-item misses (`104/361`) on `S4_llm` vs `12.1%` (`41/339`) on `S2_adapted`.
 
 ---
 

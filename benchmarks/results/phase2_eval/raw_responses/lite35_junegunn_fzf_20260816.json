@@ -1,0 +1,62 @@
+{
+  "repo": "junegunn/fzf",
+  "t0": "2026-08-16T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "e284a4c368e18a5a811e103c7fc5f515717bc3a42d41f89ebd3814ed89c963b6",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:31:54.331021+00:00",
+      "latency_s": 21.85,
+      "status": "error",
+      "error": "JSONDecodeError: Unterminated string starting at: line 65 column 23 (char 2341)"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T05:32:26.334211+00:00",
+      "latency_s": 17.007,
+      "status": "error",
+      "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 89 column 7 (char 3434)"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-26T05:32:57.270460+00:00",
+      "latency_s": 22.292,
+      "status": "error",
+      "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 81 column 7 (char 2963)"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-26T05:33:31.464421+00:00",
+      "latency_s": 19.64,
+      "status": "error",
+      "error": "JSONDecodeError: Unterminated string starting at: line 79 column 18 (char 2829)"
+    },
+    {
+      "attempt": 5,
+      "timestamp_utc": "2026-11-26T05:34:10.162533+00:00",
+      "latency_s": 22.697,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "vMQHa4XcA4KK694PguGNwQY",
+      "prompt_token_count": 87454,
+      "candidates_token_count": 2225,
+      "thoughts_token_count": 5196,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 4892,\n      \"item_type\": \"issue\",\n      \"priority\": \"P0\",\n      \"category\": \"bug_report\",\n      \"title\": \"After using `fzf` Ctrl+R the VS Code terminal (PowerShell) cannot handle line breaks anymore\",\n      \"why_now\": \"Newly filed bug report with high user impact affecting PowerShell integration in VS Code, prompting maintainer triage.\",\n      \"recommended_action\": \"Investigate PowerShell term handling on Ctrl+R exit.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4892\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 4886,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"dependency_update\",\n      \"title\": \"Bump github/codeql-action from 4 to 4.37.4\",\n      \"why_now\": \"Automated dependency update with passing CI checks that maintainers routinely merge.\",\n      \"recommended_action\": \"Review and merge PR.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4886\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"ci\",\n          \"dependencies\",\n          \"github_actions\"\n        ],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 4724,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"build\",\n      \"title\": \"Include man pages in release archives\",\n      \"why_now\": \"Addresses a long-standing feature request for release assets with passing CI checks.\",\n      \"recommended_action\": \"Review and merge PR.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4724\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"build\"\n        ],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 4631,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"preview\",\n      \"title\": \"Add --ansi-preview to preserve ANSI colors in preview\",\n      \"why_now\": \"Directly resolves issue #4626 by adding a requested preview feature.\",\n      \"recommended_action\": \"Review implementation and test ANSI preservation.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4631\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 4720,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"completion\",\n      \"title\": \"Feature request: allow overriding completion input for the Fish shell\",\n      \"why_now\": \"Active discussion between contributors regarding Fish shell completion customization.\",\n      \"recommended_action\": \"Evaluate proposed fish completion overrides and respond.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4720\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 4606,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"feature\",\n      \"title\": \"feat: add full window preview\",\n      \"why_now\": \"User requested status update on a valuable preview enhancement.\",\n      \"recommended_action\": \"Review code changes for full-window preview toggle action.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4606\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 4383,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"platform_fix\",\n      \"title\": \"Fix fzf with no cmdline arguments on Cygwin\",\n      \"why_now\": \"Addresses OS-specific bug on Cygwin with ongoing review feedback.\",\n      \"recommended_action\": \"Follow up on path handling and merge if tests pass.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4383\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"cygwin\",\n          \"windows\"\n        ],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 2598,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"maintenance\",\n      \"title\": \"Simple maintenance improvements to shell scripts\",\n      \"why_now\": \"Contributor recently rebased to resolve merge conflicts.\",\n      \"recommended_action\": \"Review script improvements and merge.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/2598\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 4820,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"feature_request\",\n      \"title\": \"Feature: Built-in copy action for cross-platform clipboard support\",\n      \"why_now\": \"Authored by a collaborator with active discussion on transform-clip syntax.\",\n      \"recommended_action\": \"Provide feedback on native clipboard action design.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4820\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"feature\"\n        ],\n        \"comment_count\": 8\n      }\n    },\n    {\n      \"target_item\": 4515,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"dependencies\",\n      \"title\": \"Build with Go 1.21\",\n      \"why_now\": \"Owner-authored branch for dependency and Go version management.\",\n      \"recommended_action\": \"Decide on Go version support policy and backport status.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4515\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"dependencies\",\n          \"discussion\"\n        ],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 4722,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"docs\",\n      \"title\": \"docs: fix README wording\",\n      \"why_now\": \"Simple documentation fix awaiting maintainer review.\",\n      \"recommended_action\": \"Check failing CI artifact cleanup step and merge docs fix.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4722\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [\n          \"docs\"\n        ],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 4624,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"feature_request\",\n      \"title\": \"[Feature request] Repeat the last action command if the action is triggered with empty command\",\n      \"why_now\": \"Active user/collaborator discussion regarding reload and event handling.\",\n      \"recommended_action\": \"Review use case for repeating action commands.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4624\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

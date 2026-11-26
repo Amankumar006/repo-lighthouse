@@ -1,0 +1,55 @@
+{
+  "repo": "honojs/hono",
+  "t0": "2026-09-16T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "4c9e5f20023f6dc8401572d1fd2568b5c5596963d2d982b2b17d547d4f42dfd5",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:17:37.824391+00:00",
+      "latency_s": 15.564,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T05:18:12.838870+00:00",
+      "latency_s": 16.167,
+      "status": "error",
+      "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 89 column 7 (char 3308)"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-26T05:18:31.785293+00:00",
+      "latency_s": 7.026,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-26T05:19:12.027646+00:00",
+      "latency_s": 12.859,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "RsEHa66UBsSi694PtpO3kAo",
+      "prompt_token_count": 104305,
+      "candidates_token_count": 2408,
+      "thoughts_token_count": 3216,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 5318,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(trie-router): match a pattern node once when the path is its token\",\n      \"why_now\": \"A maintainer (yusukebe) explicitly confirmed on September 14, 2026, that this PR fixes an active issue and will be merged in the upcoming v5 release.\",\n      \"recommended_action\": \"Review codecov coverage report and merge into the v5 development branch.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5318\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"v5\"\n        ],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 5337,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"feature\",\n      \"title\": \"feat(client): add hcx a callable-param RPC client\",\n      \"why_now\": \"The author updated the PR and maintainer yusukebe responded positively on September 14, 2026, stating 'Yes. Will do.'\",\n      \"recommended_action\": \"Review the new RPC client style implementation and merge or request specific changes.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5337\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 5393,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"feature\",\n      \"title\": \"feat(adapter): add Ant adapter\",\n      \"why_now\": \"All CI checks are passing, target is v5, and the author actively commented on integration details on September 15, 2026.\",\n      \"recommended_action\": \"Verify runtime bindings and merge the new Ant adapter for v5.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5393\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"v5\"\n        ],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 5381,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(ssg): do not reuse created directories across toSSG runs\",\n      \"why_now\": \"Fully passes CI with 100% test coverage and addresses an obvious resource/state leak in SSG helper runs.\",\n      \"recommended_action\": \"Maintainer should review and merge this clean bugfix PR.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5381\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 5380,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(jsx): replace Suspense and ErrorBoundary content across newlines\",\n      \"why_now\": \"Authored by a regular contributor who noted all local tests pass and is awaiting first-time contributor workflow approval.\",\n      \"recommended_action\": \"Approve CI workflows and perform code review.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5380\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 5379,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(jwt): throw JwtTokenInvalid when the signature is not valid base64url\",\n      \"why_now\": \"Authored by an active contributor addressing robust JWT error handling, currently waiting on workflow approval.\",\n      \"recommended_action\": \"Approve CI workflows and review type-safe assertion changes.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5379\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 5377,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(pretty-json): don't break responses with unparseable JSON bodies\",\n      \"why_now\": \"Thoroughly tested and verified across multiple runtimes by a regular contributor on September 13, 2026.\",\n      \"recommended_action\": \"Review and merge the fix for unparseable JSON bodies in pretty-json.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5377\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 5391,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(combine): return a Response from a short-circuiting middleware in some()\",\n      \"why_now\": \"Recently filed by a regular contributor on September 13, 2026, targeting a critical 500 error in combined middleware.\",\n      \"recommended_action\": \"Review repro case and merge fix.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5391\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 5392,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(combine): continue the chain when a Condition returns true in every()\",\n      \"why_now\": \"Filed alongside #5391 by a regular contributor on September 13, 2026, correcting conditional evaluation logic.\",\n      \"recommended_action\": \"Review implementation and merge.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5392\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 5376,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(accepts): match media types and language tags case-insensitively\",\n      \"why_now\": \"Clear standards-compliant bugfix PR submitted by a regular contributor addressing RFC 9110 case-insensitivity.\",\n      \"recommended_action\": \"Review and merge.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5376\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 5363,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(timing): honor a precision of 0 in setMetric\",\n      \"why_now\": \"Addresses a straightforward bug in Server-Timing metric formatting with provided unit tests.\",\n      \"recommended_action\": \"Review test coverage and merge.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5363\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 5350,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"performance\",\n      \"title\": \"perf(context): preserve buffered bodies when adapters copy headers\",\n      \"why_now\": \"Passing all CI checks with 100% test coverage, optimizing unnecessary body reads on the Node adapter.\",\n      \"recommended_action\": \"Review optimization hook and merge.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5350\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

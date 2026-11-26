@@ -1,0 +1,97 @@
+{
+  "repo": "Delgan/loguru",
+  "t0": "2026-10-17T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "af10e7f9739ff6288a9f43e9d8ea22c68af0d47fa1dc38eefe20a4395da02a95",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T04:50:44.204798+00:00",
+      "latency_s": 9.1,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T04:51:41.445782+00:00",
+      "latency_s": 3.844,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-26T04:52:44.516869+00:00",
+      "latency_s": 4.417,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-26T04:53:47.677729+00:00",
+      "latency_s": 5.079,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 5,
+      "timestamp_utc": "2026-11-26T04:54:51.898626+00:00",
+      "latency_s": 6.8,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 6,
+      "timestamp_utc": "2026-11-26T04:55:55.481912+00:00",
+      "latency_s": 7.885,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 7,
+      "timestamp_utc": "2026-11-26T04:56:53.753646+00:00",
+      "latency_s": 3.656,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 8,
+      "timestamp_utc": "2026-11-26T04:58:16.869299+00:00",
+      "latency_s": 24.273,
+      "status": "error",
+      "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 107 column 7 (char 3902)"
+    },
+    {
+      "attempt": 9,
+      "timestamp_utc": "2026-11-26T04:59:15.712573+00:00",
+      "latency_s": 20.615,
+      "status": "error",
+      "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 161 column 28 (char 6067)"
+    },
+    {
+      "attempt": 10,
+      "timestamp_utc": "2026-11-26T05:00:16.799466+00:00",
+      "latency_s": 19.201,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "0LwHa_WQHLD63LUP0cTFiQw",
+      "prompt_token_count": 116604,
+      "candidates_token_count": 2259,
+      "thoughts_token_count": 5797,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 1517,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"documentation\",\n      \"title\": \"Migrate docs to markdown\",\n      \"why_now\": \"Maintainer explicitly stated on Sep 28, 2026, that a new version of Loguru will be released and this PR merged afterwards.\",\n      \"recommended_action\": \"Release new version and merge documentation migration PR.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1517\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 1526,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"security\",\n      \"title\": \"Fix #1525: neutralise C0/C1 control characters in log messages\",\n      \"why_now\": \"Recently opened PR with passing CI fixing a critical escape-sequence injection vulnerability reported in #1525.\",\n      \"recommended_action\": \"Review changes and merge security fix.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1526\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1525,\n      \"item_type\": \"issue\",\n      \"priority\": \"P0\",\n      \"category\": \"security\",\n      \"title\": \"Escape-sequence injection: log messages are written to the sink without neutralising C0/C1 control characters\",\n      \"why_now\": \"Active security bug report directly addressed by pending PR #1526.\",\n      \"recommended_action\": \"Close issue as completed once PR #1526 is merged.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/1525\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1515,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"Evaluate every rotation condition so a skipped one cannot fire spuriously\",\n      \"why_now\": \"Ready-for-review contributor PR with passing CI fixing spurious rotation condition triggering.\",\n      \"recommended_action\": \"Review and merge bug fix PR.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1515\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1492,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"community\",\n      \"title\": \"Looking for more maintainers?\",\n      \"why_now\": \"Community member recently posted a new comment on October 15, 2026, prompting maintainer attention.\",\n      \"recommended_action\": \"Provide a response to community offers for maintenance help.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/1492\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"question\"\n        ],\n        \"comment_count\": 5\n      }\n    },\n    {\n      \"target_item\": 1511,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"Reject non-positive rotation/retention values instead of misbehaving\",\n      \"why_now\": \"Contributor PR with passing CI addressing invalid rotation/retention parameter validation.\",\n      \"recommended_action\": \"Review code changes and merge.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1511\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1431,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"feature\",\n      \"title\": \"Add bounded queue support for enqueue option\",\n      \"why_now\": \"PR implementing bounded queue support to address issue #1419.\",\n      \"recommended_action\": \"Review queue implementation and provide feedback.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1431\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1419,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"performance\",\n      \"title\": \"`enqueue=True` causes unbounded memory growth with slow sinks (missing backpressure)\",\n      \"why_now\": \"Major memory growth issue linked to PR #1431.\",\n      \"recommended_action\": \"Coordinate with PR #1431 to review and merge bounded queue solution.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/1419\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"enhancement\"\n        ],\n        \"comment_count\": 5\n      }\n    },\n    {\n      \"target_item\": 1447,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"security\",\n      \"title\": \"Add support for filtering out secrets when `diagnose=True`\",\n      \"why_now\": \"Feature PR for secret filtering where author followed up on maintainer feedback.\",\n      \"recommended_action\": \"Evaluate author's follow-up regarding exception formatting.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1447\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 6\n      }\n    },\n    {\n      \"target_item\": 1279,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"documentation\",\n      \"title\": \"Consider mgirating all documentation from reStructuredText to Markdown\",\n      \"why_now\": \"Parent documentation issue being resolved by PR #1517.\",\n      \"recommended_action\": \"Close issue when PR #1517 is merged.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/1279\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"documentation\"\n        ],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 1430,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"compatibility\",\n      \"title\": \"In ipython (jupyter), logger cannot be pickled: TypeError: cannot pickle '_hashlib.HMAC' object\",\n      \"why_now\": \"IPython pickling issue with active user workaround contribution.\",\n      \"recommended_action\": \"Review user workaround and consider documenting or addressing.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/1430\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"question\"\n        ],\n        \"comment_count\": 6\n      }\n    },\n    {\n      \"target_item\": 1345,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"feature\",\n      \"title\": \"Updating order of operations for applying patchers\",\n      \"why_now\": \"Associated with issue #1344 regarding automatic colorization and patcher order.\",\n      \"recommended_action\": \"Review PR updates following issue #1344 discussion.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1345\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

@@ -1,0 +1,132 @@
+{
+  "repo": "junegunn/fzf",
+  "t0": "2026-07-16T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "8326150382e3ebcf0f9db787152a60232e779c960b02e63d27c497c99848a645",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:23:42.588228+00:00",
+      "latency_s": 3.147,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T05:24:34.101360+00:00",
+      "latency_s": 20.256,
+      "status": "error",
+      "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 113 column 35 (char 3956)"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-26T05:24:47.222902+00:00",
+      "latency_s": 5.284,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-26T05:25:17.897407+00:00",
+      "latency_s": 1.553,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 5,
+      "timestamp_utc": "2026-11-26T05:25:46.934023+00:00",
+      "latency_s": 2.498,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 6,
+      "timestamp_utc": "2026-11-26T05:26:30.209219+00:00",
+      "latency_s": 11.364,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 7,
+      "timestamp_utc": "2026-11-26T05:26:49.968025+00:00",
+      "latency_s": 1.822,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 8,
+      "timestamp_utc": "2026-11-26T05:27:39.332869+00:00",
+      "latency_s": 17.99,
+      "status": "error",
+      "error": "JSONDecodeError: Unterminated string starting at: line 192 column 9 (char 6891)"
+    },
+    {
+      "attempt": 9,
+      "timestamp_utc": "2026-11-26T05:28:02.460822+00:00",
+      "latency_s": 3.126,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 10,
+      "timestamp_utc": "2026-11-26T05:28:25.809839+00:00",
+      "latency_s": 1.969,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 11,
+      "timestamp_utc": "2026-11-26T05:29:07.483416+00:00",
+      "latency_s": 5.652,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 12,
+      "timestamp_utc": "2026-11-26T05:29:31.925871+00:00",
+      "latency_s": 4.439,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 13,
+      "timestamp_utc": "2026-11-26T05:30:06.055394+00:00",
+      "latency_s": 1.727,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 14,
+      "timestamp_utc": "2026-11-26T05:30:31.751254+00:00",
+      "latency_s": 1.765,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 15,
+      "timestamp_utc": "2026-11-26T05:31:27.868155+00:00",
+      "latency_s": 21.041,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "G8QHa7fvIdKlqfkPrMPaqAc",
+      "prompt_token_count": 86912,
+      "candidates_token_count": 2358,
+      "thoughts_token_count": 4402,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 4725,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"performance\",\n      \"title\": \"Add profile-guided optimization (PGO) support\",\n      \"why_now\": \"Non-draft PR with passing CI and detailed benchmark measurements provided by the contributor right before T0, directly building on PGO exploration issues.\",\n      \"recommended_action\": \"Review benchmark results and merge the profile-guided optimization support.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4725\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"build\"\n        ],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 4849,\n      \"item_type\": \"issue\",\n      \"priority\": \"P0\",\n      \"category\": \"governance\",\n      \"title\": \"Create a clear AI Policy\",\n      \"why_now\": \"The repository owner actively engaged in discussion on this issue on July 15, 2026 (right at T0), making further maintainer statements or policy clarifications highly probable.\",\n      \"recommended_action\": \"Finalize project stance on contribution guidelines and contribution acceptance criteria.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4849\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"discussion\"\n        ],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 4724,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"release_engineering\",\n      \"title\": \"Include man pages in release archives\",\n      \"why_now\": \"Brings requested release artifact improvements right after a new release (v0.74.0 on July 6, 2026), authored by the same contributor as the PGO PR.\",\n      \"recommended_action\": \"Verify goreleaser configuration changes and merge into release pipeline.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4724\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"build\"\n        ],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 4851,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"preview_ux\",\n      \"title\": \"Preview should scroll through wrapped lines instead of actual ones\",\n      \"why_now\": \"Recently updated feature request addressing an actionable preview rendering limitation with active community feedback.\",\n      \"recommended_action\": \"Evaluate feasibility of terminal cell wrapping calculations for preview scrolling.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4851\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"enhancement\"\n        ],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 4829,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"preview_ux\",\n      \"title\": \"Override Preview Scroll Index Limit\",\n      \"why_now\": \"Recent active discussion detailing a concrete implementation approach for overriding the default preview scroll limits.\",\n      \"recommended_action\": \"Review proposed `--preview-scroll-limit` option design and provide feedback.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4829\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 4752,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"maintainer_governance\",\n      \"title\": \"Temporarily closing the repository to new pull requests\",\n      \"why_now\": \"Major policy/meta discussion initiated and followed up on by the repository owner regarding open source fatigue and PR workflows.\",\n      \"recommended_action\": \"Provide further updates on the future model of pull request triage and repository reopening.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4752\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 4383,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"windows_platform\",\n      \"title\": \"Fix fzf with no cmdline arguments on Cygwin\",\n      \"why_now\": \"Targeted platform-specific bugfix PR with ongoing review activity from project contributors.\",\n      \"recommended_action\": \"Verify Cygwin path handling logic and complete code review.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4383\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"cygwin\",\n          \"windows\"\n        ],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 4820,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"actions\",\n      \"title\": \"Feature: Built-in copy action for cross-platform clipboard support\",\n      \"why_now\": \"Authored by a project collaborator with active design discussion on built-in clipboard actions.\",\n      \"recommended_action\": \"Assess syntax proposal for `transform-clip` or built-in `clip` action.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4820\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"feature\"\n        ],\n        \"comment_count\": 8\n      }\n    },\n    {\n      \"target_item\": 4606,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"preview_ux\",\n      \"title\": \"feat: add full window preview\",\n      \"why_now\": \"Non-draft PR adding a requested full-window preview toggle feature, with recent author outreach asking for review.\",\n      \"recommended_action\": \"Review the `toggle-preview-full` implementation against existing window sizing options.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4606\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 4834,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"documentation\",\n      \"title\": \"Cache for list of options, for very large directories\",\n      \"why_now\": \"Contributor-driven inquiry into reload synchronization features that led to documentation discovery.\",\n      \"recommended_action\": \"Close or clarify documentation pointers regarding `--reload-sync` behavior.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4834\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 4720,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"shell_integration\",\n      \"title\": \"Feature request: allow overriding completion input for the Fish shell\",\n      \"why_now\": \"Discussed between regular contributors regarding Fish shell completion delegation and extensibility.\",\n      \"recommended_action\": \"Determine if command-specific overrides require additional README guidance or hooks.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/issues/4720\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 4515,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"dependencies\",\n      \"title\": \"Build with Go 1.21\",\n      \"why_now\": \"Owner-authored dependency strategy branch addressing Go version requirements and tcell compatibility.\",\n      \"recommended_action\": \"Decide on Go version support horizon and backporting strategy.\",\n      \"evidence_url\": \"https://github.com/junegunn/fzf/pull/4515\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"dependencies\",\n          \"discussion\"\n        ],\n        \"comment_count\": 2\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

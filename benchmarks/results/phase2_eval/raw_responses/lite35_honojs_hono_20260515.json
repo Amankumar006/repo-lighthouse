@@ -1,0 +1,56 @@
+{
+  "repo": "honojs/hono",
+  "t0": "2026-05-15T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "994c1b303463df9e59557a4eadba4b764ebf50014148702139259115ebb194e9",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:10:37.288058+00:00",
+      "latency_s": 16.6,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "P78Ha9G_EtCkqfkPjKDO-Ag",
+      "prompt_token_count": 98643,
+      "candidates_token_count": 2323,
+      "thoughts_token_count": 3755,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 4915,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"cache\",\n      \"title\": \"feat(cache): key cache entries by configured vary headers\",\n      \"why_now\": \"Authored by core maintainer usualoma with explicit approval and merge intent expressed by maintainer yusukebe prior to T0.\",\n      \"recommended_action\": \"Review final checks and merge pull request into main.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/4915\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 5\n      }\n    },\n    {\n      \"target_item\": 4922,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"cookie\",\n      \"title\": \"fix(cookie): return the first cookie when there are multiple cookies with the same name\",\n      \"why_now\": \"Authored by core maintainer usualoma to resolve open bug report #4916, receiving positive consensus from maintainer yusukebe.\",\n      \"recommended_action\": \"Merge pull request to address duplicate cookie handling behavior.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/4922\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 4921,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"request\",\n      \"title\": \"feat(request): add `bytes()`\",\n      \"why_now\": \"Directly authored and driven by core maintainer yusukebe following issue #4920 with passing CI checks.\",\n      \"recommended_action\": \"Merge pull request to add the standard bytes method to HonoRequest.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/4921\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 6\n      }\n    },\n    {\n      \"target_item\": 4888,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"adapter\",\n      \"title\": \"fix(hono/vercel): make handle() return type compatible with Next.js 15\",\n      \"why_now\": \"Authored by active contributor mixelburg fixing high-demand Next.js 15 App Router compatibility issue #4877.\",\n      \"recommended_action\": \"Review type adjustments and address failing CI check before merging.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/4888\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 4934,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"adapter\",\n      \"title\": \"feat(serveStatic): make options parameter optional in all adapters\",\n      \"why_now\": \"Clean contributor PR addressing a persistent DX pain point where serveStatic adapters require redundant empty objects.\",\n      \"recommended_action\": \"Verify bundle size check failure and merge after minor adjustments.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/4934\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 4879,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"adapter\",\n      \"title\": \"feat(cloudflare-workers): add WebSocket Hibernation API support\",\n      \"why_now\": \"Addresses long-standing feature request #4506 with full passing test coverage and clean CI checks.\",\n      \"recommended_action\": \"Conduct technical maintainer review for Cloudflare Workers Durable Objects hibernation integration.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/4879\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 4935,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"adapter\",\n      \"title\": \"fix(adapter): make `options` optional in deno/bun `serveStatic` (closes #4911)\",\n      \"why_now\": \"Freshly filed bugfix PR directly resolving issue #4911 with zero idle time.\",\n      \"recommended_action\": \"Review and merge alongside related static adapter options enhancements.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/4935\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 4913,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"middleware\",\n      \"title\": \"feat(bearer-auth): make bearerAuth generic for typed context in verifyToken\",\n      \"why_now\": \"Authored by contributor justinnais with passing checks, improving type safety for bearerAuth callbacks.\",\n      \"recommended_action\": \"Perform code review and merge if type definitions conform to standards.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/4913\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 4909,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"utils\",\n      \"title\": \"fix(utils/mime): extend charset to xml-based mime types\",\n      \"why_now\": \"Addresses MIME type charset heuristic shortcomings with passing CI and test coverage.\",\n      \"recommended_action\": \"Review table updates for base MIME types and merge.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/4909\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 4923,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"router\",\n      \"title\": \"PoC: types: reject double wildcard route paths\",\n      \"why_now\": \"Proof-of-concept PR authored by core maintainer usualoma exploring route path safety enhancements.\",\n      \"recommended_action\": \"Review PoC scope and provide architectural feedback or convert to standard PR.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/4923\",\n      \"cited_facts\": {\n        \"is_draft\": true,\n        \"failing_ci\": true,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 4939,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"helper\",\n      \"title\": \"feat: websocket proxy\",\n      \"why_now\": \"Newly submitted feature PR addressing popular community requests from linked discussions.\",\n      \"recommended_action\": \"Evaluate feature scope and architectural fit for built-in helpers versus third-party plugins.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/4939\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 4818,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"middleware\",\n      \"title\": \"feat(cookie): add AES-256-GCM encrypted cookie support\",\n      \"why_now\": \"Addresses feature request #4817 with active review feedback regarding Web Crypto cryptographic standards.\",\n      \"recommended_action\": \"Follow up on cryptographic implementation review comments regarding IV and salt handling.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/4818\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 1,
+  "verifier_rejections": [
+    {
+      "candidate": {
+        "target_item": 4888,
+        "item_type": "pull_request",
+        "priority": "P1",
+        "category": "adapter",
+        "title": "fix(hono/vercel): make handle() return type compatible with Next.js 15",
+        "why_now": "Authored by active contributor mixelburg fixing high-demand Next.js 15 App Router compatibility issue #4877.",
+        "recommended_action": "Review type adjustments and address failing CI check before merging.",
+        "evidence_url": "https://github.com/honojs/hono/pull/4888",
+        "cited_facts": {
+          "is_draft": false,
+          "failing_ci": true,
+          "labels_cited": [],
+          "comment_count": 1
+        }
+      },
+      "reasons": [
+        "cited_fact_failing_ci_false"
+      ]
+    }
+  ]
+}

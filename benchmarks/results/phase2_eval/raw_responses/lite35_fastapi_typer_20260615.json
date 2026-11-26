@@ -1,0 +1,69 @@
+{
+  "repo": "fastapi/typer",
+  "t0": "2026-06-15T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "677e0d4c382abef2aa1fc0c953919c35112231dc330132c796dc19606a014fe3",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:06:55.713250+00:00",
+      "latency_s": 3.853,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T05:07:01.959112+00:00",
+      "latency_s": 2.246,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-26T05:07:10.393658+00:00",
+      "latency_s": 3.031,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-26T05:07:33.728521+00:00",
+      "latency_s": 16.043,
+      "status": "error",
+      "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 81 column 7 (char 2779)"
+    },
+    {
+      "attempt": 5,
+      "timestamp_utc": "2026-11-26T05:07:52.437509+00:00",
+      "latency_s": 2.707,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 6,
+      "timestamp_utc": "2026-11-26T05:08:19.162826+00:00",
+      "latency_s": 13.436,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "uL4Ha_HWFsWJz7sPs4m-uQ4",
+      "prompt_token_count": 21165,
+      "candidates_token_count": 2328,
+      "thoughts_token_count": 3714,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 1498,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"feature_merge\",\n      \"title\": \"\u2728 Suppress modules in Rich tracebacks with `pretty_exceptions_suppress`\",\n      \"why_now\": \"The pull request was formally approved by maintainer svlandeg in March 2026 and only requires conflict resolution and final merge.\",\n      \"recommended_action\": \"Resolve merge conflicts and merge the approved pull request.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1498\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\"feature\"],\n        \"comment_count\": 11\n      }\n    },\n    {\n      \"target_item\": 1410,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"maintainer_pr\",\n      \"title\": \"\ud83d\udc1b Make second column of Rich help output reflect the type consistently, even when using `metavar`\",\n      \"why_now\": \"Authored directly by core maintainer svlandeg to fix a specific bug (#1156), making it a prime candidate for completion.\",\n      \"recommended_action\": \"Resolve merge conflicts and merge the maintainer's bugfix PR.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1410\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\"bug\"],\n        \"comment_count\": 6\n      }\n    },\n    {\n      \"target_item\": 1610,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"feature_merge\",\n      \"title\": \"Change envvar type from list[str] to Sequence[str]\",\n      \"why_now\": \"Approved by maintainer svlandeg, improving typing consistency across options and arguments.\",\n      \"recommended_action\": \"Address mypy/type review feedback and merge.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1610\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\"feature\"],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 1405,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"maintainer_pr\",\n      \"title\": \"\u2728 Make `epilog` formatting consistent with other parts of the help string\",\n      \"why_now\": \"Authored by maintainer svlandeg with community requests for merging.\",\n      \"recommended_action\": \"Rebase and merge.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1405\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\"feature\"],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 1643,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bugfix_merge\",\n      \"title\": \"\ud83d\udc1b Ensure that `_sanitize_help_text` correctly uses `HAS_RICH`\",\n      \"why_now\": \"Already reviewed and co-edited by maintainer svlandeg to fix disabling Rich in tab completions.\",\n      \"recommended_action\": \"Perform final verification and merge.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1643\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\"bug\"],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 1719,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"feature_review\",\n      \"title\": \"Support union types\",\n      \"why_now\": \"The contributor actively pinged maintainers just 3 days before T0 (June 12, 2026) for a heavily requested feature.\",\n      \"recommended_action\": \"Review the implementation and provide technical feedback or guidance on failing checks.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1719\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [\"feature\"],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 1487,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"feature_review\",\n      \"title\": \"Handle Abort/Exit during shell completion\",\n      \"why_now\": \"Maintainer svlandeg explicitly stated 'Makes sense to me!' but the PR currently has merge conflicts.\",\n      \"recommended_action\": \"Prompt author to resolve conflicts or resolve them to merge.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1487\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\"conflicts\", \"feature\"],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 1686,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"docs_review\",\n      \"title\": \"docs: fix environment variable wording\",\n      \"why_now\": \"Maintainer svlandeg noted it is a valid typo and expressed willingness to merge if global replacements are made.\",\n      \"recommended_action\": \"Request global typo replacement across docs for merging.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1686\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\"docs\", \"waiting\"],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 1827,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"test_fix\",\n      \"title\": \"Ensure Pythonpath is passed on in tests using subprocess\",\n      \"why_now\": \"Recently filed in June 2026 by a contributor as a clean test suite enhancement for out-of-source packaging.\",\n      \"recommended_action\": \"Run CI and review test environment adjustments.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1827\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1673,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"bug_review\",\n      \"title\": \"\ud83d\udc1b Fix shell completion for Path arguments when using TyperGroup\",\n      \"why_now\": \"Addressed by maintainer svlandeg regarding click vendoring interactions; awaiting next triage pass.\",\n      \"recommended_action\": \"Coordinate with author to resolve conflicts introduced by recent Click changes.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1673\",\n      \"cited_facts\": {\n        \"is_draft\": true,\n        \"failing_ci\": true,\n        \"labels_cited\": [\"bug\"],\n        \"comment_count\": 7\n      }\n    },\n    {\n      \"target_item\": 1836,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"dependency_update\",\n      \"title\": \"\u2b06 Bump the python-packages group with 3 updates\",\n      \"why_now\": \"Passing CI checks on a routine Dependabot dependency update.\",\n      \"recommended_action\": \"Merge dependency bump PR.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1836\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\"dependencies\", \"internal\", \"python:uv\"],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 1835,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"dependency_update\",\n      \"title\": \"\u2b06 Bump the github-actions group with 3 updates\",\n      \"why_now\": \"Passing CI checks on a routine Dependabot GitHub Actions version bump.\",\n      \"recommended_action\": \"Merge dependency bump PR.\",\n      \"evidence_url\": \"https://github.com/fastapi/typer/pull/1835\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\"dependencies\", \"github_actions\", \"internal\"],\n        \"comment_count\": 1\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

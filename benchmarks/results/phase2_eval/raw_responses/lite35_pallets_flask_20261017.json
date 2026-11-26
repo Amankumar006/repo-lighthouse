@@ -1,0 +1,41 @@
+{
+  "repo": "pallets/flask",
+  "t0": "2026-10-17T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "1508ff1ff6e3c89fb3c8e0ee771df1446b8b68ef29d0de7a9e749b552893c350",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:37:14.477864+00:00",
+      "latency_s": 1.246,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T05:37:20.113646+00:00",
+      "latency_s": 1.636,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "jsUHa-2qKczF694PjuLxqAs",
+      "prompt_token_count": 1317,
+      "candidates_token_count": 219,
+      "thoughts_token_count": 0,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 5660,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"sansio_refactor\",\n      \"title\": \"Move parts of the session code to sansio\",\n      \"why_now\": \"Authored by a repository member (pgjones) to refactor session code for use in Quart, which is a significant architectural improvement that maintainers are likely to review.\",\n      \"recommended_action\": \"Review the sans-io session refactoring PR and provide technical feedback or merge.\",\n      \"evidence_url\": \"https://github.com/pallets/flask/pull/5660\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 1,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

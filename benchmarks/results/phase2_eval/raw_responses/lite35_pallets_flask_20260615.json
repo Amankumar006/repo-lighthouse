@@ -1,0 +1,34 @@
+{
+  "repo": "pallets/flask",
+  "t0": "2026-06-15T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "586a3addb0d8702a92035fc1946f8a96be267f32c65f5762bb6fb3556635c986",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:36:40.455052+00:00",
+      "latency_s": 2.04,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "ZsUHa57aNY7Eg8UP3aSImQQ",
+      "prompt_token_count": 1316,
+      "candidates_token_count": 231,
+      "thoughts_token_count": 0,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 5660,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"refactoring\",\n      \"title\": \"Move parts of the session code to sansio\",\n      \"why_now\": \"Authored by a repository member (pgjones) and recently updated, this PR moves core session logic to sansio to share with Quart, making it a high-priority architectural change likely to be reviewed and merged by maintainers.\",\n      \"recommended_action\": \"Review the sans-I/O refactoring for session code and merge or request specific adjustments.\",\n      \"evidence_url\": \"https://github.com/pallets/flask/pull/5660\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 1,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

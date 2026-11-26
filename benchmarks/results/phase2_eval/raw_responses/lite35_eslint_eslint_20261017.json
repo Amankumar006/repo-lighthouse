@@ -1,0 +1,62 @@
+{
+  "repo": "eslint/eslint",
+  "t0": "2026-10-17T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "c8ad057eb24c5909c4e7db5d208f62bd0979fa869e3a5059861d23ce0c52c392",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:04:35.898854+00:00",
+      "latency_s": 11.284,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T05:04:44.136894+00:00",
+      "latency_s": 4.237,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-26T05:05:24.289648+00:00",
+      "latency_s": 14.197,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-26T05:05:34.720222+00:00",
+      "latency_s": 3.137,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 5,
+      "timestamp_utc": "2026-11-26T05:06:04.420628+00:00",
+      "latency_s": 19.856,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "K74Ha460DrO_694PvvaasAk",
+      "prompt_token_count": 64290,
+      "candidates_token_count": 2638,
+      "thoughts_token_count": 5200,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 21414,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"documentation\",\n      \"title\": \"docs: Revise AI acknowledgment options in PR template\",\n      \"why_now\": \"Authored by core member nzakas on Oct 16, 2026, with passing CI checks, making it an immediate candidate for routine maintainer merge.\",\n      \"recommended_action\": \"Review and merge the pull request.\",\n      \"evidence_url\": \"https://github.com/eslint/eslint/pull/21414\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"documentation\"\n        ],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 21253,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"documentation\",\n      \"title\": \"docs: revamp code path analysis docs\",\n      \"why_now\": \"Active review discussion occurred on Oct 15-16, 2026 between fasttime and kirkwaiblinger with passing checks, indicating it is nearly ready for merge.\",\n      \"recommended_action\": \"Complete final review comments and merge.\",\n      \"evidence_url\": \"https://github.com/eslint/eslint/pull/21253\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"accepted\",\n          \"contributor pool\",\n          \"documentation\"\n        ],\n        \"comment_count\": 6\n      }\n    },\n    {\n      \"target_item\": 21323,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix: avoid invalid object-shorthand fixes for super methods\",\n      \"why_now\": \"Active review exchange between mdjermanovic and dvd233 on Oct 15, 2026 with passing CI indicates this rule fix is actively being finalized.\",\n      \"recommended_action\": \"Verify test coverage and merge.\",\n      \"evidence_url\": \"https://github.com/eslint/eslint/pull/21323\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"accepted\",\n          \"bug\",\n          \"rule\"\n        ],\n        \"comment_count\": 7\n      }\n    },\n    {\n      \"target_item\": 21400,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"feature\",\n      \"title\": \"feat: fix property descriptor handling in `func-name-matching`\",\n      \"why_now\": \"Approved by mdjermanovic on Oct 9, 2026 with passing CI, explicitly left open for snitin315 to verify.\",\n      \"recommended_action\": \"snitin315 to perform verification and merge.\",\n      \"evidence_url\": \"https://github.com/eslint/eslint/pull/21400\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"accepted\",\n          \"contributor pool\",\n          \"feature\",\n          \"rule\"\n        ],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 21242,\n      \"item_type\": \"issue\",\n      \"priority\": \"P0\",\n      \"category\": \"documentation\",\n      \"title\": \"Docs: Tidelift link is broken\",\n      \"why_now\": \"In the Oct 15, 2026 TSC meeting, maintainers agreed to remove Tidelift links, and mdjermanovic explicitly stated he would work on it.\",\n      \"recommended_action\": \"Close issue by removing Tidelift links as agreed.\",\n      \"evidence_url\": \"https://github.com/eslint/eslint/issues/21242\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"accepted\",\n          \"documentation\"\n        ],\n        \"comment_count\": 12\n      }\n    },\n    {\n      \"target_item\": 20503,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"feature\",\n      \"title\": \"feat: ability to test rule schema\",\n      \"why_now\": \"Authored by core contributor snitin315 with recent maintainer review feedback from mdjermanovic on Oct 12, 2026.\",\n      \"recommended_action\": \"Address review comments on schema verification details.\",\n      \"evidence_url\": \"https://github.com/eslint/eslint/pull/20503\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"accepted\",\n          \"core\",\n          \"feature\"\n        ],\n        \"comment_count\": 7\n      }\n    },\n    {\n      \"target_item\": 20852,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"chore\",\n      \"title\": \"chore: add OSS-Fuzz harnesses under tools/oss-fuzz\",\n      \"why_now\": \"Following TSC acceptance of OSS-Fuzz integration on July 3, the author rebased on Oct 9, 2026 and all CI checks are green.\",\n      \"recommended_action\": \"Review and merge OSS-Fuzz harness additions.\",\n      \"evidence_url\": \"https://github.com/eslint/eslint/pull/20852\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"accepted\",\n          \"chore\"\n        ],\n        \"comment_count\": 13\n      }\n    },\n    {\n      \"target_item\": 20523,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"core\",\n      \"title\": \"fix: Upgrade Ajv from v6 to v8 with draft-04 back compat\",\n      \"why_now\": \"Critical core dependency upgrade where maintainers (mdjermanovic) requested AI-generated tests on Sep 29, 2026, and users are actively inquiring about ETA.\",\n      \"recommended_action\": \"Add comprehensive test suite for Ajv v8 compatibility.\",\n      \"evidence_url\": \"https://github.com/eslint/eslint/pull/20523\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [\n          \"bug\",\n          \"core\"\n        ],\n        \"comment_count\": 22\n      }\n    },\n    {\n      \"target_item\": 20982,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"rule\",\n      \"title\": \"feat: don't report no-shadow for unused wrapped function/class names\",\n      \"why_now\": \"Active architectural discussion with maintainer mdjermanovic on Oct 5, 2026 regarding whether to make the behavior opt-in.\",\n      \"recommended_action\": \"Reach consensus on opt-in vs default behavior.\",\n      \"evidence_url\": \"https://github.com/eslint/eslint/pull/20982\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"accepted\",\n          \"feature\",\n          \"rule\"\n        ],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 21395,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix: make ESTree types portable in emitted declarations\",\n      \"why_now\": \"Authored by core contributor snitin315 on Oct 6, 2026 to resolve related bug issue #19418, prompted by stalebot warning on Oct 16.\",\n      \"recommended_action\": \"Review draft PR and advance implementation.\",\n      \"evidence_url\": \"https://github.com/eslint/eslint/pull/21395\",\n      \"cited_facts\": {\n        \"is_draft\": true,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"Stale\",\n          \"bug\",\n          \"github actions\"\n        ],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 21415,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_report\",\n      \"title\": \"Bug: [no-use-before-define] variable misusage is not detect when configured {\\\"functions\\\": false}\",\n      \"why_now\": \"Newly filed bug report on Oct 16, 2026 with a complete and clear playground code example.\",\n      \"recommended_action\": \"Acknowledge bug report and triage for rule implementation.\",\n      \"evidence_url\": \"https://github.com/eslint/eslint/issues/21415\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"bug\",\n          \"repro:needed\"\n        ],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 21113,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"rule\",\n      \"title\": \"Rule Change: support Object.groupBy and Map.groupBy in array-callback-return\",\n      \"why_now\": \"Contributor synthex-byte prompted maintainers on Oct 10, 2026 to lock the method name before opening a pull request.\",\n      \"recommended_action\": \"Lock naming decision (`method-callback-return`) to allow PR submission.\",\n      \"evidence_url\": \"https://github.com/eslint/eslint/issues/21113\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"enhancement\",\n          \"rule\"\n        ],\n        \"comment_count\": 11\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

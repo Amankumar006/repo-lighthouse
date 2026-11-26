@@ -1,0 +1,62 @@
+{
+  "repo": "caddyserver/caddy",
+  "t0": "2026-10-17T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "c3d563e4db540d411b33ffb58fbba84bf445ce49c197f3d1a64b964b8e394a4f",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T04:16:34.078169+00:00",
+      "latency_s": 7.784,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T04:17:00.085515+00:00",
+      "latency_s": 16.811,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-26T04:17:36.943292+00:00",
+      "latency_s": 8.152,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-26T04:18:10.530631+00:00",
+      "latency_s": 24.758,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 5,
+      "timestamp_utc": "2026-11-26T04:19:13.482519+00:00",
+      "latency_s": 42.19,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "GbMHa7ySLLOy694PxbrCoAY",
+      "prompt_token_count": 72949,
+      "candidates_token_count": 2424,
+      "thoughts_token_count": 3938,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 8190,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"bug_fix\",\n      \"title\": \"reverseproxy: fix hang on HTTP/2 reset during body read\",\n      \"why_now\": \"The PR has received an explicit APPROVED review from maintainer steadytao and addresses a critical request hang regression.\",\n      \"recommended_action\": \"Merge the pull request after a final automated CI re-check.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/8190\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"bug :lady_beetle:\"\n        ],\n        \"comment_count\": 5\n      }\n    },\n    {\n      \"target_item\": 8186,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"feature\",\n      \"title\": \"caddytls: add certificate operation and on-demand ask metrics\",\n      \"why_now\": \"Approved by maintainer steadytao and waiting only for final merge following upstream certmagic release coordination.\",\n      \"recommended_action\": \"Merge the pull request once release dependencies are clear.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/8186\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"feature :gear:\"\n        ],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 8144,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"lifecycle\",\n      \"title\": \"core: defer module cleanup until cleanup holds release\",\n      \"why_now\": \"Reviewed and approved by steadytao, awaiting final sign-off from mohammed.\",\n      \"recommended_action\": \"Review and merge by mohammed.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/8144\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 11\n      }\n    },\n    {\n      \"target_item\": 8177,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"observability\",\n      \"title\": \"reverseproxy: emit OpenTelemetry client spans\",\n      \"why_now\": \"Active contributor PR with recent local testing updates provided by elee1766 awaiting maintainer review.\",\n      \"recommended_action\": \"Conduct technical review of transport auto-instrumentation.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/8177\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"bug :lady_beetle:\"\n        ],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 8200,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"core_feature\",\n      \"title\": \"core: support typed, nested placeholder defaults\",\n      \"why_now\": \"Authored by core member francislavoie and actively discussed/updated.\",\n      \"recommended_action\": \"Review and merge the feature implementation.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/8200\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"feature :gear:\"\n        ],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 8237,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"adapter_fix\",\n      \"title\": \"httpcaddyfile: preserve wildcard client auth unless explicitly disabled\",\n      \"why_now\": \"Recently filed by member steadytao to fix #8232; needs lint checks fixed.\",\n      \"recommended_action\": \"Fix linter failures on macOS, Linux, and Windows, then merge.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/8237\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": true,\n        \"labels_cited\": [\n          \"bug :lady_beetle:\",\n          \"documentation :books:\"\n        ],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 8205,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fileserver: don't send precompressed sidecar headers on error responses\",\n      \"why_now\": \"Has requested changes from maintainer steadytao, awaiting contributor revision.\",\n      \"recommended_action\": \"Address maintainer review feedback on error path headers.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/8205\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 8173,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"bug_fix\",\n      \"title\": \"reverseproxy: reject h2c upstreams with TLS options\",\n      \"why_now\": \"Maintainer steadytao explicitly prompted the author to finish the PR.\",\n      \"recommended_action\": \"Author response and final maintainer check.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/8173\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"bug :lady_beetle:\"\n        ],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 8088,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"feature\",\n      \"title\": \"caddyhttp: add CEL expression support to the tls matcher\",\n      \"why_now\": \"Active contributor PR with ongoing maintainer review feedback.\",\n      \"recommended_action\": \"Address remaining review comments and add documentation.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/8088\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"feature :gear:\",\n          \"needs docs :writing_hand:\"\n        ],\n        \"comment_count\": 5\n      }\n    },\n    {\n      \"target_item\": 8050,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"admin_api\",\n      \"title\": \"admin: add GET /info endpoint for version and build metadata\",\n      \"why_now\": \"Awaiting final architectural opinion from mholt and website documentation.\",\n      \"recommended_action\": \"Provide documentation PR and obtain mholt's review.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/8050\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"do not merge :no_entry:\",\n          \"feature :gear:\",\n          \"needs docs :writing_hand:\"\n        ],\n        \"comment_count\": 7\n      }\n    },\n    {\n      \"target_item\": 8231,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_report\",\n      \"title\": \"`caddy reload` hangs forever and the admin API dies when the cache maintenance tick lands during `TLS.Provision` (nil pointer in `getAutomationPolicyForName`, read lock leaked)\",\n      \"why_now\": \"Newly filed critical reload/provision deadlock bug with immediate community interest and troubleshooting triage.\",\n      \"recommended_action\": \"Evaluate Varshith-Kali's offered patch and triage lock leak.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/issues/8231\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"bug :lady_beetle:\"\n        ],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 8228,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"fuzz_bug\",\n      \"title\": \"fuzz-format: Timeout in fuzz-format\",\n      \"why_now\": \"Filed by core member mohammed90 regarding an OSS-Fuzz timeout failure.\",\n      \"recommended_action\": \"Analyze fuzz test case and push formatting fix.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/issues/8228\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"bug :lady_beetle:\"\n        ],\n        \"comment_count\": 3\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

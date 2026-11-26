@@ -1,0 +1,84 @@
+{
+  "repo": "honojs/hono",
+  "t0": "2026-10-17T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "c90cd9a44211c4e766b21463e52e81cfd01be7c2c4a13f02dc12bfd7f8b6f515",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T05:19:33.358862+00:00",
+      "latency_s": 3.912,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T05:20:08.936604+00:00",
+      "latency_s": 5.082,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-26T05:20:35.336335+00:00",
+      "latency_s": 3.391,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-26T05:21:09.927249+00:00",
+      "latency_s": 3.576,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 5,
+      "timestamp_utc": "2026-11-26T05:21:47.497991+00:00",
+      "latency_s": 13.053,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "38EHa9p9jIjr3g_Ayu-xCw",
+      "prompt_token_count": 104437,
+      "candidates_token_count": 2259,
+      "thoughts_token_count": 2683,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 5563,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(hono-base): disallow `getPath` when `strict` is `false`\",\n      \"why_now\": \"Authored by a core member with passing CI checks and an explicit LGTM review from another maintainer, making it ready for immediate merge.\",\n      \"recommended_action\": \"Merge the pull request into main.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5563\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 5558,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"router_fix\",\n      \"title\": \"fix(router)!: reject an optional parameter right after a wildcard\",\n      \"why_now\": \"Authored by a core member targeting v5 routing edge cases with passing CI and active maintainer discussion.\",\n      \"recommended_action\": \"Review and merge into the v5 release branch.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/558\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 5556,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"router_fix\",\n      \"title\": \"fix(reg-exp-router): correct wildcard middleware coverage\",\n      \"why_now\": \"Authored by a core member with passing CI checks addressing critical v5 middleware coverage behavior.\",\n      \"recommended_action\": \"Address remaining codecov comments and merge.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5556\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 5553,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(mount): resolve dynamic path prefixes\",\n      \"why_now\": \"Authored by a core member fixing an open issue (#5546) with passing CI checks.\",\n      \"recommended_action\": \"Merge the pull request.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5553\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 5\n      }\n    },\n    {\n      \"target_item\": 5385,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"refactor\",\n      \"title\": \"refactor(request)!: derive body representations from the cached bytes\",\n      \"why_now\": \"Major v5 core refactoring by a maintainer that has received positive review feedback and is near completion.\",\n      \"recommended_action\": \"Finalize review comments and merge into v5.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5385\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\"v5\"],\n        \"comment_count\": 25\n      }\n    },\n    {\n      \"target_item\": 5363,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(timing): honor a precision of 0 in setMetric\",\n      \"why_now\": \"Approved by a reviewer and passing all local checks, awaiting final maintainer workflow execution and merge.\",\n      \"recommended_action\": \"Trigger/approve CI workflow runs and merge.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5363\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 5409,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"documentation\",\n      \"title\": \"docs: fix JSDoc parameter types and missing annotations in middleware and helpers\",\n      \"why_now\": \"Passing all Codecov checks with zero failing items, making it low-overhead housekeeping for maintainers to merge.\",\n      \"recommended_action\": \"Merge documentation fixes.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5409\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 5495,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(utils/url): preserve encoded duplicate query order\",\n      \"why_now\": \"Fully tested bug fix PR with complete Codecov coverage awaiting maintainer merge.\",\n      \"recommended_action\": \"Review and merge pull request.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5495\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 5392,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(combine): continue the chain when a Condition returns true in every()\",\n      \"why_now\": \"Directly addresses a logic bug in combine middleware with a direct contributor ping to a maintainer.\",\n      \"recommended_action\": \"Review contributor implementation and provide feedback or merge.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5392\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 5449,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"bug_fix\",\n      \"title\": \"fix(utils/mime,ssg): match media types case-insensitively\",\n      \"why_now\": \"Verified and approved by community reviewers with regression tests included.\",\n      \"recommended_action\": \"Run CI checks and merge.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5449\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 5438,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"security_fix\",\n      \"title\": \"fix(jwt): reject non-JWK objects as signature keys\",\n      \"why_now\": \"Addresses an explicit security/type correctness issue (#5432) with thorough test validation.\",\n      \"recommended_action\": \"Verify CI status and merge.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5438\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 5512,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"jsx_fix\",\n      \"title\": \"fix(jsx): escape element and object attribute values\",\n      \"why_now\": \"Core member PR addressing JSX escaping with positive community peer review.\",\n      \"recommended_action\": \"Merge changes into main.\",\n      \"evidence_url\": \"https://github.com/honojs/hono/pull/5512\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 3\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 1,
+  "verifier_rejections": [
+    {
+      "candidate": {
+        "target_item": 5558,
+        "item_type": "pull_request",
+        "priority": "P0",
+        "category": "router_fix",
+        "title": "fix(router)!: reject an optional parameter right after a wildcard",
+        "why_now": "Authored by a core member targeting v5 routing edge cases with passing CI and active maintainer discussion.",
+        "recommended_action": "Review and merge into the v5 release branch.",
+        "evidence_url": "https://github.com/honojs/hono/pull/558",
+        "cited_facts": {
+          "is_draft": false,
+          "failing_ci": false,
+          "labels_cited": [],
+          "comment_count": 4
+        }
+      },
+      "reasons": [
+        "evidence_url_mismatch:https://github.com/honojs/hono/pull/558!=https://github.com/honojs/hono/pull/5558"
+      ]
+    }
+  ]
+}

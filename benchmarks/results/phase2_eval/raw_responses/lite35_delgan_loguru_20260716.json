@@ -1,0 +1,69 @@
+{
+  "repo": "Delgan/loguru",
+  "t0": "2026-07-16T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "cb93c724f0b27d5240fcbbb6e08111695ac3fa040e4d7d422cf455cd4b33f0c6",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T04:32:53.166950+00:00",
+      "latency_s": 6.462,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T04:34:18.767112+00:00",
+      "latency_s": 29.563,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-26T04:35:03.005628+00:00",
+      "latency_s": 11.299,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-26T04:36:52.768861+00:00",
+      "latency_s": 58.564,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 5,
+      "timestamp_utc": "2026-11-26T04:37:14.006776+00:00",
+      "latency_s": 11.396,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 6,
+      "timestamp_utc": "2026-11-26T04:38:20.407876+00:00",
+      "latency_s": 15.298,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "r7cHa7-SKfrf3LUPjqXA4QY",
+      "prompt_token_count": 116746,
+      "candidates_token_count": 2239,
+      "thoughts_token_count": 3391,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 1484,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"bug_fix\",\n      \"title\": \"Fix first rotation of \\\"<weekday> at <time>\\\" ignoring the weekday\",\n      \"why_now\": \"Newly filed bugfix PR with a clear description and reproducible example addressing rotation logic flaws.\",\n      \"recommended_action\": \"Review code changes and run test suite for rotation logic.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1484\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1483,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"type_fix\",\n      \"title\": \"Fix Record extra type annotation from Dict[Any, Any] to Dict[str, Any]\",\n      \"why_now\": \"Directly resolves issue #1482 with explicit type safety tests and a small, reviewable change.\",\n      \"recommended_action\": \"Verify mypy type safety checks and merge pull request.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1483\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 929,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"multiprocessing\",\n      \"title\": \"Is it process safe?\",\n      \"why_now\": \"Recently bumped by a user inquiring about multiprocessing rotation behavior and log loss.\",\n      \"recommended_action\": \"Provide clarification or status update regarding multiprocessing rotation safety.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/929\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"question\"\n        ],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 1491,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"dependency_update\",\n      \"title\": \"Bump pytest-mypy-plugins from 3.2.0 to 4.0.3\",\n      \"why_now\": \"Dependabot PR with all checks passing successfully, ready for routine maintainer review and merge.\",\n      \"recommended_action\": \"Merge dependency update pull request.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1491\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1486,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"dependency_update\",\n      \"title\": \"Bump codecov/codecov-action from 6 to 7\",\n      \"why_now\": \"Passing CI checks on a routine Dependabot action version bump.\",\n      \"recommended_action\": \"Merge dependency update pull request.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1486\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1485,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"dependency_update\",\n      \"title\": \"Bump actions/checkout from 6 to 7\",\n      \"why_now\": \"Passing CI checks on a routine Dependabot action version bump.\",\n      \"recommended_action\": \"Merge dependency update pull request.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1485\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1482,\n      \"item_type\": \"issue\",\n      \"priority\": \"P1\",\n      \"category\": \"type_fix\",\n      \"title\": \"Record type bug\",\n      \"why_now\": \"Accompanied by PR #1483 addressing the exact mypy issue reported.\",\n      \"recommended_action\": \"Close issue as completed once PR #1483 is merged.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/1482\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 1447,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"feature\",\n      \"title\": \"Add support for filtering out secrets when `diagnose=True`\",\n      \"why_now\": \"Passing CI and active contributor engagement awaiting maintainer follow-up on design trade-offs.\",\n      \"recommended_action\": \"Review implementation details and decide on exception filter placement.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1447\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 6\n      }\n    },\n    {\n      \"target_item\": 1431,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"feature\",\n      \"title\": \"Add bounded queue support for enqueue option\",\n      \"why_now\": \"Addresses a long-standing memory growth issue (#1419) with passing test suite.\",\n      \"recommended_action\": \"Review bounded queue API design and test coverage.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1431\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 1413,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"feature\",\n      \"title\": \"Add `template` to record\",\n      \"why_now\": \"Contributor PR requested by users for structured logging integration, awaiting final review.\",\n      \"recommended_action\": \"Review integration with args/kwargs and merge or request changes.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/pull/1413\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 2\n      }\n    },\n    {\n      \"target_item\": 1375,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"release\",\n      \"title\": \"The latest release version 0.7.3 was published in Dec last year. Is there a plan for the next release version? If so, could it be announced?\",\n      \"why_now\": \"Community members frequently asking about release timelines and maintenance status.\",\n      \"recommended_action\": \"Provide a status update or roadmap regarding upcoming releases.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/1375\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"question\"\n        ],\n        \"comment_count\": 8\n      }\n    },\n    {\n      \"target_item\": 1467,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"testing\",\n      \"title\": \"Time-based coordination in unit test may not guarantee thread orderings\",\n      \"why_now\": \"Discusses test determinism improvements with owner engagement.\",\n      \"recommended_action\": \"Evaluate robust synchronization primitives for unit test suites.\",\n      \"evidence_url\": \"https://github.com/Delgan/loguru/issues/1467\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"enhancement\"\n        ],\n        \"comment_count\": 1\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}

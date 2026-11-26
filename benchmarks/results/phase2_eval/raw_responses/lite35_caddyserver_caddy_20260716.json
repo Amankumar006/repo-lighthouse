@@ -1,0 +1,55 @@
+{
+  "repo": "caddyserver/caddy",
+  "t0": "2026-07-16T00:00:00Z",
+  "prompt_profile": "v2_pr_turn_weighted",
+  "prompt_sha256": "70d883dcea018d2ff24b5a985d9f95003dd28ddfd297242e8d716407f6982979",
+  "used_fallback_digest": false,
+  "pinned_params": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "thinking_level": "MEDIUM",
+    "max_output_tokens": 8192,
+    "search_grounding": false
+  },
+  "total_cost_usd": 0.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp_utc": "2026-11-26T04:12:31.097291+00:00",
+      "latency_s": 15.528,
+      "status": "error",
+      "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 41 column 7 (char 1549)"
+    },
+    {
+      "attempt": 2,
+      "timestamp_utc": "2026-11-26T04:13:15.380213+00:00",
+      "latency_s": 18.522,
+      "status": "error",
+      "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 91 column 7 (char 3285)"
+    },
+    {
+      "attempt": 3,
+      "timestamp_utc": "2026-11-26T04:14:14.001217+00:00",
+      "latency_s": 54.624,
+      "status": "error",
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "attempt": 4,
+      "timestamp_utc": "2026-11-26T04:14:38.237993+00:00",
+      "latency_s": 16.944,
+      "model_requested": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "response_id": "H7IHa6HyN667g8UPrsOi4AU",
+      "prompt_token_count": 69533,
+      "candidates_token_count": 2282,
+      "thoughts_token_count": 5139,
+      "cost_usd": 0.0,
+      "raw_text": "{\n  \"candidates\": [\n    {\n      \"target_item\": 7877,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"rewrite\",\n      \"title\": \"rewrite: fix strip_path_suffix ignoring percent-encoding\",\n      \"why_now\": \"The pull request has been explicitly approved by a maintainer and is ready for merge.\",\n      \"recommended_action\": \"Merge the approved pull request.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7877\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 7880,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"caddyconfig\",\n      \"title\": \"caddyconfig: unify Caddyfile lexer/parser/formatter (token-based formatter)\",\n      \"why_now\": \"Authored by a core team member with passing test suite checks.\",\n      \"recommended_action\": \"Review and merge the unified token-based Caddyfile formatter.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7880\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"feature :gear:\"\n        ],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 7886,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P0\",\n      \"category\": \"http3\",\n      \"title\": \"Set the QUIC InitialPacketSize to 1200 bytes\",\n      \"why_now\": \"Recently opened by a contributor addressing Tailscale and QUIC packet size issues with immediate maintainer participation.\",\n      \"recommended_action\": \"Review the quic-go InitialPacketSize adjustment.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7886\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 7878,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"tls\",\n      \"title\": \"httpcaddyfile: add RFC 9440 Client-Cert and Client-Cert-Chain placeho\u2026\",\n      \"why_now\": \"Directly resolves open issue #6921 with a fresh contribution.\",\n      \"recommended_action\": \"Review and test the new RFC 9440 client certificate placeholders.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7878\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 7868,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"caddyhttp\",\n      \"title\": \"caddyhttp: reject HTTP listeners that use admin port\",\n      \"why_now\": \"Addresses issue #7053 ('good first issue') with active discussion.\",\n      \"recommended_action\": \"Review the listener validation logic preventing admin port conflicts.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7868\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 4\n      }\n    },\n    {\n      \"target_item\": 7849,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"reverseproxy\",\n      \"title\": \"reverseproxy: Fix partial response not flushed to clients\",\n      \"why_now\": \"Authored by a maintainer and passing CI checks, fixing bug #7845.\",\n      \"recommended_action\": \"Review and merge the response flushing fix.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7849\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 7876,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"deps\",\n      \"title\": \"deps: update GitHub Actions and Go modules\",\n      \"why_now\": \"Routine housekeeping PR submitted by a member superseding older dependency branches.\",\n      \"recommended_action\": \"Verify checks pass and merge dependency updates.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7876\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 7842,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"caddyhttp\",\n      \"title\": \"caddyhttp: presize buffers in hot paths to reduce allocations\",\n      \"why_now\": \"Targeted performance optimization PR from a frequent contributor.\",\n      \"recommended_action\": \"Review buffer pre-sizing allocations in hot paths.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7842\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 7846,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P1\",\n      \"category\": \"reverseproxy\",\n      \"title\": \"reverseproxy: use xxhash.Sum64String in load balancer hashing\",\n      \"why_now\": \"Clean performance enhancement PR reducing allocations in load balancing hot paths.\",\n      \"recommended_action\": \"Review xxhash implementation for load balancer policies.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7846\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 0\n      }\n    },\n    {\n      \"target_item\": 7836,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"reverseproxy\",\n      \"title\": \"reverseproxy: close connection on proxy protocol error paths\",\n      \"why_now\": \"Recently updated by the author with active follow-up.\",\n      \"recommended_action\": \"Review error-path connection cleanup.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7836\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 3\n      }\n    },\n    {\n      \"target_item\": 7870,\n      \"item_type\": \"issue\",\n      \"priority\": \"P2\",\n      \"category\": \"reverseproxy\",\n      \"title\": \"reverse_proxy: different active health checks (health_uri/health_headers) against the same upstream address collapse into one shared health state\",\n      \"why_now\": \"Confirmed as a valid metric collision issue by a maintainer.\",\n      \"recommended_action\": \"Provide further guidance or patch for upstream metric collision.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/issues/7870\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [\n          \"bug :lady_beetle:\",\n          \"discussion :speech_balloon:\"\n        ],\n        \"comment_count\": 1\n      }\n    },\n    {\n      \"target_item\": 7867,\n      \"item_type\": \"pull_request\",\n      \"priority\": \"P2\",\n      \"category\": \"caddyfile\",\n      \"title\": \"caddyfile: reset wildcard client auth for exact hosts\",\n      \"why_now\": \"Awaiting contributor clarification on issue references and AI disclosure policies.\",\n      \"recommended_action\": \"Re-evaluate PR after contributor addresses maintainer feedback.\",\n      \"evidence_url\": \"https://github.com/caddyserver/caddy/pull/7867\",\n      \"cited_facts\": {\n        \"is_draft\": false,\n        \"failing_ci\": false,\n        \"labels_cited\": [],\n        \"comment_count\": 3\n      }\n    }\n  ]\n}",
+      "status": "ok"
+    }
+  ],
+  "verified_count": 10,
+  "verifier_rejected_count": 0,
+  "verifier_rejections": []
+}
