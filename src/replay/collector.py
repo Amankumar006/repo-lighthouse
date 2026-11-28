@@ -149,12 +149,12 @@ def _fetch_item_batch(
                     }}
                     reviews(first: 50) {{
                       pageInfo {{ hasNextPage endCursor }}
-                      nodes {{ databaseId submittedAt state body authorAssociation author {{ login __typename }} }}
+                      nodes {{ id databaseId url submittedAt state body authorAssociation author {{ login __typename }} userContentEdits(last: 20) {{ totalCount pageInfo {{ hasNextPage hasPreviousPage endCursor }} nodes {{ createdAt editedAt deletedAt diff }} }} }}
                     }}
                     commits(last: 50) {{
                       nodes {{ commit {{ oid committedDate pushedDate }} }}
                     }}
-                    timelineItems(first: 100, itemTypes: [CLOSED_EVENT, REOPENED_EVENT, MERGED_EVENT, RENAMED_TITLE_EVENT, LABELED_EVENT, UNLABELED_EVENT, CONVERT_TO_DRAFT_EVENT, READY_FOR_REVIEW_EVENT, HEAD_REF_FORCE_PUSHED_EVENT, COMMENT_DELETED_EVENT]) {{
+                    timelineItems(first: 100, itemTypes: [CLOSED_EVENT, REOPENED_EVENT, MERGED_EVENT, RENAMED_TITLE_EVENT, LABELED_EVENT, UNLABELED_EVENT, CONVERT_TO_DRAFT_EVENT, READY_FOR_REVIEW_EVENT, HEAD_REF_FORCE_PUSHED_EVENT, COMMENT_DELETED_EVENT, REVIEW_DISMISSED_EVENT]) {{
                       pageInfo {{ hasNextPage endCursor }}
                       nodes {{
                         __typename
@@ -168,6 +168,7 @@ def _fetch_item_batch(
                         ... on ReadyForReviewEvent {{ createdAt }}
                         ... on HeadRefForcePushedEvent {{ createdAt beforeCommit {{ oid }} }}
                         ... on CommentDeletedEvent {{ createdAt }}
+                        ... on ReviewDismissedEvent {{ createdAt previousReviewState dismissalMessage review {{ id databaseId url }} actor {{ login __typename }} }}
                       }}
                     }}
                   }}
@@ -226,7 +227,7 @@ def _paginate_extra_timeline_if_needed(client: ReadOnlyGitHubClient, repo: str, 
     cursor = pi.get("endCursor")
     is_pr = node.get("__typename") == "PullRequest"
     types_str = (
-        "[CLOSED_EVENT, REOPENED_EVENT, MERGED_EVENT, RENAMED_TITLE_EVENT, LABELED_EVENT, UNLABELED_EVENT, CONVERT_TO_DRAFT_EVENT, READY_FOR_REVIEW_EVENT, HEAD_REF_FORCE_PUSHED_EVENT, COMMENT_DELETED_EVENT]"
+        "[CLOSED_EVENT, REOPENED_EVENT, MERGED_EVENT, RENAMED_TITLE_EVENT, LABELED_EVENT, UNLABELED_EVENT, CONVERT_TO_DRAFT_EVENT, READY_FOR_REVIEW_EVENT, HEAD_REF_FORCE_PUSHED_EVENT, COMMENT_DELETED_EVENT, REVIEW_DISMISSED_EVENT]"
         if is_pr
         else "[CLOSED_EVENT, REOPENED_EVENT, RENAMED_TITLE_EVENT, LABELED_EVENT, UNLABELED_EVENT, MARKED_AS_DUPLICATE_EVENT, COMMENT_DELETED_EVENT]"
     )
@@ -246,7 +247,7 @@ def _paginate_extra_timeline_if_needed(client: ReadOnlyGitHubClient, repo: str, 
                     ... on LabeledEvent {{ createdAt label {{ name }} actor {{ login __typename }} }}
                     ... on UnlabeledEvent {{ createdAt label {{ name }} actor {{ login __typename }} }}
                     ... on CommentDeletedEvent {{ createdAt }}
-                    {'... on MergedEvent { createdAt actor { login __typename } } ... on ConvertToDraftEvent { createdAt } ... on ReadyForReviewEvent { createdAt } ... on HeadRefForcePushedEvent { createdAt beforeCommit { oid } }' if is_pr else '... on MarkedAsDuplicateEvent { createdAt actor { login __typename } }'}
+                    {'... on MergedEvent { createdAt actor { login __typename } } ... on ConvertToDraftEvent { createdAt } ... on ReadyForReviewEvent { createdAt } ... on HeadRefForcePushedEvent { createdAt beforeCommit { oid } } ... on ReviewDismissedEvent { createdAt previousReviewState dismissalMessage review { id databaseId url } actor { login __typename } }' if is_pr else '... on MarkedAsDuplicateEvent { createdAt actor { login __typename } }'}
                   }}
                 }}
               }}
@@ -350,20 +351,25 @@ def _paginate_extra_comments_and_reviews(
         rv_conn = node.get("reviews") or {}
         rv_pi = rv_conn.get("pageInfo") or {}
         rv_cursor = rv_pi.get("endCursor") if rv_pi.get("hasNextPage") else None
+        rv_edits_frag = (
+            "id url userContentEdits(last: 20) { totalCount pageInfo { hasNextPage hasPreviousPage endCursor } nodes { createdAt editedAt deletedAt diff } }"
+            if include_edits
+            else ""
+        )
         while rv_cursor:
-            q = """
-            query($owner: String!, $name: String!, $num: Int!, $cursor: String) {
-              repository(owner: $owner, name: $name) {
-                issueOrPullRequest(number: $num) {
-                  ... on PullRequest {
-                    reviews(first: 50, after: $cursor) {
-                      pageInfo { hasNextPage endCursor }
-                      nodes { databaseId submittedAt state body authorAssociation author { login __typename } }
-                    }
-                  }
-                }
-              }
-            }
+            q = f"""
+            query($owner: String!, $name: String!, $num: Int!, $cursor: String) {{
+              repository(owner: $owner, name: $name) {{
+                issueOrPullRequest(number: $num) {{
+                  ... on PullRequest {{
+                    reviews(first: 50, after: $cursor) {{
+                      pageInfo {{ hasNextPage endCursor }}
+                      nodes {{ databaseId submittedAt state body authorAssociation author {{ login __typename }} {rv_edits_frag} }}
+                    }}
+                  }}
+                }}
+              }}
+            }}
             """
             res = client.graphql(q, {"owner": owner, "name": name, "num": number, "cursor": rv_cursor})
             extra = ((res.get("repository") or {}).get("issueOrPullRequest") or {}).get("reviews") or {}
@@ -638,7 +644,14 @@ def reconstruct_snapshot_at_t0(
         # 5. Comments & Reviews <= T0
         raw_comments = (node.get("comments") or {}).get("nodes", [])
         raw_reviews = (node.get("reviews") or {}).get("nodes", []) if is_pr else []
-        comments_t0, reviews_t0, thread_tainted = filter_comments_and_reviews_at_t0(raw_comments, raw_reviews, tl_nodes, t0)
+        comments_t0, reviews_t0, thread_tainted = filter_comments_and_reviews_at_t0(
+            raw_comments,
+            raw_reviews,
+            tl_nodes,
+            t0,
+            trusted_pre_t0_only=not was_modified_post_t0,
+            mutations_out=mutations_inverted,
+        )
         if thread_tainted:
             tainted_reasons.append("deleted_or_unrecoverable_comment")
 

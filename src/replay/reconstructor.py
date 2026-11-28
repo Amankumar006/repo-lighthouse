@@ -127,6 +127,11 @@ def invert_title_renames_at_t0(
     return title, inverted, False
 
 
+def _edit_ts_str(edit: Dict[str, Any]) -> Optional[str]:
+    """Return edit timestamp (`editedAt`, falling back to `createdAt`)."""
+    return edit.get("editedAt") or edit.get("createdAt")
+
+
 def recover_body_at_t0(
     current_body: str,
     created_at: str,
@@ -139,30 +144,83 @@ def recover_body_at_t0(
     `userContentEdits` nodes store full revision text sorted newest->oldest with `editedAt`.
     Returns (body_at_t0, mutations_inverted, is_tainted).
     """
-    if not edits:
-        return current_body or "", [], False
     if edits_truncated:
         return current_body or "", [], True
+    if not edits:
+        return current_body or "", [], False
 
-    # Any deleted edit or missing diff on edits created/edited near or after T0 taints recovery
+    # Any deleted edit or missing timestamp taints recovery
     for ed in edits:
-        if ed.get("deletedAt") is not None:
+        if ed.get("deletedAt") is not None or not _edit_ts_str(ed):
             return current_body or "", [], True
 
-    post_edits = [ed for ed in edits if ed.get("editedAt") and parse_ts(ed["editedAt"]) > t0]
+    post_edits = [ed for ed in edits if parse_ts(_edit_ts_str(ed)) > t0]
     if not post_edits:
         return current_body or "", [], False
 
-    pre_edits = [ed for ed in edits if ed.get("editedAt") and parse_ts(ed["editedAt"]) <= t0]
+    pre_edits = [ed for ed in edits if parse_ts(_edit_ts_str(ed)) <= t0]
     if not pre_edits:
         return current_body or "", [], True
 
-    # Pick the revision with the largest editedAt <= T0
-    latest_pre = max(pre_edits, key=lambda e: parse_ts(e["editedAt"]))
+    # Pick the revision with the largest edit timestamp <= T0
+    latest_pre = max(pre_edits, key=lambda e: parse_ts(_edit_ts_str(e)))
     if latest_pre.get("diff") is None:
         return current_body or "", [], True
 
     return latest_pre["diff"], ["reverted_post_t0_userContentEdits"], False
+
+
+def _recover_item_body_at_t0(
+    item: Dict[str, Any],
+    created_at: str,
+    t0: datetime.datetime,
+) -> Tuple[str, bool, bool]:
+    """Extract edit connection/list from comment or review and recover body at T0."""
+    edits_conn = item.get("userContentEdits")
+    if isinstance(edits_conn, dict):
+        edits = edits_conn.get("nodes") or []
+        pi = edits_conn.get("pageInfo") or {}
+        total_cnt = edits_conn.get("totalCount")
+        edits_truncated = bool(
+            pi.get("hasNextPage")
+            or pi.get("hasPreviousPage")
+            or (total_cnt is not None and int(total_cnt) > len(edits))
+        )
+    else:
+        edits = item.get("edits") or []
+        edits_truncated = False
+
+    body = item.get("body") or ""
+    if not edits and not edits_truncated:
+        return body, False, False
+
+    recovered, muts, tainted = recover_body_at_t0(body, created_at, edits, edits_truncated, t0)
+    return recovered, bool(muts), tainted
+
+
+def _dismissal_has_identifiers(ev: Dict[str, Any]) -> bool:
+    """Return True if a ReviewDismissedEvent carries identifying fields for its review."""
+    ev_rev = ev.get("review")
+    if not isinstance(ev_rev, dict):
+        return False
+    return any(ev_rev.get(k) is not None for k in ("id", "databaseId", "url"))
+
+
+def _dismissal_matches_review(ev: Dict[str, Any], rv: Dict[str, Any]) -> bool:
+    """Match a ReviewDismissedEvent against a PullRequestReview node."""
+    ev_rev = ev.get("review")
+    if not isinstance(ev_rev, dict):
+        return False
+    for key in ("id", "databaseId", "url"):
+        ev_val = ev_rev.get(key)
+        rv_val = rv.get(key)
+        if ev_val is not None and rv_val is not None and ev_val == rv_val:
+            return True
+    ev_url = ev_rev.get("url")
+    rv_dbid = rv.get("databaseId")
+    if isinstance(ev_url, str) and rv_dbid is not None and ev_url.endswith(f"#pullrequestreview-{rv_dbid}"):
+        return True
+    return False
 
 
 def replay_labels_at_t0(
@@ -203,15 +261,21 @@ def replay_labels_at_t0(
     return sorted(active), [f"replayed_{len(post_label_events)}_post_t0_label_events"], False
 
 
+_RESTORABLE_REVIEW_STATES = {"APPROVED", "CHANGES_REQUESTED", "COMMENTED"}
+
+
 def filter_comments_and_reviews_at_t0(
     comments: List[Dict[str, Any]],
     reviews: List[Dict[str, Any]],
     timeline_events: List[Dict[str, Any]],
     t0: datetime.datetime,
+    *,
+    trusted_pre_t0_only: bool = False,
+    mutations_out: Optional[List[str]] = None,
 ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], bool]:
     """
-    Filter issue comments and PR reviews strictly <= T0, checking for deleted comments
-    or post-T0 edited pre-T0 comments.
+    Filter issue comments and PR reviews strictly <= T0, checking for deleted comments,
+    post-T0 edited comments/reviews, and post-T0 PR review dismissals.
     """
     # Check deleted comment events occurring post-T0 (or without createdAt timestamp)
     for ev in timeline_events:
@@ -220,23 +284,23 @@ def filter_comments_and_reviews_at_t0(
             if not ca or parse_ts(ca) > t0:
                 return [], [], True
 
+    dismissal_events = [
+        ev for ev in timeline_events if ev.get("__typename") == "ReviewDismissedEvent"
+    ]
+    for ev in dismissal_events:
+        if not ev.get("createdAt"):
+            return [], [], True
+
     valid_comments: List[Dict[str, Any]] = []
     for cm in comments:
         ca = cm.get("createdAt") or cm.get("created_at")
         if not ca or parse_ts(ca) > t0:
             continue
-        edits_conn = cm.get("userContentEdits")
-        if isinstance(edits_conn, dict):
-            edits = edits_conn.get("nodes", [])
-            edits_truncated = bool((edits_conn.get("pageInfo") or {}).get("hasNextPage"))
-        else:
-            edits = cm.get("edits", [])
-            edits_truncated = False
-        body = cm.get("body") or ""
-        if edits or edits_truncated:
-            body, _, tainted = recover_body_at_t0(body, ca, edits, edits_truncated, t0)
-            if tainted:
-                return [], [], True
+        body, was_reverted, tainted = _recover_item_body_at_t0(cm, ca, t0)
+        if tainted:
+            return [], [], True
+        if was_reverted and mutations_out is not None:
+            mutations_out.append("reverted_post_t0_comment_edit")
         author_obj = cm.get("author") if isinstance(cm.get("author"), dict) else {"login": cm.get("author")}
         valid_comments.append({
             "id": cm.get("databaseId") or cm.get("id"),
@@ -247,12 +311,75 @@ def filter_comments_and_reviews_at_t0(
             "body": body,
         })
 
-    valid_reviews: List[Dict[str, Any]] = []
+    pre_reviews: List[Tuple[Dict[str, Any], str]] = []
+    post_reviews: List[Dict[str, Any]] = []
     for rv in reviews:
         sa = rv.get("submittedAt") or rv.get("submitted_at")
         state = rv.get("state")
-        if not sa or state == "PENDING" or parse_ts(sa) > t0:
+        if not sa or state == "PENDING":
             continue
+        if parse_ts(sa) > t0:
+            post_reviews.append(rv)
+            continue
+        pre_reviews.append((rv, sa))
+
+    has_post_t0_reviews = bool(post_reviews)
+    idless_dismissals = [ev for ev in dismissal_events if not _dismissal_has_identifiers(ev)]
+    unmatched_dismissed_pre = [
+        rv for rv, _ in pre_reviews
+        if rv.get("state") == "DISMISSED"
+        and not any(_dismissal_matches_review(ev, rv) for ev in dismissal_events)
+    ]
+    used_idless = False
+    if (
+        len(unmatched_dismissed_pre) == 1
+        and len(idless_dismissals) == 1
+        and not has_post_t0_reviews
+        and not trusted_pre_t0_only
+    ):
+        used_idless = True
+
+    # Any post-T0 dismissal that cannot be attributed to a known pre-T0 or post-T0 review taints
+    for ev in dismissal_events:
+        if parse_ts(ev["createdAt"]) > t0:
+            matches_known = any(_dismissal_matches_review(ev, rv) for rv, _ in pre_reviews) or any(
+                _dismissal_matches_review(ev, rv) for rv in post_reviews
+            )
+            if not matches_known and not (used_idless and ev in idless_dismissals):
+                return [], [], True
+
+    valid_reviews: List[Dict[str, Any]] = []
+    for rv, sa in pre_reviews:
+        body, was_reverted, tainted = _recover_item_body_at_t0(rv, sa, t0)
+        if tainted:
+            return [], [], True
+        if was_reverted and mutations_out is not None:
+            mutations_out.append("reverted_post_t0_review_edit")
+
+        state = rv.get("state")
+        matched_dismissals = sorted(
+            [ev for ev in dismissal_events if _dismissal_matches_review(ev, rv)],
+            key=lambda ev: parse_ts(ev["createdAt"]),
+        )
+        if not matched_dismissals and state == "DISMISSED" and used_idless and rv in unmatched_dismissed_pre:
+            matched_dismissals = idless_dismissals
+
+        if matched_dismissals:
+            pre_dis = [ev for ev in matched_dismissals if parse_ts(ev["createdAt"]) <= t0]
+            post_dis = [ev for ev in matched_dismissals if parse_ts(ev["createdAt"]) > t0]
+            if pre_dis:
+                state = "DISMISSED"
+            else:
+                prev_state = post_dis[0].get("previousReviewState")
+                if prev_state in _RESTORABLE_REVIEW_STATES:
+                    state = prev_state
+                    if mutations_out is not None:
+                        mutations_out.append("inverted_post_t0_ReviewDismissedEvent")
+                else:
+                    return [], [], True
+        elif state == "DISMISSED" and not trusted_pre_t0_only:
+            return [], [], True
+
         author_obj = rv.get("author") if isinstance(rv.get("author"), dict) else {"login": rv.get("author")}
         valid_reviews.append({
             "id": rv.get("databaseId") or rv.get("id"),
@@ -261,7 +388,7 @@ def filter_comments_and_reviews_at_t0(
             "author_association": rv.get("authorAssociation") or rv.get("author_association"),
             "submitted_at": sa,
             "state": state,
-            "body": rv.get("body") or "",
+            "body": body,
         })
 
     return valid_comments, valid_reviews, False

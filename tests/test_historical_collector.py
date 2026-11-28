@@ -264,3 +264,386 @@ def test_pr_check_runs_filter_post_t0_close_hooks_and_censor_in_progress():
 
     _, tainted_404 = _fetch_pr_checks_at_t0(c, "o/r", "deleted_sha", T0, is_live_post_t0=True, check_cache=cache)
     assert tainted_404
+
+
+def test_graphql_firewall_blocks_bypasses_and_allows_string_literals():
+    from replay.github_client import ReadOnlyGitHubClient, ReadOnlyViolationError
+
+    c = ReadOnlyGitHubClient(token="dummy")
+    called = []
+
+    def fail_if_http(*args, **kwargs):
+        called.append(args)
+        raise AssertionError("_http_request must not be called for blocked GraphQL")
+
+    c._http_request = fail_if_http
+
+    blocked_queries = [
+        "mutation { addComment(input:{}) { clientMutationId } }",
+        "Mutation { addComment(input:{}) { clientMutationId } }",
+        "# comment\n  mutation { addComment(input:{}) { clientMutationId } }",
+        "\ufeffmutation { addComment(input:{}) { clientMutationId } }",
+        ",mutation { addComment(input:{}) { clientMutationId } }",
+        "query Q { viewer { login } } mutation M { addComment(input:{}) { clientMutationId } }",
+        "query Q { viewer { login } }, mutation M { addComment(input:{}) { clientMutationId } }",
+        "query Q { viewer { login } }\n  mutation M { addComment(input:{}) { clientMutationId } }",
+        "{ viewer { login } } mutation { x }",
+        "query Q($f: Filter = {a: 1}) { viewer { login } } mutation M { x }",
+        "fragment F on Query { id } mutation M { x }",
+        "subscription { viewer { login } }",
+        "Subscription { viewer { login } }",
+        "query Q { viewer { login } } subscription S { viewer { login } }",
+        'query { search(query: "foo \\\\") { a } } mutation { x }',
+        None,
+        123,
+        ["mutation { x }"],
+    ]
+    for bad in blocked_queries:
+        with pytest.raises(ReadOnlyViolationError):
+            c.graphql(bad)
+    assert called == []
+
+    def ok_http(url, method, data, label, allow_404):
+        called.append((url, method))
+        return {"body": '{"data": {"ok": true}}', "link": ""}
+
+    c._http_request = ok_http
+    safe_queries = [
+        'query { search(query: "mutation subscription") { issueCount } }',
+        'query { search(query: """\nmutation {\n  deleteIssue\n}\n""") { issueCount } }',
+        'query { search(query: "say \\"mutation\\" please") { issueCount } }',
+        'query { search(query: """keep \\""" mutation""") { issueCount } }',
+        "{ viewer { login } }",
+        'query ($mutation: String = "mutation") { viewer { login } }',
+    ]
+    for q in safe_queries:
+        assert c.graphql(q) == {"ok": True}
+    assert len(called) == len(safe_queries)
+
+
+def test_rest_firewall_blocks_lowercase_verbs_and_external_hosts(monkeypatch):
+    import urllib.request
+    from replay.github_client import ReadOnlyGitHubClient, ReadOnlyViolationError
+
+    c = ReadOnlyGitHubClient(token="secret-token")
+
+    def fail_urlopen(*args, **kwargs):
+        raise AssertionError("urlopen must not be called for blocked URLs or verbs")
+
+    monkeypatch.setattr(urllib.request, "urlopen", fail_urlopen)
+
+    for bad_ep in (
+        "post repos/o/r/issues",
+        "Patch /repos/o/r",
+        "pUt repos/o/r",
+        "delete repos/o/r",
+        "POST\trepos/o/r",
+        "GET POST repos/o/r",
+        "https://evil.com/repos/o/r",
+        "https://api.github.com.evil.com/repos/o/r",
+        "https://api.github.com@evil.com/repos/o/r",
+        "http://api.github.com/repos/o/r",
+        "file:///etc/passwd",
+        123,
+    ):
+        with pytest.raises(ReadOnlyViolationError):
+            c.get_rest(bad_ep)
+
+    with pytest.raises(ReadOnlyViolationError):
+        c._http_request("https://evil.com/graphql", "POST", b"{}", "gql", False)
+    with pytest.raises(ReadOnlyViolationError):
+        c._http_request("https://api.github.com/repos/o/r/graphql", "POST", b"{}", "gql", False)
+
+    # Pagination Link pointing to external host must be blocked before fetching page 2
+    seen_urls = []
+
+    class FakeResp:
+        def __init__(self, body_str, link_str=""):
+            self._body = body_str.encode("utf-8")
+            self.headers = {"Link": link_str}
+
+        def read(self):
+            return self._body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    def fake_urlopen_ext_link(req, timeout=30):
+        seen_urls.append(req.full_url)
+        assert req.get_header("Authorization") == "Bearer secret-token"
+        return FakeResp('[{"id": 1}]', '<https://evil.com/page2>; rel="next"')
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen_ext_link)
+    with pytest.raises(ReadOnlyViolationError):
+        c.get_rest("repos/o/r/issues", paginate=True)
+    assert seen_urls == ["https://api.github.com/repos/o/r/issues"]
+
+    # Valid same-host requests and pagination succeed
+    pages_iter = iter([
+        FakeResp('[{"id": 1}]', '<https://api.github.com/repos/o/r/issues?page=2>; rel="next"'),
+        FakeResp('[{"id": 2}]', ""),
+    ])
+    monkeypatch.setattr(urllib.request, "urlopen", lambda req, timeout=30: next(pages_iter))
+    assert c.get_rest("get repos/o/r/issues", paginate=True) == [{"id": 1}, {"id": 2}]
+
+
+def test_pr_review_edits_and_dismissal_anti_leakage():
+    from replay.collector import reconstruct_snapshot_at_t0
+
+    # 1. Post-T0 review edit recovery using userContentEdits (both createdAt-only and editedAt)
+    reviews_edited = [
+        {
+            "id": "PRR_1",
+            "databaseId": 101,
+            "url": "https://github.com/o/r/pull/7#pullrequestreview-101",
+            "submittedAt": "2026-05-10T10:00:00Z",
+            "state": "COMMENTED",
+            "body": "Post-T0 edited review body",
+            "authorAssociation": "MEMBER",
+            "author": {"login": "maint1", "__typename": "User"},
+            "userContentEdits": {
+                "totalCount": 2,
+                "nodes": [
+                    {"createdAt": "2026-05-20T10:00:00Z", "diff": "Post-T0 edited review body", "deletedAt": None},
+                    {"createdAt": "2026-05-10T10:00:00Z", "diff": "Original T0 review body", "deletedAt": None},
+                ],
+            },
+        }
+    ]
+    _, rvs, tainted = filter_comments_and_reviews_at_t0([], reviews_edited, [], T0)
+    assert not tainted
+    assert len(rvs) == 1
+    assert rvs[0]["body"] == "Original T0 review body"
+
+    # 2. Deleted review edit or truncated review edits -> tainted
+    reviews_deleted_edit = [
+        {
+            "databaseId": 102,
+            "submittedAt": "2026-05-10T10:00:00Z",
+            "state": "APPROVED",
+            "body": "Redacted",
+            "author": {"login": "maint1", "__typename": "User"},
+            "userContentEdits": {
+                "totalCount": 2,
+                "nodes": [
+                    {"createdAt": "2026-05-20T10:00:00Z", "diff": None, "deletedAt": "2026-05-21T00:00:00Z"},
+                    {"createdAt": "2026-05-10T10:00:00Z", "diff": "Original", "deletedAt": None},
+                ],
+            },
+        }
+    ]
+    _, _, tainted_del = filter_comments_and_reviews_at_t0([], reviews_deleted_edit, [], T0)
+    assert tainted_del
+
+    reviews_truncated = [
+        {
+            "databaseId": 103,
+            "submittedAt": "2026-05-10T10:00:00Z",
+            "state": "APPROVED",
+            "body": "Current",
+            "author": {"login": "maint1", "__typename": "User"},
+            "userContentEdits": {"totalCount": 25, "nodes": []},
+        }
+    ]
+    _, _, tainted_trunc = filter_comments_and_reviews_at_t0([], reviews_truncated, [], T0)
+    assert tainted_trunc
+
+    # 3. Post-T0 ReviewDismissedEvent restores non-dismissed state into recent_thread_at_t0
+    reviews_dismissed = [
+        {
+            "id": "PRR_200",
+            "databaseId": 200,
+            "url": "https://github.com/o/r/pull/7#pullrequestreview-200",
+            "submittedAt": "2026-05-12T10:00:00Z",
+            "state": "DISMISSED",
+            "body": "LGTM",
+            "authorAssociation": "MEMBER",
+            "author": {"login": "maint1", "__typename": "User"},
+        }
+    ]
+    tl_post_dismiss = [
+        {
+            "__typename": "ReviewDismissedEvent",
+            "createdAt": "2026-05-20T00:00:00Z",
+            "previousReviewState": "APPROVED",
+            "dismissalMessage": "Stale after push",
+            "review": {"id": "PRR_200", "databaseId": 200, "url": "https://github.com/o/r/pull/7#pullrequestreview-200"},
+        }
+    ]
+    muts = []
+    _, rvs_restored, tainted_restored = filter_comments_and_reviews_at_t0([], reviews_dismissed, tl_post_dismiss, T0, mutations_out=muts)
+    assert not tainted_restored
+    assert rvs_restored[0]["state"] == "APPROVED"
+    assert "inverted_post_t0_ReviewDismissedEvent" in muts
+
+    # 4. DISMISSED without <= T0 dismissal event and without recoverable previousReviewState -> tainted
+    _, _, tainted_no_ev = filter_comments_and_reviews_at_t0([], reviews_dismissed, [], T0)
+    assert tainted_no_ev
+    _, _, tainted_no_prev = filter_comments_and_reviews_at_t0(
+        [],
+        reviews_dismissed,
+        [{"__typename": "ReviewDismissedEvent", "createdAt": "2026-05-20T00:00:00Z", "review": {"databaseId": 200}}],
+        T0,
+    )
+    assert tainted_no_prev
+
+    # 5. Pre-T0 dismissal stays DISMISSED cleanly
+    tl_pre_dismiss = [
+        {
+            "__typename": "ReviewDismissedEvent",
+            "createdAt": "2026-05-13T00:00:00Z",
+            "previousReviewState": "CHANGES_REQUESTED",
+            "review": {"databaseId": 200},
+        }
+    ]
+    _, rvs_pre, tainted_pre = filter_comments_and_reviews_at_t0([], reviews_dismissed, tl_pre_dismiss, T0)
+    assert not tainted_pre
+    assert rvs_pre[0]["state"] == "DISMISSED"
+
+    # 6. Post-T0 review submitted & dismissed > T0 does not taint pre-T0 PR
+    reviews_with_post = [
+        {"databaseId": 201, "submittedAt": "2026-05-12T10:00:00Z", "state": "APPROVED", "body": "ok", "author": {"login": "maint1"}},
+        {"databaseId": 202, "submittedAt": "2026-05-18T10:00:00Z", "state": "DISMISSED", "body": "later", "author": {"login": "maint1"}},
+    ]
+    tl_post_only = [{"__typename": "ReviewDismissedEvent", "createdAt": "2026-05-20T00:00:00Z", "review": {"databaseId": 202}}]
+    _, rvs_clean, tainted_post_only = filter_comments_and_reviews_at_t0([], reviews_with_post, tl_post_only, T0)
+    assert not tainted_post_only
+    assert len(rvs_clean) == 1 and rvs_clean[0]["id"] == 201
+
+    # 7. End-to-end reconstruct_snapshot_at_t0 check: verifies GraphQL query fields,
+    #    backward-compatibility on untouched pre-T0 PRs, and zero DISMISSED leak in digest
+    class MockCollectorClient:
+        def __init__(self):
+            self.api_calls = 0
+            self.graphql_queries = []
+
+        def get_rest(self, ep, paginate=False):
+            self.api_calls += 1
+            if ep == "repos/o/r":
+                return {"default_branch": "main", "license": {"spdx_id": "MIT"}}
+            if ep.startswith("repos/o/r/commits?"):
+                return [{"sha": "head0", "commit": {"committer": {"date": "2026-05-10T00:00:00Z"}, "message": "init"}}]
+            if ep.startswith("repos/o/r/releases"):
+                return []
+            return None
+
+        def graphql(self, q, variables=None):
+            self.api_calls += 1
+            self.graphql_queries.append(q)
+            if "search(query:" in q:
+                if "is:open" in (variables or {}).get("q", ""):
+                    return {
+                        "search": {
+                            "issueCount": 2,
+                            "pageInfo": {"hasNextPage": False},
+                            "nodes": [
+                                {"__typename": "PullRequest", "number": 10, "createdAt": "2026-05-01T00:00:00Z", "updatedAt": "2026-05-20T00:00:00Z"},
+                                {"__typename": "PullRequest", "number": 11, "createdAt": "2026-05-01T00:00:00Z", "updatedAt": "2026-05-10T00:00:00Z"},
+                            ],
+                        }
+                    }
+                return {"search": {"issueCount": 0, "pageInfo": {"hasNextPage": False}, "nodes": []}}
+            if "item_10:" in q:
+                assert "REVIEW_DISMISSED_EVENT" in q
+                assert "userContentEdits(last: 20)" in q
+                return {
+                    "repository": {
+                        "item_10": {
+                            "__typename": "PullRequest",
+                            "number": 10,
+                            "title": "PR 10",
+                            "body": "Body",
+                            "state": "OPEN",
+                            "isDraft": False,
+                            "createdAt": "2026-05-01T00:00:00Z",
+                            "updatedAt": "2026-05-20T00:00:00Z",
+                            "url": "https://github.com/o/r/pull/10",
+                            "headRefOid": "sha10",
+                            "author": {"login": "c1", "__typename": "User"},
+                            "authorAssociation": "CONTRIBUTOR",
+                            "labels": {"nodes": []},
+                            "userContentEdits": {"pageInfo": {"hasNextPage": False}, "nodes": []},
+                            "comments": {"pageInfo": {"hasNextPage": False}, "nodes": []},
+                            "reviews": {
+                                "pageInfo": {"hasNextPage": False},
+                                "nodes": [
+                                    {
+                                        "id": "PRR_10",
+                                        "databaseId": 1001,
+                                        "url": "https://github.com/o/r/pull/10#pullrequestreview-1001",
+                                        "submittedAt": "2026-05-10T00:00:00Z",
+                                        "state": "DISMISSED",
+                                        "body": "Edited after T0",
+                                        "authorAssociation": "MEMBER",
+                                        "author": {"login": "m1", "__typename": "User"},
+                                        "userContentEdits": {
+                                            "totalCount": 2,
+                                            "nodes": [
+                                                {"createdAt": "2026-05-20T00:00:00Z", "diff": "Edited after T0", "deletedAt": None},
+                                                {"createdAt": "2026-05-10T00:00:00Z", "diff": "Clean T0 review", "deletedAt": None},
+                                            ],
+                                        },
+                                    }
+                                ],
+                            },
+                            "commits": {"nodes": [{"commit": {"oid": "sha10", "committedDate": "2026-05-01T00:00:00Z", "pushedDate": "2026-05-01T00:00:00Z"}}]},
+                            "timelineItems": {
+                                "pageInfo": {"hasNextPage": False},
+                                "nodes": [
+                                    {
+                                        "__typename": "ReviewDismissedEvent",
+                                        "createdAt": "2026-05-20T00:00:00Z",
+                                        "previousReviewState": "CHANGES_REQUESTED",
+                                        "review": {"id": "PRR_10", "databaseId": 1001},
+                                    }
+                                ],
+                            },
+                        }
+                    }
+                }
+            if "item_11:" in q:
+                # Backward-compatible legacy/untouched PR lacking userContentEdits & timelineItems
+                return {
+                    "repository": {
+                        "item_11": {
+                            "__typename": "PullRequest",
+                            "number": 11,
+                            "title": "PR 11",
+                            "body": "Untouched",
+                            "state": "OPEN",
+                            "isDraft": False,
+                            "createdAt": "2026-05-01T00:00:00Z",
+                            "updatedAt": "2026-05-10T00:00:00Z",
+                            "url": "https://github.com/o/r/pull/11",
+                            "headRefOid": "sha11",
+                            "author": {"login": "c2", "__typename": "User"},
+                            "authorAssociation": "CONTRIBUTOR",
+                            "labels": {"nodes": []},
+                            "comments": {"pageInfo": {"hasNextPage": False}, "nodes": []},
+                            "reviews": {
+                                "pageInfo": {"hasNextPage": False},
+                                "nodes": [
+                                    {
+                                        "databaseId": 1101,
+                                        "submittedAt": "2026-05-05T00:00:00Z",
+                                        "state": "DISMISSED",
+                                        "body": "Pre-T0 dismissed",
+                                        "authorAssociation": "MEMBER",
+                                        "author": {"login": "m1", "__typename": "User"},
+                                    }
+                                ],
+                            },
+                        }
+                    }
+                }
+            return {}
+
+    snap = reconstruct_snapshot_at_t0(MockCollectorClient(), "o/r", "2026-05-15T00:00:00Z", fetch_checks=False)
+    assert snap["snapshot_metadata"]["reconstruction_manifest"]["tainted_excluded_count"] == 0
+    digest_by_num = {d["number"]: d for d in snap["shared_input_digest"]}
+    assert digest_by_num[10]["recent_thread_at_t0"][0]["kind"] == "review:CHANGES_REQUESTED"
+    assert digest_by_num[10]["recent_thread_at_t0"][0]["body"] == "Clean T0 review"
+    assert digest_by_num[11]["recent_thread_at_t0"][0]["kind"] == "review:DISMISSED"
