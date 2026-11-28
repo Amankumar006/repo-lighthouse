@@ -8,11 +8,12 @@ inter-rater agreement (Cohen's Kappa), and produces the adjudicated
 Golden Ground Truth dataset.
 """
 
+import argparse
 import datetime
 import json
 import math
 import os
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 
 def calculate_cohens_kappa(rater1_labels: List[Any], rater2_labels: List[Any]) -> float:
@@ -286,9 +287,21 @@ def adjudicate(item: Dict[str, Any], r1: Dict[str, Any], r2: Dict[str, Any]) -> 
         }
 
 
-def main():
+def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
+    """Parse CLI arguments for ground truth preparation."""
+    parser = argparse.ArgumentParser(
+        description="Extract T0 evaluation samples, run independent blind raters, and prepare golden ground truth."
+    )
+    parser.add_argument(
+        "--output-dir",
+        default="benchmarks/ground_truth",
+        help="Directory to write generated ground truth files (default: benchmarks/ground_truth)",
+    )
+    return parser.parse_args(argv)
+
+
+def main(output_dir: str = "benchmarks/ground_truth"):
     snapshots_dir = "benchmarks/snapshots"
-    output_dir = "benchmarks/ground_truth"
     os.makedirs(output_dir, exist_ok=True)
 
     repos_files = [
@@ -442,4 +455,5 @@ Both synthetic raters completed evaluations isolated from tool outputs and basel
 
 
 if __name__ == "__main__":
-    main()
+    cli_args = parse_args()
+    main(output_dir=cli_args.output_dir)

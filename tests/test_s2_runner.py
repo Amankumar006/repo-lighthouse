@@ -1,6 +1,9 @@
 """Unit tests for S2 RepoKeeper Runner and MockGitHubClient."""
 
+import hashlib
+import json
 import os
+import subprocess
 import sys
 import pytest
 from freezegun import freeze_time
@@ -9,6 +12,7 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "src"))
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "scripts"))
 
+import s2_repokeeper_runner
 from s2_repokeeper_runner import (
     MockGitHubClient,
     ReadOnlyViolationError,
@@ -114,3 +118,124 @@ def test_snapshot_checksum_verification():
     real_snapshot = os.path.join(PROJECT_ROOT, "benchmarks", "snapshots", "delgan_loguru_t0.json")
     if os.path.isfile(real_snapshot):
         assert verify_snapshot_checksum(real_snapshot) is True
+
+
+def _write_signed_snapshot(tmp_path, snapshot_data, filename="sample_t0.json"):
+    """Write a snapshot JSON and matching checksums.sha256 entry in tmp_path."""
+    snap_path = tmp_path / filename
+    payload = json.dumps(snapshot_data).encode("utf-8")
+    snap_path.write_bytes(payload)
+    digest = hashlib.sha256(payload).hexdigest()
+    (tmp_path / "checksums.sha256").write_text(f"{digest}  {filename}\n")
+    return snap_path
+
+
+def test_verify_snapshot_checksum_fail_closed(tmp_path, sample_snapshot_data):
+    """Verify verify_snapshot_checksum fails closed on missing files, missing manifest, unlisted names, or bad hashes."""
+    assert verify_snapshot_checksum(str(tmp_path / "nonexistent.json")) is False
+
+    snap_path = tmp_path / "unlisted_t0.json"
+    payload = json.dumps(sample_snapshot_data).encode("utf-8")
+    snap_path.write_bytes(payload)
+
+    # Missing checksums.sha256 -> False
+    assert verify_snapshot_checksum(str(snap_path)) is False
+
+    # checksums.sha256 exists, but snapshot filename is unlisted -> False
+    digest = hashlib.sha256(payload).hexdigest()
+    checksum_file = tmp_path / "checksums.sha256"
+    checksum_file.write_text(f"{digest}  other_snapshot_t0.json\n")
+    assert verify_snapshot_checksum(str(snap_path)) is False
+
+    # Mismatched digest -> False
+    checksum_file.write_text(f"{'0' * 64}  unlisted_t0.json\n")
+    assert verify_snapshot_checksum(str(snap_path)) is False
+
+    # Exact matching digest -> True
+    checksum_file.write_text(f"{digest}  unlisted_t0.json\n")
+    assert verify_snapshot_checksum(str(snap_path)) is True
+
+
+def test_cli_unverified_snapshot_exits_nonzero(tmp_path, sample_snapshot_data):
+    """Verify CLI main() exits non-zero when checksums.sha256 is absent or missing the file."""
+    snap_path = tmp_path / "unsigned_t0.json"
+    snap_path.write_text(json.dumps(sample_snapshot_data))
+
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+    proc = subprocess.run(
+        [sys.executable, "-B", os.path.join(PROJECT_ROOT, "scripts", "s2_repokeeper_runner.py"), str(snap_path)],
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+    assert proc.returncode == 1
+    assert "SHA-256 verification failed" in proc.stderr
+
+
+def test_cli_dry_run_verify_executes_patrol(tmp_path, sample_snapshot_data):
+    """Verify --dry-run-verify runs S2 patrol routines, checks 0 mutations, and writes no output file."""
+    snap_path = _write_signed_snapshot(tmp_path, sample_snapshot_data)
+    unused_out = tmp_path / "should_not_exist.json"
+
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            os.path.join(PROJECT_ROOT, "scripts", "s2_repokeeper_runner.py"),
+            str(snap_path),
+            "--dry-run-verify",
+            "--output",
+            str(unused_out),
+        ],
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+    assert proc.returncode == 0
+    assert "Gate G1 Verification: PASS (0 mutations attempted" in proc.stdout
+    assert "patrol evaluated 3 items, 2 candidates" in proc.stdout
+    assert not unused_out.exists()
+
+    real_snapshot = os.path.join(PROJECT_ROOT, "benchmarks", "snapshots", "delgan_loguru_t0.json")
+    if os.path.isfile(real_snapshot):
+        real_proc = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                os.path.join(PROJECT_ROOT, "scripts", "s2_repokeeper_runner.py"),
+                real_snapshot,
+                "--dry-run-verify",
+            ],
+            capture_output=True,
+            text=True,
+            env=env,
+        )
+        assert real_proc.returncode == 0
+        assert "Gate G1 Verification: PASS (0 mutations attempted" in real_proc.stdout
+
+
+def test_dry_run_verify_fails_when_patrol_attempts_mutation(tmp_path, sample_snapshot_data, monkeypatch):
+    """Verify --dry-run-verify fails non-zero if patrol attempts a mutation (even if swallowed)."""
+    snap_path = _write_signed_snapshot(tmp_path, sample_snapshot_data)
+
+    def mutating_scan(gh_client, owner, repo, stale_days=14):
+        gh_client.create_issue_comment(owner, repo, 101, "Unauthorized comment")
+        return []
+
+    monkeypatch.setattr(s2_repokeeper_runner, "scan_stale_issues", mutating_scan)
+    with pytest.raises(SystemExit) as exc:
+        s2_repokeeper_runner.main([str(snap_path), "--dry-run-verify"])
+    assert exc.value.code == 1
+
+    def swallowed_mutating_scan(gh_client, owner, repo, stale_days=14):
+        try:
+            gh_client.create_issue_comment(owner, repo, 101, "Unauthorized comment")
+        except ReadOnlyViolationError:
+            pass
+        return []
+
+    monkeypatch.setattr(s2_repokeeper_runner, "scan_stale_issues", swallowed_mutating_scan)
+    with pytest.raises(SystemExit) as exc_swallowed:
+        s2_repokeeper_runner.main([str(snap_path), "--dry-run-verify"])
+    assert exc_swallowed.value.code == 1

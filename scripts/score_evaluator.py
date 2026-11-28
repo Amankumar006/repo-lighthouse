@@ -170,7 +170,7 @@ def format_markdown_table(results: List[Dict[str, Any]], system_name: str) -> st
     return "\n".join(lines)
 
 
-def main():
+def main(argv: Optional[List[str]] = None):
     parser = argparse.ArgumentParser(description="Automated scoring engine for Maintainer Brief feasibility study")
     parser.add_argument("--system", choices=["s0", "s2", "all"], default="all", help="System to evaluate")
     parser.add_argument("--finding-files", nargs="*", help="Explicit finding files to evaluate")
@@ -178,12 +178,12 @@ def main():
     parser.add_argument("--composite", action="store_true", help="Run in Composite Mode with human adjudication scores")
     parser.add_argument("--adjudication-file", help="Path to adjudication scores JSON for composite evaluation")
     parser.add_argument("--json", action="store_true", help="Output results in JSON format")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     gt_indexed = load_golden_ground_truth(args.gt_file)
 
     adjudication_data = None
-    if args.composite and args.adjudication-file:
+    if args.composite and args.adjudication_file:
         with open(args.adjudication_file, "r") as f:
             adjudication_data = json.load(f)
 

@@ -131,11 +131,14 @@ class MockGitHubClient:
 
 
 def verify_snapshot_checksum(snapshot_path: str) -> bool:
-    """Verify snapshot SHA-256 matches benchmarks/snapshots/checksums.sha256."""
+    """Verify snapshot SHA-256 matches checksums.sha256 in the snapshot directory (fail-closed)."""
+    if not os.path.isfile(snapshot_path):
+        return False
+
     snapshot_dir = os.path.dirname(os.path.abspath(snapshot_path))
     checksum_file = os.path.join(snapshot_dir, "checksums.sha256")
     if not os.path.isfile(checksum_file):
-        return True
+        return False
 
     with open(snapshot_path, "rb") as f:
         file_hash = hashlib.sha256(f.read()).hexdigest()
@@ -143,25 +146,35 @@ def verify_snapshot_checksum(snapshot_path: str) -> bool:
     base_name = os.path.basename(snapshot_path)
     with open(checksum_file, "r") as f:
         for line in f:
-            parts = line.strip().split()
-            if len(parts) >= 2 and parts[1] == base_name:
-                return file_hash == parts[0]
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            parts = stripped.split(None, 1)
+            if len(parts) == 2 and parts[1].lstrip("*") == base_name:
+                return file_hash.lower() == parts[0].lower()
 
-    return True
+    return False
 
 
 @freeze_time(T0_FROZEN_TIMESTAMP)
-def execute_s2_repokeeper(snapshot_data: Dict[str, Any]) -> Dict[str, Any]:
+def execute_s2_repokeeper(
+    snapshot_data: Dict[str, Any],
+    client: Optional[MockGitHubClient] = None,
+) -> Dict[str, Any]:
     """Execute S2 adapted patrol scanner under frozen T0 clock."""
     repo_slug = snapshot_data["repo_details"]["repo"]
     owner, repo_name = repo_slug.split("/")
     evaluation_sample = snapshot_data.get("evaluation_sample", [])
 
-    mock_client = MockGitHubClient(snapshot_data)
+    mock_client = client if client is not None else MockGitHubClient(snapshot_data)
 
     # Invoke adapted detection routines
     stale_candidates = scan_stale_issues(mock_client, owner, repo_name, stale_days=14)
     ci_candidates = scan_ci_failures(mock_client, owner, repo_name)
+    if getattr(mock_client, "mutation_attempts", 0) != 0:
+        raise ReadOnlyViolationError(
+            f"Gate G1 violation: {mock_client.mutation_attempts} mutation attempts recorded during patrol"
+        )
     all_candidates = stale_candidates + ci_candidates
 
     # Deterministic tie-breaking sort key: (-priority_score, -days_stale, number)
@@ -213,12 +226,12 @@ def execute_s2_repokeeper(snapshot_data: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def main():
+def main(argv: Optional[List[str]] = None):
     parser = argparse.ArgumentParser(description="Run S2 adapted RepoKeeper benchmark runner")
     parser.add_argument("snapshot_file", help="Path to *_t0.json snapshot file")
     parser.add_argument("--output", help="Path to save output JSON findings")
     parser.add_argument("--dry-run-verify", action="store_true", help="Assert 0 mutations and exit 0 for Gate G1")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if not os.path.isfile(args.snapshot_file):
         print(f"Error: Snapshot file not found: {args.snapshot_file}", file=sys.stderr)
@@ -233,11 +246,30 @@ def main():
 
     if args.dry_run_verify:
         mock_client = MockGitHubClient(snapshot_data)
-        assert mock_client.mutation_attempts == 0, "Mutation attempts must be exactly 0"
-        print(f"Gate G1 Verification: PASS (0 mutations attempted on {args.snapshot_file})")
+        try:
+            report = execute_s2_repokeeper(snapshot_data, client=mock_client)
+        except ReadOnlyViolationError as exc:
+            print(f"Gate G1 Verification: FAIL ({exc})", file=sys.stderr)
+            sys.exit(1)
+        if mock_client.mutation_attempts != 0:
+            print(
+                f"Gate G1 Verification: FAIL ({mock_client.mutation_attempts} mutations attempted on {args.snapshot_file})",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        print(
+            f"Gate G1 Verification: PASS (0 mutations attempted on {args.snapshot_file}; "
+            f"patrol evaluated {report['total_evaluated_items']} items, "
+            f"{report['total_findings_generated']} candidates)"
+        )
         sys.exit(0)
 
-    report = execute_s2_repokeeper(snapshot_data)
+    mock_client = MockGitHubClient(snapshot_data)
+    report = execute_s2_repokeeper(snapshot_data, client=mock_client)
+    if mock_client.mutation_attempts != 0:
+        raise ReadOnlyViolationError(
+            f"Gate G1 violation: {mock_client.mutation_attempts} mutation attempts recorded"
+        )
 
     if args.output:
         os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
