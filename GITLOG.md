@@ -6,6 +6,15 @@ This document tracks all version-controlled milestones, commit history, and bran
 
 ## 📌 Commit History Log
 
+### Commit `c5e4d84` (Scope Hygiene, GITLOG Sync & Agent 2 Clean-Room Audit)
+* **Commit:** `c5e4d84`
+* **Date:** 2026-11-26 19:21:29 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `docs(hygiene)`
+* **Subject:** sanitize scope docx, sync GITLOG through 3f4b73a, and add Agent 2 clean-room audit
+* **Files Added/Modified:**
+  - `docs/Open-Source Agent Series Scope Research and Where to Start.docx`, `docs/research/agent2_landscape_audit.md`, `docs/designs/SITEMAP.md`, `README.md`, `CHANGELOG.md`, `GITLOG.md`, `.agents/FILES.md`, `.agents/manifest.json`.
+
 ### Commit `3f4b73a` (Workspace Isolation Rule & Scoped Quality Skill)
 * **Commit:** `3f4b73a`
 * **Date:** 2026-11-26 19:09:30 +0530

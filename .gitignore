@@ -1,6 +1,8 @@
-# Python
+# Python & Tool Caches
 __pycache__/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 *.py[cod]
 *$py.class
 *.so
@@ -15,8 +17,16 @@ venv/
 # Environment & Secret Files
 .env
 .env.*
+.envrc
 *.key
 *.pem
+*.token
+secrets.json
+credentials.json
+
+# Local Workspace / Scratch Artifacts
+book/
+scratch/
 
 # Benchmarks / Raw outputs (large outputs or temporary test runs)
 # Note: Nov 24 snapshots are tracked; multi-window replay blobs use collection_manifest.json SHA-256s

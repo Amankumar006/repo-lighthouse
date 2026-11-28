@@ -6,10 +6,12 @@ The `.agents/` directory provides centralized tracking, role definitions, permis
 
 ## 📑 Contents
 
-- **[FILES.md](FILES.md):** Complete human-readable index of every file in the repository, documenting path, category, description, component owner, and access level.
-- **[manifest.json](manifest.json):** Machine-readable tracking manifest containing file metadata, SHA-256 hashes, and agent access controls.
-- **[ROLES.md](ROLES.md):** Formal definitions of all evaluation agents and personas (S0–S4, Raters).
+- **[README.md](README.md):** Overview of the `.agents/` registry, file tracking policy, and component index.
+- **[FILES.md](FILES.md):** Complete human-readable index of tracked repository files, documenting path, category, description, access level, and directory-level cataloging of the `175` git-tracked raw API response archives.
+- **[manifest.json](manifest.json):** Machine-readable tracking manifest containing file metadata, SHA-256 hashes, and agent access controls. By policy, `manifest.json` excludes itself from `"files"` (to avoid a self-hash paradox) while hashing all other git-tracked core repository files.
+- **[ROLES.md](ROLES.md):** Formal definitions of all evaluation agents and personas (`S0`–`S4`, `S4_llm_mercury3`, Raters).
 - **[SAFETY_RULES.md](SAFETY_RULES.md):** Non-negotiable execution constraints (read-only upstream boundaries, prompt-injection isolation).
+- **[skills/code-review-quality/SKILL.md](skills/code-review-quality/SKILL.md):** Workspace-scoped validation skill governing code review, protocol invariants, SHA-256 integrity, and pytest checks strictly within `repo-lighthouse`.
 
 ---
 

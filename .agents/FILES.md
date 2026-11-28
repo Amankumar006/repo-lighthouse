@@ -1,8 +1,8 @@
 # Repository File Registry & Tracking Index
 
-This registry tracks **every file** in `repo-lighthouse`, documenting its path, categorization, purpose, read/write permissions for agents, and cryptographic integrity.
+This registry tracks core repository files in `.agents/manifest.json` (excluding `manifest.json` itself to avoid a self-hash paradox) and catalogs the `175` git-tracked raw API response archives below, documenting path, categorization, purpose, read/write permissions for agents, and cryptographic integrity.
 
-**Last Updated:** 2026-11-26 (Updated for Clean-Room Scope Hygiene, `GITLOG.md` Sync, and Agent 2 Landscape Audit)  
+**Last Updated:** 2026-11-28 (Updated for F-09 Documentation, Registry & `.gitignore` Sync; `.agents/manifest.json` SHA-256 sync runs post-merge)  
 **Integrity Policy:** Files marked `LOCKED` must never be modified by agents during benchmark runs.
 
 ---
@@ -14,19 +14,19 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 | **`README.md`** | Documentation | `READ-WRITE` | Primary project overview, Phase 2 status, and directory index | Project Navigation |
 | **`GEMINI.md`** | Governance | `READ-ONLY` | Workspace isolation rule restricting agents strictly to `repo-lighthouse` and clean-room OSS work | Workspace Isolation |
 | **`LICENSE`** | Governance | `READ-ONLY` | MIT open-source software license | Repository Licensing |
-| **`CHANGELOG.md`** | Tracking | `READ-WRITE` | Keep-a-Changelog release history (`0.1.0`–`0.7.0`) and roadmap | Project Versioning |
+| **`CHANGELOG.md`** | Tracking | `READ-WRITE` | Keep-a-Changelog release history (`0.1.0`–`1.0.0` + `[Unreleased]`) and roadmap | Project Versioning |
 | **`GITLOG.md`** | Tracking | `READ-WRITE` | Detailed commit log, conventions, and verified SHA history | Version Control |
 | **`EXPERIMENT_TRACKER.md`** | Tracking | `READ-WRITE` | Feasibility study roadmap, gate matrix, Amendment 3 rule, and Phase 1 archive | Experiment Operations |
 | **`CONTRIBUTING.md`** | Documentation | `READ-WRITE` | Developer setup, reproducibility guide, and safety rules | Developer Operations |
-| **`.gitignore`** | Configuration | `READ-WRITE` | Git exclusions for Python artifacts, venvs, and OS files | Repository Hygiene |
-| **`docs/protocol_locked.md`** | Protocol | `LOCKED (READ-ONLY)` | Pre-registered protocol including Amendments 1, 2, and ratified Amendment 3 | Benchmark Governance |
+| **`.gitignore`** | Configuration | `READ-WRITE` | Git exclusions for Python/tool caches, venvs, local artifacts (`book/`, `scratch/`), secrets, and replay blobs | Repository Hygiene |
+| **`docs/protocol_locked.md`** | Protocol | `LOCKED (READ-ONLY)` | Pre-registered protocol including Amendments 1–7 (`§§1–9` + `A1–A3` permanently frozen; operational `A4–A7`) | Benchmark Governance |
 | **`docs/Maintainer Brief Feasibility Study Protocol.docx`** | Reference | `LOCKED (READ-ONLY)` | Original feasibility study design document | Reference Research |
 | **`docs/Open-Source Agent Series Scope Research and Where to Start.docx`** | Reference | `LOCKED (READ-ONLY)` | Scope analysis, framework saturation, and series strategy | Reference Research |
 | **`docs/research/outcome_based_evaluation.md`** | Research | `READ-WRITE` | Empirical GitHub API reconstruction & 90-day maintainer activity audit | Outcome Methodology |
 | **`docs/research/agent2_landscape_audit.md`** | Research | `READ-WRITE` | Clean-room Agent 2 competitor scan, saturation filters, and shortlisted feasibility directions | Agent 2 Discovery |
 | **`docs/designs/SITEMAP.md`** | Design Index | `READ-WRITE` | Index of architecture specifications, review reports, and research docs | Design Governance |
 | **`docs/designs/historical_replay_benchmark.md`** | Design Spec | `LOCKED (PRE-CODE)` | Approved historical replay architecture & Amendment 3 specification | Phase 2 Design |
-| **`docs/designs/day_4_maintainer_brief_architecture.md`** | Design Spec | `READ-ONLY` | Day 4 architecture design for `S4` prototype (model superseded by Amendment 3) | S4 Design Reference |
+| **`docs/designs/day_4_maintainer_brief_architecture.md`** | Design Spec | `READ-ONLY` | Day 4 architecture design for `S4` prototype (model superseded by Amendments 3–7) | S4 Design Reference |
 | **`docs/designs/day_3_protocol_amendments_and_s2_sandbox.md`** | Design Spec | `READ-ONLY` | Pre-Day 3 Amendment 1 and S2 Track A sandbox design | Day 3 Design Reference |
 | **`docs/designs/day_3_implementation_plan.md`** | Design Plan | `READ-ONLY` | Step-by-step Day 3 implementation plan | Day 3 Plan Reference |
 | **`docs/designs/consolidated_review_report.md`** | Review Report | `READ-ONLY` | Multi-persona Goldfish consolidated review report | Architecture Audit |
@@ -67,8 +67,10 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 | **`benchmarks/results/phase2_dev/tuned_configs.json`** | Config Lock | `READ-ONLY` | $T_{\text{dev}}$-tuned configurations for `S0`, `S2_adapted`, `S4_deterministic`, and `S4_llm_mercury3` (`v2_pr_turn_weighted`) | Calibration |
 | **`benchmarks/results/phase2_dev/injection_audit_report.json`** | Gate Audit | `READ-ONLY` | Live Gate G4 adversarial prompt-injection test report (`PASS`, `6/6` checks, verified on `gemini-3.5-flash-lite`) | Safety Assurance |
 | **`benchmarks/results/phase2_dev/t_dev_partial_summary.json`** | Evaluation Output | `READ-ONLY` | Partial $T_{\text{dev}}$ `gemini-3.6-flash` (`v1_balanced`, 14 runs) scorecard archived prior to Amendment 5 | Calibration |
+| **`benchmarks/results/phase2_dev/raw_responses/*.json`** | Raw Archive | `READ-ONLY` | `57` git-tracked raw API payloads & fixtures (`injection_audit_fixture.json`, `mercury3_injection_fixture.json`, partial `v1_balanced` / `lite35` + `40` `mercury3` `T_dev` runs; archived verbatim via Git, not individually hashed in `manifest.json`) | API Audit Trail |
 | **`benchmarks/results/phase2_eval/final_eval_results.json`** | Evaluation Output | `READ-ONLY` | Complete `60`-unit held-out `T_eval` scorecards (all 8 systems incl. `S4_llm`), sensitivities & 2,000 CIs | Final Evaluation |
 | **`benchmarks/results/phase2_eval/final_feasibility_report.md`** | Report | `READ-ONLY` | Final Phase 2 report: `CLEAR LOSS` vs `S2`/`LIFO`, retry & `flask`-separated audits, §8 disclosure & G2/G3 status | Deliverable Report |
+| **`benchmarks/results/phase2_eval/raw_responses/*.json`** | Raw Archive | `READ-ONLY` | `118` git-tracked raw API payloads (`59` `lite35_*` + `59` `mercury3_*` non-empty `T_eval` units across 60 snapshots; `175` total raw archive JSONs across dev + eval) | API Audit Trail |
 | **`src/replay/__init__.py`** | Source Code | `READ-WRITE` | Package exports for Phase 2 historical replay collector | Collector Package |
 | **`src/replay/models.py`** | Source Code | `READ-WRITE` | Locked $T_{\text{dev}}/T_{\text{eval}}$ schedules, truncation budgets, and bot classifiers | Collector Package |
 | **`src/replay/github_client.py`** | Source Code | `READ-WRITE` | Read-only HTTPS GitHub GraphQL/REST wrapper with mutation guard and retry backoff | Collector Package |
@@ -106,22 +108,31 @@ This registry tracks **every file** in `repo-lighthouse`, documenting its path, 
 
 ## 🔒 Checksum Verification Script
 
-To audit file integrity across all tracked files:
+> [!NOTE]
+> `.agents/manifest.json` omits itself from `"files"` (avoiding a self-referential hash paradox) and hashes the `89` core git-tracked files, while the `175` raw API response JSONs (`57` in `benchmarks/results/phase2_dev/raw_responses/*.json` + `118` in `benchmarks/results/phase2_eval/raw_responses/*.json`) are git-tracked directly. When synced, every entry in `manifest['files']` verifies with `0` mismatches.
+
+To audit file integrity across all manifest-tracked files:
 ```bash
-python3 -c "
+PYTHONDONTWRITEBYTECODE=1 python3 -B -c "
 import json, hashlib
 
 with open('.agents/manifest.json') as f:
     manifest = json.load(f)
 
+assert '.agents/manifest.json' not in manifest['files'], 'manifest must omit self-entry'
+mismatches = 0
 for fpath, meta in manifest['files'].items():
     try:
         with open(fpath, 'rb') as f:
             digest = hashlib.sha256(f.read()).hexdigest()
         match = (digest == meta.get('sha256'))
+        if not match:
+            mismatches += 1
         status = 'OK' if match else 'HASH MISMATCH'
         print(f'{fpath:55} : {status}')
     except FileNotFoundError:
+        mismatches += 1
         print(f'{fpath:55} : MISSING')
+print(f'Verified {len(manifest[\"files\"])} entries, mismatches={mismatches}')
 "
 ```

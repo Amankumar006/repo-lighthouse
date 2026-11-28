@@ -22,7 +22,7 @@ This repository hosts the pre-registered feasibility study comparing an evidence
 | **[CHANGELOG.md](CHANGELOG.md)** | Keep-a-Changelog version history and completed milestone records |
 | **[GITLOG.md](GITLOG.md)** | Detailed commit log, semantic conventions, and exact SHA history |
 | **[CONTRIBUTING.md](CONTRIBUTING.md)** | Developer environment setup, benchmark replication, and safety guidelines |
-| **[docs/protocol_locked.md](docs/protocol_locked.md)** | Pre-registered and locked protocol including **Amendments 1, 2, and 3** |
+| **[docs/protocol_locked.md](docs/protocol_locked.md)** | Pre-registered and locked protocol including **Amendments 1–7** |
 | **[docs/designs/SITEMAP.md](docs/designs/SITEMAP.md)** | Index of all architecture designs, review reports, and outcome research documents |
 
 ---
@@ -46,15 +46,20 @@ repo-lighthouse/
 ├── GITLOG.md                          # Commit tracking and conventions
 ├── EXPERIMENT_TRACKER.md              # Live feasibility study tracking & decision rules
 ├── CONTRIBUTING.md                    # Setup and development instructions
-├── .gitignore                         # Python and environment exclusions
+├── GEMINI.md                          # Workspace isolation & clean-room boundary rule
+├── LICENSE                            # MIT open-source license
+├── .gitignore                         # Python, cache, artifact, and secret exclusions
 ├── .agents/                           # Central agent governance and file registry
 │   ├── README.md                      # Overview of the .agents directory
 │   ├── FILES.md                       # Comprehensive file tracking index
 │   ├── manifest.json                  # Machine-readable file manifest & hashes
 │   ├── ROLES.md                       # System & evaluator role definitions
-│   └── SAFETY_RULES.md                # Upstream protection & safety boundaries
+│   ├── SAFETY_RULES.md                # Upstream protection & safety boundaries
+│   └── skills/
+│       └── code-review-quality/
+│           └── SKILL.md               # Workspace-scoped code, protocol & SHA-256 audit skill
 ├── docs/                              # Research documents, designs, and locked protocol
-│   ├── protocol_locked.md             # Pre-registered locked protocol (Amendments 1–3)
+│   ├── protocol_locked.md             # Pre-registered locked protocol (Amendments 1–7)
 │   ├── Maintainer Brief Feasibility Study Protocol.docx
 │   ├── Open-Source Agent Series Scope Research and Where to Start.docx
 │   ├── research/
@@ -68,6 +73,7 @@ repo-lighthouse/
 │       ├── day_3_implementation_plan.md
 │       └── *_report.md                         # Goldfish swarm review & audit reports
 ├── benchmarks/                        # Benchmark datasets and evaluation results
+│   ├── corpus_intake.json             # Locked 10-repository Phase 2 corpus intake manifest
 │   ├── snapshots/                     # Frozen Nov 24 T0 snapshot datasets (SHA-256 locked)
 │   ├── ground_truth/                  # Synthetic regression suite & human worksheet
 │   ├── replay_dev/                    # Collection manifest & SHA-256 checksums for 20 T_dev runs
