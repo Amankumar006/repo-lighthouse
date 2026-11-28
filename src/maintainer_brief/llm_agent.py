@@ -414,10 +414,13 @@ def run_s4_llm_brief(
                 "status": "error",
                 "error": last_err,
             })
-            if attempt < max_retries:
-                # Fail immediately on multi-hour daily quota exhaustion rather than stalling
-                if "PerDay" in last_err or ("FreeTier" in last_err and "retry in" in last_err and "h" in last_err.split("retry in")[-1][:8]):
-                    break
+            # Fail immediately on multi-hour daily quota exhaustion rather than stalling
+            is_daily_quota = "PerDay" in last_err or (
+                "FreeTier" in last_err
+                and "retry in" in last_err
+                and "h" in last_err.split("retry in")[-1][:8]
+            )
+            if attempt < max_retries and not is_daily_quota:
                 retry_match = re.search(r"retry in ([0-9.]+)s", last_err)
                 if retry_match:
                     time.sleep(min(65.0, float(retry_match.group(1)) + 2.0))
@@ -426,13 +429,27 @@ def run_s4_llm_brief(
                 else:
                     time.sleep(min(20.0, 2.0 * (2 ** attempt)))
                 continue
-            if raw_archive_path:
-                os.makedirs(os.path.dirname(os.path.abspath(raw_archive_path)), exist_ok=True)
-                with open(raw_archive_path, "w", encoding="utf-8") as af:
-                    json.dump({"repo": repo, "t0": t0_iso, "prompt_sha256": prompt_sha256, "attempts": attempts_log}, af, indent=2)
-            raise RuntimeError(f"S4_llm failed loudly after {max_retries + 1} attempts on {repo}@{t0_iso}: {last_err}")
+            break
 
-    assert parsed_json is not None
+    if parsed_json is None:
+        if raw_archive_path:
+            os.makedirs(os.path.dirname(os.path.abspath(raw_archive_path)), exist_ok=True)
+            with open(raw_archive_path, "w", encoding="utf-8") as af:
+                json.dump(
+                    {
+                        "repo": repo,
+                        "t0": t0_iso,
+                        "prompt_sha256": prompt_sha256,
+                        "status": "error",
+                        "error": last_err,
+                        "attempts": attempts_log,
+                    },
+                    af,
+                    indent=2,
+                )
+        raise RuntimeError(
+            f"S4_llm failed loudly after {len(attempts_log)} attempt(s) on {repo}@{t0_iso}: {last_err}"
+        )
     verified, rejected = verify_brief_findings(parsed_json["candidates"], digest, repo, max_items=k)
 
     archive_payload = {

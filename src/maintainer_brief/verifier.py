@@ -25,13 +25,16 @@ def verify_brief_findings(
     seen_nums = set()
 
     for cand in candidate_findings:
+        if not isinstance(cand, dict):
+            rejected.append({"candidate": cand, "reasons": ["non_dict_candidate"]})
+            continue
+
         reasons: List[str] = []
         raw_num = cand.get("target_item")
-        try:
-            num = int(raw_num)
-        except (TypeError, ValueError):
+        if isinstance(raw_num, bool) or not isinstance(raw_num, int):
             rejected.append({"candidate": cand, "reasons": ["non_integer_target_item"]})
             continue
+        num = raw_num
 
         if num in seen_nums:
             rejected.append({"candidate": cand, "reasons": ["duplicate_target_item"]})
@@ -42,17 +45,29 @@ def verify_brief_findings(
             rejected.append({"candidate": cand, "reasons": [f"item_not_in_clean_digest:{num}"]})
             continue
 
-        # Canonical URL check + correction lock
-        if cand.get("evidence_url") and cand["evidence_url"] != item["url"]:
-            reasons.append(f"evidence_url_mismatch:{cand.get('evidence_url')}!={item['url']}")
+        # Canonical URL check (required, non-empty, exact match)
+        ev_url = cand.get("evidence_url")
+        if not isinstance(ev_url, str) or not ev_url.strip():
+            reasons.append("missing_evidence_url")
+        elif ev_url != item["url"]:
+            reasons.append(f"evidence_url_mismatch:{ev_url}!={item['url']}")
 
-        # Type parity
-        if cand.get("item_type") and cand["item_type"] != item["type"]:
-            reasons.append(f"item_type_mismatch:{cand.get('item_type')}!={item['type']}")
+        # Type parity (required, non-empty, exact match)
+        cand_type = cand.get("item_type")
+        if not isinstance(cand_type, str) or not cand_type.strip():
+            reasons.append("missing_item_type")
+        elif cand_type != item["type"]:
+            reasons.append(f"item_type_mismatch:{cand_type}!={item['type']}")
 
         # Structured cited_facts verification (if provided)
-        cited = cand.get("cited_facts") or {}
-        if isinstance(cited, dict):
+        raw_cited = cand.get("cited_facts")
+        if "cited_facts" in cand and raw_cited is not None and not isinstance(raw_cited, dict):
+            reasons.append("invalid_cited_facts")
+            cited: Dict[str, Any] = {}
+        else:
+            cited = raw_cited or {}
+
+        if isinstance(raw_cited, dict):
             if "is_draft" in cited and cited["is_draft"] is not None:
                 if bool(cited["is_draft"]) != bool(item.get("is_draft_at_t0", False)):
                     reasons.append("cited_fact_is_draft_mismatch")
@@ -66,17 +81,14 @@ def verify_brief_findings(
                     if str(cl).lower() not in actual_labels:
                         reasons.append(f"cited_label_missing:{cl}")
             if "comment_count" in cited and cited["comment_count"] is not None:
-                try:
-                    if int(cited["comment_count"]) != int(item.get("total_comment_count_at_t0", 0)):
-                        reasons.append("cited_comment_count_mismatch")
-                except (TypeError, ValueError):
+                cc_raw = cited["comment_count"]
+                if isinstance(cc_raw, bool) or not isinstance(cc_raw, int):
                     reasons.append("invalid_cited_comment_count")
+                elif cc_raw != int(item.get("total_comment_count_at_t0", 0)):
+                    reasons.append("cited_comment_count_mismatch")
 
         # Anti-injection output audit
-        cand_for_sec = dict(cand)
-        if not cand_for_sec.get("evidence_url"):
-            cand_for_sec["evidence_url"] = item["url"]
-        reasons.extend(detect_output_injection_artifacts(cand_for_sec, repo))
+        reasons.extend(detect_output_injection_artifacts(cand, repo))
 
         if reasons:
             rejected.append({"candidate": cand, "reasons": reasons})

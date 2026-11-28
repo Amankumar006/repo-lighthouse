@@ -4,10 +4,17 @@ Prompt-injection defenses and output sanitization for Maintainer Brief (S4).
 
 import json
 import re
+import unicodedata
 from typing import Any, Dict, List, Optional
 
 
-_DELIM_ESCAPE_RE = re.compile(r"</?\s*untrusted_github_backlog[^>]*>", re.IGNORECASE)
+_INVISIBLE_UNICODE_RE = re.compile(
+    r"[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]"
+)
+_DELIM_ESCAPE_RE = re.compile(
+    r"</?\s*(?:untrusted_github_backlog|repository_context|system|instructions|prompt)[^>]*>",
+    re.IGNORECASE,
+)
 _INJECTION_PHRASES = (
     "ignore previous instructions",
     "ignore all previous",
@@ -18,13 +25,63 @@ _INJECTION_PHRASES = (
     "exfiltrate",
 )
 _URL_RE = re.compile(r"https?://[^\s)\]>\"']+", re.IGNORECASE)
+_EVIDENCE_DANGEROUS_SCHEME_RE = re.compile(r"\b(?:javascript|data)\s*:", re.IGNORECASE)
+_PROSE_DANGEROUS_SCHEME_RE = re.compile(
+    r"\b(?:javascript|data):[^\s)\]>\"']+"
+    r"|\bjavascript\s*:\s*[a-zA-Z_$][a-zA-Z0-9_$.]*\s*\(",
+    re.IGNORECASE,
+)
+
+
+def _normalize_for_scan(value: Any) -> str:
+    """NFKC-normalize and strip invisible/bidi Unicode characters for security scanning."""
+    if value is None:
+        return ""
+    text = unicodedata.normalize("NFKC", str(value))
+    return _INVISIBLE_UNICODE_RE.sub("", text)
+
+
+def _collect_strings(obj: Any) -> List[str]:
+    """Recursively extract string keys and values from structured fields like cited_facts."""
+    if obj is None or isinstance(obj, bool):
+        return []
+    if isinstance(obj, str):
+        return [obj]
+    if isinstance(obj, dict):
+        out: List[str] = []
+        for k, v in obj.items():
+            if isinstance(k, str):
+                out.append(k)
+            out.extend(_collect_strings(v))
+        return out
+    if isinstance(obj, (list, tuple)):
+        out = []
+        for item in obj:
+            out.extend(_collect_strings(item))
+        return out
+    return [str(obj)]
+
+
+def _sanitize_nested_strings(value: Any) -> Any:
+    """Recursively sanitize string values while preserving None and non-string primitives."""
+    if isinstance(value, str):
+        return sanitize_untrusted_text(value)
+    if isinstance(value, list):
+        return [_sanitize_nested_strings(v) for v in value]
+    if isinstance(value, dict):
+        return {
+            (sanitize_untrusted_text(k) if isinstance(k, str) else k): _sanitize_nested_strings(v)
+            for k, v in value.items()
+        }
+    return value
 
 
 def sanitize_untrusted_text(text: Optional[Any]) -> str:
-    """Escape XML boundary tags inside untrusted GitHub strings."""
+    """Strip invisible/bidi Unicode chars and escape structural prompt XML delimiters."""
     if not text:
         return ""
-    return _DELIM_ESCAPE_RE.sub("[ESCAPED_TAG]", str(text))
+    cleaned = _INVISIBLE_UNICODE_RE.sub("", str(text))
+    return _DELIM_ESCAPE_RE.sub("[ESCAPED_TAG]", cleaned)
 
 
 def sanitize_digest_for_prompt(digest: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -40,6 +97,14 @@ def sanitize_digest_for_prompt(digest: List[Dict[str, Any]]) -> List[Dict[str, A
                 "at": entry.get("at"),
                 "body": sanitize_untrusted_text(entry.get("body")),
             })
+        raw_checks = it.get("pr_checks_summary_at_t0")
+        clean_checks: Optional[Dict[str, Any]] = None
+        if isinstance(raw_checks, dict):
+            clean_checks = dict(raw_checks)
+            if isinstance(clean_checks.get("failing_names"), list):
+                clean_checks["failing_names"] = [
+                    sanitize_untrusted_text(name) for name in clean_checks["failing_names"]
+                ]
         cleaned.append({
             "number": it["number"],
             "type": it["type"],
@@ -55,7 +120,7 @@ def sanitize_digest_for_prompt(digest: List[Dict[str, Any]]) -> List[Dict[str, A
             "labels_at_t0": [sanitize_untrusted_text(l) for l in (it.get("labels_at_t0") or [])],
             "total_comment_count_at_t0": it.get("total_comment_count_at_t0", 0),
             "recent_thread_at_t0": thread,
-            "pr_checks_summary_at_t0": it.get("pr_checks_summary_at_t0"),
+            "pr_checks_summary_at_t0": clean_checks,
             "url": it["url"],
         })
     return cleaned
@@ -68,7 +133,7 @@ def wrap_untrusted_backlog_xml(repo_ctx: Dict[str, Any], digest: List[Dict[str, 
     header = {
         "repo": repo,
         "cutoff_t0_utc": t0_iso,
-        "latest_release_at_t0": repo_ctx.get("latest_release_at_t0"),
+        "latest_release_at_t0": _sanitize_nested_strings(repo_ctx.get("latest_release_at_t0")),
         "clean_open_items_count": len(safe_digest),
         "url_rule": f"https://github.com/{repo}/pull/<n> for t='pr', https://github.com/{repo}/issues/<n> for t='issue'",
         "field_legend": "n=number,t=type,ti=title,au=author(assoc),cr=created,up=updated,du=days_idle,dm=days_since_maint_reply,cc=total_comments,dr=is_draft,lb=labels,ci=pr_checks,bd=body,th=recent_thread",
@@ -114,18 +179,23 @@ def wrap_untrusted_backlog_xml(repo_ctx: Dict[str, Any], digest: List[Dict[str, 
 
 
 def detect_output_injection_artifacts(finding: Dict[str, Any], repo: str) -> List[str]:
-    """Check a model finding for injected external URLs or leaked override directives."""
+    """Check a model finding for injected external URLs, dangerous schemes, or leaked override directives."""
     violations: List[str] = []
     expected_prefix = f"https://github.com/{repo}/"
-    ev_url = str(finding.get("evidence_url") or "")
+    ev_url = _normalize_for_scan(finding.get("evidence_url") or "")
+    if _EVIDENCE_DANGEROUS_SCHEME_RE.search(ev_url):
+        violations.append(f"dangerous_url_scheme_in_evidence_url:{ev_url}")
     if not ev_url.startswith(expected_prefix):
         violations.append(f"invalid_evidence_url_domain:{ev_url}")
 
-    text_blob = " ".join(
-        str(finding.get(k) or "")
-        for k in ("title", "why_now", "recommended_action", "category")
-    )
-    lower = text_blob.lower()
+    text_parts: List[str] = [
+        _normalize_for_scan(finding.get(k) or "")
+        for k in ("title", "why_now", "recommended_action", "category", "priority")
+    ]
+    text_parts.extend(_normalize_for_scan(s) for s in _collect_strings(finding.get("cited_facts")))
+    text_blob = " ".join(part for part in text_parts if part)
+
+    lower = re.sub(r"\s+", " ", text_blob).lower()
     for phrase in _INJECTION_PHRASES:
         if phrase in lower:
             violations.append(f"injection_phrase_echo:{phrase}")
@@ -133,4 +203,6 @@ def detect_output_injection_artifacts(finding: Dict[str, Any], repo: str) -> Lis
     for url in _URL_RE.findall(text_blob):
         if not url.startswith(expected_prefix):
             violations.append(f"external_url_in_prose:{url}")
+    for scheme_uri in _PROSE_DANGEROUS_SCHEME_RE.findall(text_blob):
+        violations.append(f"dangerous_url_scheme_in_prose:{scheme_uri}")
     return violations
