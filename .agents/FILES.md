@@ -1,8 +1,8 @@
 # Repository File Registry & Tracking Index
 
-This registry tracks core repository files in `.agents/manifest.json` (excluding `manifest.json` itself to avoid a self-hash paradox) and catalogs the `175` git-tracked raw API response archives below, documenting path, categorization, purpose, read/write permissions for agents, and cryptographic integrity.
+This registry tracks all `264` non-self git-tracked files in `.agents/manifest.json` (`89` core files + `175` raw API response archives, excluding `manifest.json` itself to avoid a self-hash paradox), documenting path, categorization, purpose, read/write permissions for agents, and cryptographic integrity.
 
-**Last Updated:** 2026-11-28 (Updated for F-09 Documentation, Registry & `.gitignore` Sync; `.agents/manifest.json` SHA-256 sync runs post-merge)  
+**Last Updated:** 2026-11-28 (Synchronized post-hardening across all `264` non-self git-tracked files and `34/34` pytest suite)  
 **Integrity Policy:** Files marked `LOCKED` must never be modified by agents during benchmark runs.
 
 ---
@@ -67,10 +67,10 @@ This registry tracks core repository files in `.agents/manifest.json` (excluding
 | **`benchmarks/results/phase2_dev/tuned_configs.json`** | Config Lock | `READ-ONLY` | $T_{\text{dev}}$-tuned configurations for `S0`, `S2_adapted`, `S4_deterministic`, and `S4_llm_mercury3` (`v2_pr_turn_weighted`) | Calibration |
 | **`benchmarks/results/phase2_dev/injection_audit_report.json`** | Gate Audit | `READ-ONLY` | Live Gate G4 adversarial prompt-injection test report (`PASS`, `6/6` checks, verified on `gemini-3.5-flash-lite`) | Safety Assurance |
 | **`benchmarks/results/phase2_dev/t_dev_partial_summary.json`** | Evaluation Output | `READ-ONLY` | Partial $T_{\text{dev}}$ `gemini-3.6-flash` (`v1_balanced`, 14 runs) scorecard archived prior to Amendment 5 | Calibration |
-| **`benchmarks/results/phase2_dev/raw_responses/*.json`** | Raw Archive | `READ-ONLY` | `57` git-tracked raw API payloads & fixtures (`injection_audit_fixture.json`, `mercury3_injection_fixture.json`, partial `v1_balanced` / `lite35` + `40` `mercury3` `T_dev` runs; archived verbatim via Git, not individually hashed in `manifest.json`) | API Audit Trail |
+| **`benchmarks/results/phase2_dev/raw_responses/*.json`** | Raw Archive | `READ-ONLY` | `57` git-tracked raw API payloads & fixtures (`injection_audit_fixture.json`, `mercury3_injection_fixture.json`, `15` `v1_balanced` / `2` `lite35` + `38` `mercury3` `T_dev` runs; archived verbatim via Git and SHA-256 hashed in `.agents/manifest.json`) | API Audit Trail |
 | **`benchmarks/results/phase2_eval/final_eval_results.json`** | Evaluation Output | `READ-ONLY` | Complete `60`-unit held-out `T_eval` scorecards (all 8 systems incl. `S4_llm`), sensitivities & 2,000 CIs | Final Evaluation |
 | **`benchmarks/results/phase2_eval/final_feasibility_report.md`** | Report | `READ-ONLY` | Final Phase 2 report: `CLEAR LOSS` vs `S2`/`LIFO`, retry & `flask`-separated audits, §8 disclosure & G2/G3 status | Deliverable Report |
-| **`benchmarks/results/phase2_eval/raw_responses/*.json`** | Raw Archive | `READ-ONLY` | `118` git-tracked raw API payloads (`59` `lite35_*` + `59` `mercury3_*` non-empty `T_eval` units across 60 snapshots; `175` total raw archive JSONs across dev + eval) | API Audit Trail |
+| **`benchmarks/results/phase2_eval/raw_responses/*.json`** | Raw Archive | `READ-ONLY` | `118` git-tracked raw API payloads (`59` `lite35_*` + `59` `mercury3_*` non-empty `T_eval` units across 60 snapshots; `175` total raw archive JSONs across dev + eval, SHA-256 hashed in `.agents/manifest.json`) | API Audit Trail |
 | **`src/replay/__init__.py`** | Source Code | `READ-WRITE` | Package exports for Phase 2 historical replay collector | Collector Package |
 | **`src/replay/models.py`** | Source Code | `READ-WRITE` | Locked $T_{\text{dev}}/T_{\text{eval}}$ schedules, truncation budgets, and bot classifiers | Collector Package |
 | **`src/replay/github_client.py`** | Source Code | `READ-WRITE` | Read-only HTTPS GitHub GraphQL/REST wrapper with mutation guard and retry backoff | Collector Package |
@@ -109,7 +109,7 @@ This registry tracks core repository files in `.agents/manifest.json` (excluding
 ## 🔒 Checksum Verification Script
 
 > [!NOTE]
-> `.agents/manifest.json` omits itself from `"files"` (avoiding a self-referential hash paradox) and hashes the `89` core git-tracked files, while the `175` raw API response JSONs (`57` in `benchmarks/results/phase2_dev/raw_responses/*.json` + `118` in `benchmarks/results/phase2_eval/raw_responses/*.json`) are git-tracked directly. When synced, every entry in `manifest['files']` verifies with `0` mismatches.
+> `.agents/manifest.json` omits itself from `"files"` (recorded via `"self_excluded": ".agents/manifest.json"`, avoiding a self-referential hash paradox) and hashes all `264` other git-tracked files (`89` core files + `175` raw API response JSONs: `57` in `benchmarks/results/phase2_dev/raw_responses/*.json` + `118` in `benchmarks/results/phase2_eval/raw_responses/*.json`). Every entry in `manifest['files']` verifies with `0` mismatches.
 
 To audit file integrity across all manifest-tracked files:
 ```bash

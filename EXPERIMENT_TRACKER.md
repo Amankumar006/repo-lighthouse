@@ -60,7 +60,7 @@ This document tracks the live operational status, schedule, milestones, and gate
 
 ## 📊 Phase 1 Archive: Synthetic Engineering Regression Suite
 
-The Day 1–3 143-item synthetic evaluation (`golden_ground_truth.json`, `score_evaluator.py`, `S0`, `S2_adapted`) is retained **strictly as the Synthetic Engineering Regression Suite** for schema, determinism, clock-pinning, and zero-write verification (the original `8` Day 3 tests now sit within the expanded `>= 21`-test regression suite; exact post-hardening test count is synced after code merges). It carries **zero validity** for agent superiority claims.
+The Day 1–3 143-item synthetic evaluation (`golden_ground_truth.json`, `score_evaluator.py`, `S0`, `S2_adapted`) is retained **strictly as the Synthetic Engineering Regression Suite** for schema, determinism, clock-pinning, and zero-write verification (the original `8` Day 3 tests now sit within the expanded `34/34 pytest passing` regression suite across `tests/`). It carries **zero validity** for agent superiority claims.
 
 | System ID | System Name | Repository | Findings ($N$) | $TP$ | $FP$ | Precision ($P$) | Standard Recall ($R$) | $\text{Recall@10}_{\text{norm}}$ | $F_1$ | $\text{F1}_{\text{norm}}$ | Top-5 Hit ($T_5$) |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

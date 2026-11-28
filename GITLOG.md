@@ -6,6 +6,42 @@ This document tracks all version-controlled milestones, commit history, and bran
 
 ## 📌 Commit History Log
 
+### Commit `c0a09ed` (Governance Docs, Tracking Registries & `.gitignore` Sync)
+* **Commit:** `c0a09ed`
+* **Date:** 2026-11-28 20:59:56 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `docs(governance)`
+* **Subject:** sync docs, tracking registries, and .gitignore through c5e4d84
+* **Files Added/Modified:**
+  - `.agents/FILES.md`, `.agents/README.md`, `.agents/ROLES.md`, `.gitignore`, `CHANGELOG.md`, `EXPERIMENT_TRACKER.md`, `GITLOG.md`, `README.md`.
+
+### Commit `56d0554` (CLI Safety, Fail-Closed Checksums & `--dry-run-verify` Patrol)
+* **Commit:** `56d0554`
+* **Date:** 2026-11-28 20:59:30 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `fix(cli)`
+* **Subject:** harden snapshot checksums, --dry-run-verify patrol, score_evaluator composite flag, and prepare_ground_truth CLI
+* **Files Added/Modified:**
+  - `scripts/prepare_ground_truth.py`, `scripts/s2_repokeeper_runner.py`, `scripts/score_evaluator.py`, `tests/test_s2_runner.py`, `tests/test_score_evaluator.py`.
+
+### Commit `ba9d6f5` (Maintainer Brief Sanitizer, Verifier Strict Types & `PerDay` Error Archival)
+* **Commit:** `ba9d6f5`
+* **Date:** 2026-11-28 21:01:15 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `fix(brief)`
+* **Subject:** harden security sanitizer, verifier type checks, and PerDay error archival
+* **Files Added/Modified:**
+  - `src/maintainer_brief/llm_agent.py`, `src/maintainer_brief/security.py`, `src/maintainer_brief/verifier.py`, `tests/test_maintainer_brief.py`.
+
+### Commit `ee57b9a` (GraphQL/REST Firewall & PR Review Edit/Dismissal Anti-Leakage)
+* **Commit:** `ee57b9a`
+* **Date:** 2026-11-28 21:04:09 +0530
+* **Author:** Amankumar006 <006amanraj@gmail.com>
+* **Type:** `fix(replay)`
+* **Subject:** harden GraphQL/REST firewall and close PR review edit/dismissal leakage
+* **Files Added/Modified:**
+  - `src/replay/collector.py`, `src/replay/github_client.py`, `src/replay/reconstructor.py`, `tests/test_historical_collector.py`.
+
 ### Commit `c5e4d84` (Scope Hygiene, GITLOG Sync & Agent 2 Clean-Room Audit)
 * **Commit:** `c5e4d84`
 * **Date:** 2026-11-26 19:21:29 +0530
