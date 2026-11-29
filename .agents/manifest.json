@@ -1,7 +1,7 @@
 {
   "project": "repo-lighthouse",
-  "version": "1.0.3",
-  "last_updated": "2026-11-28T15:38:59.283305+00:00",
+  "version": "1.0.4",
+  "last_updated": "2026-11-29T05:17:29.573503+00:00",
   "self_excluded": ".agents/manifest.json",
   "total_tracked_files": 264,
   "files": {
@@ -50,8 +50,8 @@
     "CHANGELOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 22650,
-      "sha256": "d911d4ae5586d9718b23ec16f53f016f5be153cbadccdf89a547b0eefab30891",
+      "size_bytes": 23013,
+      "sha256": "bb7a493313f23ca22d2e2726730306d779bf7bcdc12d241afab1feb8953f5801",
       "locked": false
     },
     "CONTRIBUTING.md": {
@@ -78,8 +78,8 @@
     "GITLOG.md": {
       "category": "tracking",
       "access": "read-write",
-      "size_bytes": 16392,
-      "sha256": "cb417215373bc4e29e2f895da76564d98bee047ddbb164869286a23bc63d8d8f",
+      "size_bytes": 16847,
+      "sha256": "1663fc1b50ea0ba8db86e7843660b998c770eda7d5f32109201a94e4f4affbfa",
       "locked": false
     },
     "LICENSE": {
@@ -92,8 +92,8 @@
     "README.md": {
       "category": "documentation",
       "access": "read-write",
-      "size_bytes": 9060,
-      "sha256": "15c9b6120e3aa9c5df1c727d0801d21b9e22312f39aa16540aa482a5dcafbd0c",
+      "size_bytes": 10458,
+      "sha256": "24a11819ba889b20b1e6da72b074fddb03061ca118e8b0efb881e59b2402d353",
       "locked": false
     },
     "benchmarks/corpus_intake.json": {

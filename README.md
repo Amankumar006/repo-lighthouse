@@ -4,6 +4,24 @@
 
 ---
 
+## ⚡ 30-Second TL;DR: Agent 1 Outcome & Series Status
+
+* **Verdict:** **`CLEAR LOSS (NO-GO / PIVOT)`** — Primary `S4_llm` (`0.5429`) lost to plain `LIFO` (`0.5629`) and tuned deterministic `S2_adapted` (`0.6057`, $\Delta R_{\text{norm}} = -0.0629$, 95% CI `[-0.1278, -0.0021]`).
+* **Series Status:** **Agent 1 Closed** at `v1.0.1` $\to$ pivoting to clean-room **Agent 2** in [`docs/research/agent2_landscape_audit.md`](docs/research/agent2_landscape_audit.md); Dec 8 descriptive companion check scheduled.
+* **Verification:** `34/34` `pytest` passing, `264/264` manifest SHA-256 hashes verified, `G1 & G4 PASS`, `G2 & G3 UNASSESSED`.
+
+| System | `R_norm@10` | `Hits/350` | `NDCG@10` | Role |
+| :--- | :---: | :---: | :---: | :--- |
+| **`S2_adapted`** | **`0.6057`** | `212/350` | `0.5157` | Tuned comparator ($B^*$) |
+| **`S4_llm_mercury3`** | **`0.6057`** | `212/350` | **`0.5199`** | Non-gating secondary LLM (`mercury-3`, `low`) |
+| **`S4_deterministic`** | `0.6000` | `210/350` | `0.5145` | 14-feature deterministic ablation |
+| **`LIFO`** | `0.5629` | `197/350` | `0.4486` | Plain recency baseline |
+| **`S0` / `S0_templated`** | `0.5629` | `197/350` | `0.4666` | Tuned heuristic & prose-template baselines |
+| **`S4_llm`** | **`0.5429`** | `190/350` | `0.4999` | Primary decision model (`gemini-3.5-flash-lite`) |
+| **`FIFO`** | `0.0629` | `22/350` | `0.0498` | Oldest-item floor |
+
+---
+
 ## 🎯 Feasibility Study: Maintainer Brief (Phase 2 — Historical Outcome Replay)
 
 This repository hosts the pre-registered feasibility study comparing an evidence-linked, zero-mutation **Maintainer Brief** (`S4_llm`) against existing baselines (`FIFO`, `LIFO`, `S0`, `S0_templated`, `S2_adapted`, `S4_deterministic`) and qualitative Track B tools (`gh-aw`, `RepoHeart`).

@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [1.0.1] - 2026-11-29 (Security/Verifier Hardening & Public Release Polish)
 
 ### Security, Firewall, Verifier, CLI & Documentation Hardening
 - **Read-Only Replay Firewall & Anti-Leakage (`src/replay/`):** Hardened `ReadOnlyGitHubClient.graphql()` against GraphQL comment, BOM, comma, whitespace, multi-operation, and `subscription` bypasses (while safely allowing `"mutation"` inside string literals); blocked lowercase/mixed-case mutating prefixes in `get_rest()` and enforced HTTPS + exact host parity in `_http_request()` and pagination URLs to prevent bearer-token exfiltration; closed post-$T_0$ PR review `userContentEdits` and `REVIEW_DISMISSED_EVENT` leakage in `collector.py` and `reconstructor.py` with backward-compatible snapshot handling.
@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **CLI Safety & Fail-Closed Checksum Hardening (`scripts/`):** Added `argparse` (`--help`, `--output-dir`) to `prepare_ground_truth.py` so `--help` exits cleanly without overwriting locked files, fixed `args.adjudication_file` in `score_evaluator.py`, made `verify_snapshot_checksum()` in `s2_repokeeper_runner.py` fail closed on missing/unlisted checksums, and updated `--dry-run-verify` to execute `execute_s2_repokeeper()` before asserting `mutation_attempts == 0`.
 - **Regression Test Suite Expansion (`tests/`):** Added `13` security, firewall, anti-leakage, and CLI tests (`test_historical_collector.py` `+3`, `test_maintainer_brief.py` `+4`, `test_s2_runner.py` `+4`, `test_score_evaluator.py` `+2`), expanding the automated suite from `21` to `34` tests (`34/34` `pytest` passing).
 - **Governance, Documentation, `.gitignore` & Manifest Sync:** Updated `.gitignore` (`book/`, secret files, tool caches, `scratch/`), synchronized `.agents/README.md`, `.agents/ROLES.md`, `.agents/FILES.md`, `README.md`, `GITLOG.md`, and `EXPERIMENT_TRACKER.md` through Amendments 1–7 and all hardening commits, and synchronized `.agents/manifest.json` across all `264` non-self git-tracked files (`89` core files + `175` `raw_responses/` archives, omitting `.agents/manifest.json` itself) with `read-only` access parity against `.agents/FILES.md`.
+- **Public Release Polish & `v1.0.1` GitHub Release ([README.md](README.md)):** Added the 30-second TL;DR Agent 1 Outcome Scorecard & Series Status section to `README.md`, prepended commit `3814144` in `GITLOG.md`, updated `.agents/manifest.json` (`1.0.4`), and published the `v1.0.1` GitHub Release.
 
 ### Scheduled / Completed Post-Release Housekeeping
 - **Agent 2 Clean-Room Audit & Hygiene ([agent2_landscape_audit.md](docs/research/agent2_landscape_audit.md)):** Sanitized external project reference from the Nov 24 scope `.docx`, synchronized [`GITLOG.md`](GITLOG.md) through `3f4b73a`, and added a clean-room Agent 2 competitor & gap audit recommending a Placebo-Baseline Feasibility Gate CLI or Prose-Only Breaking-Change Call-Site Verifier.
