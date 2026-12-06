@@ -136,5 +136,5 @@
 1. **Formal `CLEAR LOSS` $\to$ `NO-GO / PIVOT` Executed:** Do **not** build a standalone `Maintainer Brief` (`S4`) product. Under Amendment 3 §5, `S4_llm` (`0.5429`) underperformed tuned `S2_adapted` (`0.6057`, $\Delta R_{\text{norm}} = -0.0629$) as well as plain `LIFO` (`0.5629`), while non-gating `mercury-3` (`0.6057`) merely tied `S2_adapted`. Across both tested LLMs, neither outperformed the best deterministic baseline (`S2_adapted`: `0.6090` `T_dev`, `0.6057` `T_eval`, `$0.00`, zero `503` outages).
 2. **Remaining Items:**
    * Complete the scheduled descriptive **Nov 24 $\to$ Dec 8** prospective check on frozen Nov 24 snapshots under Amendment 3 §2.
-   * Preserve frozen `e5d693b` (`phase2-eval-raw`) + finalized report tag (`phase2-final`) and [.agents/manifest.json](../../.agents/manifest.json) hashes for audit verification.
+   * Preserve frozen `e5d693b` (`phase2-eval-raw`) + finalized report tag (`phase2-final`) and [benchmarks/manifest.json](../../manifest.json) hashes for audit verification.
    * Move directly to competitor and unmet-demand research for **Agent 2** starting from [`docs/Open-Source Agent Series Scope Research and Where to Start.docx`](../../docs/Open-Source%20Agent%20Series%20Scope%20Research%20and%20Where%20to%20Start.docx).

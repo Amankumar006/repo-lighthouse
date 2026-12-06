@@ -1,50 +1,15 @@
 {
   "project": "repo-lighthouse",
-  "version": "1.0.4",
-  "last_updated": "2026-11-29T05:17:29.573503+00:00",
-  "self_excluded": ".agents/manifest.json",
-  "total_tracked_files": 264,
+  "version": "1.0.5",
+  "last_updated": "2026-12-06T10:25:12.323134+00:00",
+  "self_excluded": "benchmarks/manifest.json",
+  "total_tracked_files": 258,
   "files": {
-    ".agents/FILES.md": {
-      "category": "agent_registry",
-      "access": "read-write",
-      "size_bytes": 18137,
-      "sha256": "31046d41560d2b559b17c076edba62638bb1856836c364ce632294372fb14934",
-      "locked": false
-    },
-    ".agents/README.md": {
-      "category": "agent_registry",
-      "access": "read-write",
-      "size_bytes": 2002,
-      "sha256": "eb8e591f51307b070ab1ac34186ff85de5cb6756ed1c5b3ce09136420e87d9e4",
-      "locked": false
-    },
-    ".agents/ROLES.md": {
-      "category": "agent_registry",
-      "access": "read-write",
-      "size_bytes": 5222,
-      "sha256": "9910bd58582f7aa3f7d5ea33699c9649aaf74ac18eb323d9579b734f1971d63e",
-      "locked": false
-    },
-    ".agents/SAFETY_RULES.md": {
-      "category": "agent_registry",
-      "access": "read-write",
-      "size_bytes": 1979,
-      "sha256": "9cc85707aa2d55cbcc0926db1903f5e893cbd65b95087a0bb84f265899f43975",
-      "locked": false
-    },
-    ".agents/skills/code-review-quality/SKILL.md": {
-      "category": "agent_registry",
-      "access": "read-only",
-      "size_bytes": 1081,
-      "sha256": "8e964d75050951517ef10388054a5a64decc1c33b24b780f9fa948a18a5405d6",
-      "locked": false
-    },
     ".gitignore": {
       "category": "configuration",
       "access": "read-write",
-      "size_bytes": 546,
-      "sha256": "126b9b6831618d7b64b7e4f99abb48de6ffb27ee0f025f973629ee824da9907a",
+      "size_bytes": 573,
+      "sha256": "2e4e46bab5f99ede0c12228bc93c2d0abfccf241df4ae6c4138d45b5a19357b9",
       "locked": false
     },
     "CHANGELOG.md": {
@@ -68,13 +33,6 @@
       "sha256": "649aa54db8c9e4d19bb57158ce260fb524dbd8daaf0802f92f8f0dfdb89021e8",
       "locked": false
     },
-    "GEMINI.md": {
-      "category": "governance",
-      "access": "read-only",
-      "size_bytes": 1148,
-      "sha256": "985dcd947e11aa7182ef199bab8b13aca4312a4b0f0c5986f6f63da0fd037a6c",
-      "locked": false
-    },
     "GITLOG.md": {
       "category": "tracking",
       "access": "read-write",
@@ -92,8 +50,8 @@
     "README.md": {
       "category": "documentation",
       "access": "read-write",
-      "size_bytes": 10458,
-      "sha256": "24a11819ba889b20b1e6da72b074fddb03061ca118e8b0efb881e59b2402d353",
+      "size_bytes": 9499,
+      "sha256": "ade2106e57ff3eb3a89a1b41031e3f0f2c5fae5918caaad1f85cc6ceb997a8bb",
       "locked": false
     },
     "benchmarks/corpus_intake.json": {
@@ -624,8 +582,8 @@
     "benchmarks/results/phase2_eval/final_feasibility_report.md": {
       "category": "report",
       "access": "read-only",
-      "size_bytes": 17477,
-      "sha256": "5ac1c0766c47ee23b9ae843894ae8101091577119b86bf5c8e58883848594a38",
+      "size_bytes": 17472,
+      "sha256": "1c9afa6e0eabe5d4d569a6c913b92f29bf77af0698e66bc3eaff5b4c3c01aaca",
       "locked": false
     },
     "benchmarks/results/phase2_eval/raw_responses/lite35_caddyserver_caddy_20260515.json": {
@@ -1660,8 +1618,8 @@
     "docs/research/agent2_landscape_audit.md": {
       "category": "research",
       "access": "read-write",
-      "size_bytes": 6511,
-      "sha256": "8c80e82b920e2895b86df19df4496fd33df45abf5677530dd1a26d889a1fdbad",
+      "size_bytes": 6476,
+      "sha256": "9f4e3ac9709916a3ccd49c6da1121043aba4150d750623f99870d4c8794a9604",
       "locked": false
     },
     "docs/research/outcome_based_evaluation.md": {
