@@ -27,6 +27,9 @@ credentials.json
 # Local Workspace / Scratch Artifacts
 book/
 scratch/
+GEMINI.md
+.agents/
+.agent/
 
 # Benchmarks / Raw outputs (large outputs or temporary test runs)
 # Note: Nov 24 snapshots are tracked; multi-window replay blobs use collection_manifest.json SHA-256s

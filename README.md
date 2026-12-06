@@ -8,7 +8,7 @@
 
 * **Verdict:** **`CLEAR LOSS (NO-GO / PIVOT)`** — Primary `S4_llm` (`0.5429`) lost to plain `LIFO` (`0.5629`) and tuned deterministic `S2_adapted` (`0.6057`, $\Delta R_{\text{norm}} = -0.0629$, 95% CI `[-0.1278, -0.0021]`).
 * **Series Status:** **Agent 1 Closed** at `v1.0.1` $\to$ pivoting to clean-room **Agent 2** in [`docs/research/agent2_landscape_audit.md`](docs/research/agent2_landscape_audit.md); Dec 8 descriptive companion check scheduled.
-* **Verification:** `34/34` `pytest` passing, `264/264` manifest SHA-256 hashes verified, `G1 & G4 PASS`, `G2 & G3 UNASSESSED`.
+* **Verification:** `34/34` `pytest` passing, `258/258` manifest SHA-256 hashes verified, `G1 & G4 PASS`, `G2 & G3 UNASSESSED`.
 
 | System | `R_norm@10` | `Hits/350` | `NDCG@10` | Role |
 | :--- | :---: | :---: | :---: | :--- |
@@ -45,13 +45,10 @@ This repository hosts the pre-registered feasibility study comparing an evidence
 
 ---
 
-## 🤖 Agent Governance & File Tracking System
+## 🔐 Integrity & Reproducibility
 
-The **[.agents/](.agents)** directory provides central governance and tracking:
-- **[.agents/FILES.md](.agents/FILES.md):** Complete index of every tracked file in the repository with ownership, purpose, and permissions.
-- **[.agents/manifest.json](.agents/manifest.json):** Machine-readable tracking manifest containing SHA-256 checksums, sizes, and access controls.
-- **[.agents/ROLES.md](.agents/ROLES.md):** Formal definitions of all evaluation systems (`S0`–`S4`) and evaluator personas.
-- **[.agents/SAFETY_RULES.md](.agents/SAFETY_RULES.md):** Zero-mutation boundaries, prompt-injection defense, and citation enforcement.
+- **[benchmarks/manifest.json](benchmarks/manifest.json):** Machine-readable SHA-256 integrity manifest covering all `258` non-self git-tracked repository files and archived API responses.
+- **[docs/protocol_locked.md](docs/protocol_locked.md):** Pre-registered system definitions (`S0`–`S4`), safety gates (`G1`–`G4`), and prompt-injection / zero-mutation rules.
 
 ---
 
@@ -64,18 +61,8 @@ repo-lighthouse/
 ├── GITLOG.md                          # Commit tracking and conventions
 ├── EXPERIMENT_TRACKER.md              # Live feasibility study tracking & decision rules
 ├── CONTRIBUTING.md                    # Setup and development instructions
-├── GEMINI.md                          # Workspace isolation & clean-room boundary rule
 ├── LICENSE                            # MIT open-source license
 ├── .gitignore                         # Python, cache, artifact, and secret exclusions
-├── .agents/                           # Central agent governance and file registry
-│   ├── README.md                      # Overview of the .agents directory
-│   ├── FILES.md                       # Comprehensive file tracking index
-│   ├── manifest.json                  # Machine-readable file manifest & hashes
-│   ├── ROLES.md                       # System & evaluator role definitions
-│   ├── SAFETY_RULES.md                # Upstream protection & safety boundaries
-│   └── skills/
-│       └── code-review-quality/
-│           └── SKILL.md               # Workspace-scoped code, protocol & SHA-256 audit skill
 ├── docs/                              # Research documents, designs, and locked protocol
 │   ├── protocol_locked.md             # Pre-registered locked protocol (Amendments 1–7)
 │   ├── Maintainer Brief Feasibility Study Protocol.docx
@@ -92,6 +79,7 @@ repo-lighthouse/
 │       └── *_report.md                         # Goldfish swarm review & audit reports
 ├── benchmarks/                        # Benchmark datasets and evaluation results
 │   ├── corpus_intake.json             # Locked 10-repository Phase 2 corpus intake manifest
+│   ├── manifest.json                  # Machine-readable SHA-256 file manifest & hashes
 │   ├── snapshots/                     # Frozen Nov 24 T0 snapshot datasets (SHA-256 locked)
 │   ├── ground_truth/                  # Synthetic regression suite & human worksheet
 │   ├── replay_dev/                    # Collection manifest & SHA-256 checksums for 20 T_dev runs

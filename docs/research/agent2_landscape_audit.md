@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-26  
 **Status:** Exploratory Clean-Room Audit (No Implementation Started)  
-**Prerequisite:** Agent 1 (`Maintainer Brief`) ended in formal **`CLEAR LOSS (NO-GO / PIVOT)`** (`0.5429` vs `S2_adapted` `0.6057` and `LIFO` `0.5629` across `60` held-out `T_eval` units). Per Amendment 3 §5 and [`GEMINI.md`](../../GEMINI.md), Agent 2 selection starts strictly clean-room from verified public gaps and fresh fixtures.
+**Prerequisite:** Agent 1 (`Maintainer Brief`) ended in formal **`CLEAR LOSS (NO-GO / PIVOT)`** (`0.5429` vs `S2_adapted` `0.6057` and `LIFO` `0.5629` across `60` held-out `T_eval` units). Per Amendment 3 §5, Agent 2 selection starts strictly clean-room from verified public gaps and fresh fixtures.
 
 ---
 
